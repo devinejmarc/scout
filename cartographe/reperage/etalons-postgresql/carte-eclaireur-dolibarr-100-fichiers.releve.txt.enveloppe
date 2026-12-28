@@ -1,12 +1,12 @@
 installation	(aucune)
 carte	CARTE-ECLAIREUR-DOLIBARR-100-FICHIERS
-version	version 7
-empreinte de la carte	ba8fa3b7f2e4e9c8
+version	version 8
+empreinte de la carte	f9a40e81916b8487
 empreinte de l'éclaireur	4f69e87e00a09286
 fini depuis 0 h 0 min
 provenance-jetable	oui
 provenance-compte-neuf	oui
-provenance-commit	3d48565295613f65852a8c60a414196743d2932b
+provenance-commit	03bf2dc542572667374de59da9ddee36a3b57d98
 provenance-moteur	postgresql
 provenance-version-serveur	17.12
-provenance-date	2026-12-26
+provenance-date	2026-12-28

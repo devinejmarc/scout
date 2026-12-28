@@ -1775,7 +1775,7 @@
 	holiday/list.php	42945
 	holiday/month_report.php	19303
 	holiday/view_log.php	22068
-	hors liste : 2	2394
+	hors liste : 2	2415
 	hrm/admin/admin_establishment.php	6002
 	hrm/admin/admin_hrm.php	4115
 	hrm/admin/evaluation_extrafields.php	3450

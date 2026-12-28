@@ -1,21 +1,13 @@
 ﻿# scout (éclaireur)
 
-**LLMs make up figures when they read an ERP.** Before you trust a figure, you need to know everything in the installation that can change it. **scout lists it.** It finds the customizations in a Dolibarr installation — tables, columns, triggers, modules, settings, files added or modified — read-only, without reading a single value, identical to the byte from one run to the next. For Dolibarr integrators who take over or audit an installation they did not build. Dolibarr integrator? We are looking for real installations to survey, read-only: contact@traql.dev
+**LLMs make up figures when they talk about an ERP.** TraQL is being built as the deterministic tool an LLM calls, so it says only what it actually sees in a given installation and says plainly what it cannot see. The LLM never computes; every fact in the reading replays without it.
 
-**Why this exists.** scout is the first stage of TraQL: a deterministic tool that an LLM calls to answer questions about figures in an ERP without hallucinations. TraQL answers with the proof, or says it cannot and why. The LLM never computes and never chooses. scout is the part that is built and proven today: it draws the closed list of everything in an installation that can condition a figure, without reading a single value.
+**scout** is the first piece, built and proven today. It takes a read-only picture of a Dolibarr installation (tables, columns, triggers, modules, settings, files added or modified against the 24.0.0 reference list) without reading a single value, identical to the byte from one run to the next. Proven on Dolibarr 24.0.0 with MariaDB, MySQL 8 and PostgreSQL 17. Also run on a Dolibarr 24.0.4 set up by the official DoliWamp installer on a second Windows machine, not by our tools: two runs, byte-identical readings. Windows only for now. The LLM wiring is planned, not delivered.
+
+We are looking for Dolibarr integrators with real installations, and for anyone wiring LLMs to ERPs: contact@traql.dev
 
 *`scout` is the English name of TraQL's **éclaireur**. Inside this kit the folders keep their French name
 `eclaireur/` (e.g. `eclaireur/eclaireur.js`, `eclaireur/REJOUABLE-PAR-UN-TIERS.md`) — that is expected, not a mistake.*
-
-The scout **inventories the structure** of a software's database (here Dolibarr).
-It states, case by case, what exists and whether it could read it. It does **not** judge, and it **confronts
-nothing** itself: the comparison to a **reference** is `rejouer`'s job (below), and only to **prove the scout
-reads right**, on a 24.0.0 base rebuilt from the publisher's package. It runs on **three engines**: MariaDB,
-MySQL 8, PostgreSQL 17.
-
-Proven on Dolibarr 24.0.0 (reading equal to the reference, byte for byte, on three engines) and 24.0.4 (the same reading twice, byte for byte, on an installation we did not make).
-
-**Delivered today:** the scout. **Planned:** the scan (the judgement), the sorter, and the wiring to the LLM.
 
 *(La version française de ce README est à côté, dans `LISEZ-MOI.md`.)*
 
