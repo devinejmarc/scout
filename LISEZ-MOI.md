@@ -1,14 +1,15 @@
 ﻿# L'ÉCLAIREUR DE TraQL
 
-**Les LLM inventent des chiffres quand ils lisent un ERP.** Avant de croire un chiffre, il faut savoir tout ce qui, dans l'installation, peut le changer. **scout le liste.** Il trouve toutes les personnalisations d'une installation Dolibarr — tables, colonnes, déclencheurs, modules, réglages, fichiers ajoutés ou modifiés — en lecture seule, sans lire une seule valeur, identique à l'octet d'un passage à l'autre. Pour les intégrateurs Dolibarr qui reprennent ou auditent une installation qu'ils n'ont pas construite. Intégrateur Dolibarr ? Nous cherchons de vraies installations à relever, en lecture seule : contact@traql.dev
+**Les LLM inventent des chiffres quand ils lisent un ERP.** Avant de croire un chiffre, il faut savoir tout ce qui, dans l'installation, peut le changer. **scout le liste.** Il trouve les personnalisations d'une installation Dolibarr — tables, colonnes, déclencheurs, modules, réglages, fichiers ajoutés ou modifiés — en lecture seule, sans lire une seule valeur, identique à l'octet d'un passage à l'autre. Pour les intégrateurs Dolibarr qui reprennent ou auditent une installation qu'ils n'ont pas construite. Intégrateur Dolibarr ? Nous cherchons de vraies installations à relever, en lecture seule : contact@traql.dev
 
 **Pourquoi ce kit existe.** L'éclaireur est le premier étage de TraQL : un outil déterministe qu'un LLM appelle pour répondre aux questions sur les chiffres d'un ERP sans hallucination. TraQL répond avec la preuve, ou dit qu'il ne peut pas et pourquoi. Le LLM ne calcule rien et ne choisit rien. L'éclaireur est la partie construite et prouvée aujourd'hui : il dresse la liste fermée de tout ce qui, dans une installation, peut conditionner un chiffre, sans lire une seule valeur.
 
-L'éclaireur **inventorie la structure** d'une base de données d'un logiciel (ici Dolibarr ; éprouvé sur 24.0.0
-et 24.0.4). Il dit, case par case, ce qui existe et s'il a pu le lire. Il ne juge pas, et il ne **confronte**
+L'éclaireur **inventorie la structure** d'une base de données d'un logiciel (ici Dolibarr). Il dit, case par case, ce qui existe et s'il a pu le lire. Il ne juge pas, et il ne **confronte**
 rien : la comparaison à un **étalon** est le rôle de `rejouer` (plus bas), et seulement pour **prouver que
 l'éclaireur voit juste**, sur une base 24.0.0 refaite depuis le paquet de l'éditeur. Il tourne sur **trois
 moteurs** : MariaDB, MySQL 8, PostgreSQL 17.
+
+Éprouvé sur Dolibarr 24.0.0 (relevé égal à l'étalon, à l'octet, sur les trois moteurs) et 24.0.4 (le même relevé deux fois, à l'octet, sur une installation que nous n'avons pas construite).
 
 **Livré aujourd'hui :** l'éclaireur. **Prévu :** le scan (le jugement), le trieur, et le branchement au LLM.
 
