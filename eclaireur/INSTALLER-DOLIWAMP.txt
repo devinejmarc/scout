@@ -1,0 +1,77 @@
+﻿INSTALLER DOLIBARR PAR DOLIWAMP SUR LE LENOVO (AVANT L'ECLAIREUR)
+=================================================================
+Pose par le conseil, mandat « refaire la chaine de preuve » (travail 1), 27 decembre 2026.
+But : poser un VRAI Dolibarr sur le Lenovo, par l'installateur officiel Windows, SANS CONFLIT avec
+un MariaDB/MySQL deja la. Une fois Dolibarr debout, l'usage reel est dans MON-DOLIBARR.txt
+(les 4 gestes). Terminal = PowerShell. Chaque bloc se colle SEUL.
+
+------------------------------------------------------------------------------------------------
+L'INSTALLATEUR, ET SON EMPREINTE (mesure le 27 decembre 2026)
+------------------------------------------------------------------------------------------------
+Le dossier OFFICIEL de l'editeur (SourceForge) ne porte AUCUN DoliWamp 23.0.1 : au 27 decembre 2026,
+sa liste est 24.0.4, 24.0.3, 22.0.4, 21.x, 18.x (verifie : le sous-dossier 23.0.1 rend 404). On prend
+donc le PLUS RECENT, DoliWamp-24.0.4.exe — et c'est MIEUX que 23.0.1 : meme majeure.mineure (24.0) que
+notre etalon 24.0.0. L'eclaireur passe de toute facon sur toute version (correction de Boss du 27
+decembre 2026) ; le juge est le compte deterministe de MON-DOLIBARR, pas l'egalite a l'octet.
+
+  Fichier  : DoliWamp-24.0.4.exe
+  Source   : https://sourceforge.net/projects/dolibarr/files/Dolibarr%20installer%20for%20Windows%20(DoliWamp)/24.0.4/DoliWamp-24.0.4.exe/download
+  Taille   : 131466601 octets
+  md5      : ffaf97b38d983bad017c120ee338dfe8   (publie par SourceForge, a cote du fichier)
+  sha256   : 736340807c319ee41f8e76cfdd1999a756dbb3dd1cf1c159919aa48b04d420ff   (calcule par nous)
+
+Le fichier est DEJA sur la cle, a cote de ce document, avec EMPREINTES-LENOVO.txt qui porte ces trois
+lignes. Vous n'avez donc rien a telecharger : vous verifiez (geste 1) et vous installez.
+La cle prend la lettre que Windows lui donne — D: sur le Lenovo le 27 decembre 2026, pas forcement F: ;
+remplacez <cle> par cette lettre dans les commandes ci-dessous (regardez l'Explorateur de fichiers).
+
+------------------------------------------------------------------------------------------------
+LA LIGNE LECTURE SEULE : UN MARIADB/MYSQL EST-IL DEJA LA, LE PORT 3306 EST-IL PRIS ?
+------------------------------------------------------------------------------------------------
+Collez cette ligne (elle ne fait que LIRE, elle n'installe ni n'arrete rien) :
+
+  Get-Service | ? { $_.Name -match 'maria|mysql' } | Format-Table Name,Status,DisplayName -Auto; $c = Get-NetTCPConnection -LocalPort 3306 -State Listen -ErrorAction SilentlyContinue; if ($c) { 'port 3306 PRIS par : ' + (Get-Process -Id ($c.OwningProcess | Select-Object -First 1)).ProcessName } else { 'port 3306 LIBRE' }
+
+  - Si elle n'affiche AUCUN service et « port 3306 LIBRE » : rien ne gene, installez normalement (geste 3, port 3306).
+  - Si elle affiche un service maria/mysql OU « port 3306 PRIS » : il y a deja une base sur 3306.
+    NE LA DESINSTALLEZ PAS. Deux voies propres (geste 2).
+
+------------------------------------------------------------------------------------------------
+LES 3 GESTES
+------------------------------------------------------------------------------------------------
+GESTE 1 — VERIFIER L'EMPREINTE DU .exe AVANT DE L'OUVRIR (comparez a EMPREINTES-LENOVO.txt) :
+   certutil -hashfile <cle>:\DoliWamp-24.0.4.exe SHA256
+   Attendu : 736340807c319ee41f8e76cfdd1999a756dbb3dd1cf1c159919aa48b04d420ff
+   (Si vous preferez md5 : certutil -hashfile <cle>:\DoliWamp-24.0.4.exe MD5 -> ffaf97b38d983bad017c120ee338dfe8.)
+   Si l'empreinte differe, n'ouvrez pas le fichier.
+
+GESTE 2 — SI (et seulement si) LA LIGNE LECTURE SEULE A MONTRE UN CONFLIT SUR 3306 : liberez 3306 le temps
+   du test en ARRETANT le service existant (il repartira au prochain demarrage de Windows ; c'est
+   reversible). Admin requise :
+          Stop-Service -Name '<le nom affiche par la ligne lecture seule>'
+   Puis installez DoliWamp sur 3306 (geste 3). C'est la SEULE voie fiable, et le port reste 3306 au geste 4.
+
+   N'ESSAYEZ PAS de garder l'autre base et de donner 3307 a DoliWamp a l'ecran d'installation. MESURE SUR LE
+   LENOVO LE 27 DECEMBRE 2026 : malgre le 3307 saisi a l'ecran, le MariaDB embarque par DoliWamp est RESTE
+   regle sur 3306 — il est entre en conflit avec la base deja la, n'a pas pu demarrer, et l'installateur web
+   verrouille a echoue (« Failed to connect »). Il a fallu arreter l'ancien MariaDB et tout reinstaller. Le
+   port de l'ecran DoliWamp ne deplace pas sa base de maniere fiable ; l'arret du service ci-dessus, oui.
+   Si la ligne n'a montre aucun conflit, SAUTEZ ce geste (installez sur 3306).
+
+GESTE 3 — LANCER L'INSTALLATEUR ET NOTER :
+   Double-cliquez <cle>:\DoliWamp-24.0.4.exe (ou lancez-le depuis PowerShell). Pendant l'installation :
+      - PAS BESOIN DE DONNEES DE DEMONSTRATION : l'eclaireur lit la STRUCTURE (tables, reglages, droits),
+        JAMAIS une valeur (voir l'en-tete de MON-DOLIBARR) ; une base installee suffit. DoliWamp
+        24.0.4 ne l'a d'ailleurs PAS proposee sur le Lenovo le 27 decembre 2026 — et ce n'est pas un
+        probleme. Si une version la propose, acceptez ou refusez : sans effet sur l'eclaireur.
+      - NOTEZ le mot de passe admin de la base (MySQL/MariaDB) que DoliWamp vous fait choisir ;
+      - NOTEZ le nom de la base (par defaut « dolibarr »), le port (3306) et le dossier du code
+        « htdocs » (chez DoliWamp 24.0.4, mesure sur le Lenovo : C:\dolibarr\www\dolibarr\htdocs).
+   Ouvrez Dolibarr une fois dans le navigateur (il finit l'install), et notez la VERSION affichee
+   (« A propos » / page d'accueil) : c'est la version sur laquelle l'eclaireur passera.
+
+------------------------------------------------------------------------------------------------
+ENSUITE
+------------------------------------------------------------------------------------------------
+Dolibarr est debout. Passez a MON-DOLIBARR.txt : les 4 gestes de l'usage reel (creer le compte
+de lecture SELECT, passer l'eclaireur, lire le compte deterministe). Rien n'est tape en clair nulle part.

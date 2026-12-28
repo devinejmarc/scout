@@ -1,0 +1,41 @@
+{
+ "_": "CE QUE LA RECETTE DE LA BASE ÉTALON DES 45 CAS PREND POUR DOLIBARR 24.0.0 — 13 décembre 2026, mandat Q de Boss (« la base étalon se refait depuis le dépôt »). Lu par banc-de-gestes/construire/installer-la-base-etalon.js, qui ne connaît ni version ni chemin. Aucun secret ici : les comptes sont nommés par leur cible au trousseau, et la recette les y demande. Aucune donnée client : la base est celle que l'installateur officiel pose, et rien d'autre. La base étalon d'origine (dolibarr_ref_24000, 9 novembre 2026) a été faite par l'installateur officiel lancé en ligne de commande (check.php, step1.php, step2.php, step5.php) ; ici, le fichier de connexion n'est pas écrit par step1.php, qui y met le mot de passe en clair (install/step1.php l.953), mais par la recette, sur son modèle (l.892-1000), le mot de passe lu par getenv() — puis step2.php et step5.php font le reste, comme le 9 novembre.",
+ "logiciel": "dolibarr",
+ "version": "24.0.0",
+ "paquet": {
+  "_": "le paquet officiel de l'éditeur, tel qu'il se télécharge (fond-de-carte/NOTICE.md, « LA SOURCE ») : son empreinte, le dossier qu'il porte, sa liste signée et l'empreinte de celle-ci",
+  "sha256": "ee08409dfe0dc8c1bba776a1610214a33423a9f6e17d4d53ecb87e6be311c93a",
+  "octets": 95201521,
+  "dossier": "dolibarr-24.0.0",
+  "liste_signee": "htdocs/install/filelist-24.0.0.xml",
+  "liste_signee_sha256": "528746c44823655122c57ade05ea207b13e3def3bf42c9a413fd02e30e94e2f0"
+ },
+ "base": {
+  "_": "la base est créée par le compte d'installation, sous un nom qu'il a le droit de créer ; le jeu de caractères est celui que l'installateur donnerait lui-même (core/db/mysqli.class.php l.730-731, install/inc.php l.290-294), celui du 9 novembre",
+  "forme_du_nom": "^test_traql_bac_[a-z0-9_]+$",
+  "jeu_de_caracteres": "utf8",
+  "collation": "utf8_unicode_ci",
+  "hote": "127.0.0.1",
+  "port": 3306,
+  "prefixe": "llx_"
+ },
+ "comptes": {
+  "_": "LES COMPTES NE SONT PAS SUPPOSÉS EXISTER — mandat BM de Boss, 20 décembre 2026 (point 1) : banc-de-gestes/construire/creer-les-comptes-etalon.js les crée, à partir de rien, avec EXACTEMENT les droits ci-dessous, lus ici et nulle part ailleurs. Le compte de lecture n'a AUCUN droit d'écriture. Jusqu'au 20 décembre 2026, la recette les supposait présents ; sur ce poste ils l'étaient depuis novembre, sur une machine neuve G9 tombait. « sur » est la portée SQL (les underscores échappés pour LIKE) ; « hotes » sont les deux étiquettes de la boucle locale, pour que le pilote mysql2 (TCP 127.0.0.1) et le client joignent le compte quelle que soit la résolution de noms.",
+  "sur": "test\\_traql\\_bac\\_%",
+  "hotes": ["localhost", "127.0.0.1"],
+  "createur": { "compte": "root", "variable": "TRAQL_MDP_MARIADB_RACINE", "_": "le compte d'administration de MariaDB (celui de G3), par lequel creer-les-comptes-etalon.js crée les deux comptes ci-dessous ; sans cible au trousseau — son mot de passe se donne masqué, dans la fenêtre seulement, jamais dans un fichier" },
+  "installation": { "compte": "banc", "cible": "TraQL-dolibarr-banc", "variable": "TRAQL_MDP_DOLIBARR_BANC", "droits": "ALL PRIVILEGES", "_": "tous les droits sur test_traql_bac_%, aucun droit global (mesuré le 12 décembre 2026) : il crée la base et l'installateur y pose les tables" },
+  "lecture": { "compte": "traql", "cible": "TraQL-dolibarr", "variable": "TRAQL_MDP_DOLIBARR", "droits": "SELECT", "_": "SELECT seul sur test_traql_bac_% : le compte qui relève, l'éclaireur, et c'est par lui que la recette vérifie ; AUCUN droit d'écriture" }
+ },
+ "php": {
+  "_": "les extensions et les réglages de ref-24000/2-installer.js du 9 novembre 2026 (l.71-76), repris tels quels",
+  "extensions": ["mysqli", "mbstring", "intl", "gd", "curl", "fileinfo", "openssl", "zip"],
+  "reglages": ["memory_limit=1024M", "max_execution_time=0", "display_errors=stderr", "error_reporting=E_ALL", "date.timezone=Asia/Bangkok", "variables_order=EGPCS"]
+ },
+ "installation": {
+  "adresse_ecrite": "http://127.0.0.1:8794",
+  "administrateur": "admin",
+  "pages": [["step2.php", "set", "auto"], ["step5.php", "", "", "auto", "set"]],
+  "_": "les pages de l'installateur, dans l'ordre du 9 novembre (ref-24000/2-installer.js) ; check.php et step1.php ne tournent pas : ils ne font qu'écrire le fichier de connexion et créer le dossier des documents, et la recette le fait sans mettre de mot de passe sur le disque"
+ }
+}

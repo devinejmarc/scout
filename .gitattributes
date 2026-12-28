@@ -1,0 +1,4 @@
+# The kit is published byte for byte: NO line-ending conversion, on any platform.
+# The fingerprints (the scout's frozen fingerprint, EMPREINTES.txt) are computed on these exact
+# bytes (LF). A CRLF conversion on clone would make every one of them fail. "-text" keeps the bytes.
+* -text

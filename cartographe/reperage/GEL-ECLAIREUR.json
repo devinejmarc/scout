@@ -1,0 +1,106 @@
+{
+ "_": "GEL RÉDUIT POUR LE KIT — produit par cartographe/gel-pour-le-kit.js depuis le gel du dépôt, jamais à la main. Il ne porte QUE ce que lisent G7 (empreintes brutes des fichiers de l'aller et des deux outils) et G8/le rack (empreintes entières par moteur). Le récit des dégels et les chemins de travail n'y sont pas.",
+ "eclaireur": "l'éclaireur de TraQL, tel que l'atelier le pose dans l'aller, pour chaque moteur que son jeu sert",
+ "fige_le": "2026-12-17",
+ "commit": "53e7378",
+ "fichiers": [
+  {
+   "chemin": "eclaireur/adaptateur-mysql.js",
+   "octets": 16782,
+   "sha256": "1e70e0004feab2c011a1ad29e7c1712a6889127efab6ac037e494ce49ed72998"
+  },
+  {
+   "chemin": "eclaireur/adaptateur-postgresql.js",
+   "octets": 34862,
+   "sha256": "9bf9c1a84dbba927d5bc0d9f1c65cb5a924b3a8e16aad779cc92b73b2bed67a4"
+  },
+  {
+   "chemin": "eclaireur/adaptateur.js",
+   "octets": 20604,
+   "sha256": "d7e1da998dfc3214de9fd7cd7e97ee4752c8a826480b43e0a32d6c794a0a83f8"
+  },
+  {
+   "chemin": "eclaireur/carte.js",
+   "octets": 2481,
+   "sha256": "4469c5003bd812299c74f447a92e3af52327228aac130e93cbd079d7c290eba3"
+  },
+  {
+   "chemin": "eclaireur/eclaireur.js",
+   "octets": 13234,
+   "sha256": "b2cae2d28ef4954a88609e50bf508e42e8b21be118a4c95bccf5550b1eae71d7"
+  },
+  {
+   "chemin": "eclaireur/ecrire.js",
+   "octets": 5579,
+   "sha256": "f6ac6c8073b6c49df5d528b0b86a8c741cc0244afbf609daa99361f635bd04f6"
+  },
+  {
+   "chemin": "eclaireur/instructions.js",
+   "octets": 63165,
+   "sha256": "29e59e3b99a4af4024fd3bc463ad4651bcb8ce84fd7a22947f43dd3caaf2970e"
+  },
+  {
+   "chemin": "eclaireur/pieces.json",
+   "octets": 800,
+   "sha256": "dcec5ae622fc3ccb5ddbeb4c168af8aadbbd60f08d1d311166d499aa14ebb4c1"
+  }
+ ],
+ "photos_d_autres_registres": [
+  {
+   "chemin": "eclaireur/moteurs/mysql.json",
+   "octets": 7579,
+   "sha256": "ae66e97b1909e9cbdb76eef56048507554a38178fd9dde65d2b1d5c1e92b4a4c",
+   "fige_par": "cartographe/reperage/GEL-PERFO-DOLIBARR-24.0.0.json"
+  }
+ ],
+ "outils_de_verification": [
+  {
+   "chemin": "bibliotheque/empreinte-stable/empreinte-stable.js",
+   "octets": 5070,
+   "sha256": "0f2e0464edd9201d89501c25051e1696f7fdb7ada8f86300be3352db771ee4bd"
+  },
+  {
+   "chemin": "cartographe/empreinte-de-l-eclaireur.js",
+   "octets": 5141,
+   "sha256": "14aefa43ab41d8d991aeaa19005eeb7be75f8f09e1268b0e6bf6e2e5ff1f2b94"
+  }
+ ],
+ "moteurs": {
+  "mysql": {
+   "empreinte_entiere": "503c00ef519a1f54893818da63950abb524b09106d255110dc3535461ff0e539",
+   "aller": {
+    "eclaireur/adaptateur.js": "eclaireur/adaptateur.js",
+    "eclaireur/carte.js": "eclaireur/carte.js",
+    "eclaireur/eclaireur.js": "eclaireur/eclaireur.js",
+    "eclaireur/ecrire.js": "eclaireur/ecrire.js",
+    "eclaireur/instructions.js": "eclaireur/instructions.js",
+    "eclaireur/moteurs/mysql.json": "eclaireur/moteurs/mysql.json",
+    "eclaireur/pieces.json": "eclaireur/pieces.json"
+   }
+  },
+  "mysql8": {
+   "empreinte_entiere": "665ff285a7546fafd559ffa5c36db15c94ed1dbb4903989a93366c5da6a81828",
+   "aller": {
+    "eclaireur/adaptateur.js": "eclaireur/adaptateur-mysql.js",
+    "eclaireur/carte.js": "eclaireur/carte.js",
+    "eclaireur/eclaireur.js": "eclaireur/eclaireur.js",
+    "eclaireur/ecrire.js": "eclaireur/ecrire.js",
+    "eclaireur/instructions.js": "eclaireur/instructions.js",
+    "eclaireur/moteurs/mysql.json": "eclaireur/moteurs/mysql.json",
+    "eclaireur/pieces.json": "eclaireur/pieces.json"
+   }
+  },
+  "postgresql": {
+   "empreinte_entiere": "4f69e87e00a09286842ab81e3926ed5ea5cacbbc194ba02b313ec7324e9ce5a6",
+   "aller": {
+    "eclaireur/adaptateur.js": "eclaireur/adaptateur-postgresql.js",
+    "eclaireur/carte.js": "eclaireur/carte.js",
+    "eclaireur/eclaireur.js": "eclaireur/eclaireur.js",
+    "eclaireur/ecrire.js": "eclaireur/ecrire.js",
+    "eclaireur/instructions.js": "eclaireur/instructions.js",
+    "eclaireur/moteurs/mysql.json": "eclaireur/moteurs/mysql.json",
+    "eclaireur/pieces.json": "eclaireur/pieces.json"
+   }
+  }
+ }
+}

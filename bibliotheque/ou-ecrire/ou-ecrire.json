@@ -1,0 +1,13 @@
+{
+ "_": "LES LIEUX D'ECRITURE -- valeurs neutres pour le kit du tiers : aucun chemin du poste. Le rejeu (passer-l-eclaireur, comparer-au-tiers) n'ecrit pas de bac ; il ecrit la ou le tiers le dit (option --ou, dossier releves/). montage.js ne lit d'ici que « volumes_refuses », vide, pour ne refuser aucun volume du tiers.",
+ "racine": ".",
+ "lieux": {
+  "bacs": "bacs",
+  "clones": "clones",
+  "colis": "colis",
+  "copies": "copies",
+  "temoins": "temoins",
+  "fond-de-carte": "fond-de-carte"
+ },
+ "volumes_refuses": []
+}

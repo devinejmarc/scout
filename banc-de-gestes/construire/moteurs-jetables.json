@@ -1,0 +1,75 @@
+{
+ "_": "LES MOTEURS JETABLES DE rejouer.js -- mandat de Boss du 27 decembre 2026 (« refaire la chaine de preuve de zero »). CE QUI DIFFERE D'UN MOTEUR A L'AUTRE EST UNE DONNEE DECLAREE (CLAUDE.md §0, regle 2) : l'adresse officielle du paquet, son empreinte publiee, la version eprouvee, le dossier d'etalon, la base, le port jetable, le pilote PHP et le type de recette. rejouer.js lit ceci et nulle part ailleurs ; il ne connait aucun moteur en dur. La MECANIQUE de montage (init du datadir, demarrage, root/superuser jetable, comptes neufs) est le travail de rejouer.js, car les trois moteurs s'initialisent reellement differemment -- ce n'est pas une regle metier « si odoo », c'est la mecanique d'un binaire de serveur.",
+ "_empreinte": "L'empreinte est VERIFIEE contre la somme publiee par l'editeur dans le MEME dossier que le telechargement (sha256sums.txt pour MariaDB). rejouer.js refuse si l'empreinte mesuree differe.",
+ "moteurs": {
+  "mariadb": {
+   "famille": "mysql",
+   "version": "12.3.2",
+   "url": "https://archive.mariadb.org/mariadb-12.3.2/winx64-packages/mariadb-12.3.2-winx64.zip",
+   "sha256": "67347c129eb9c5923d002ea34fbfa27c60eb95d36dd73b85af2651cdeceecac5",
+   "octets": 103730527,
+   "zip": "mariadb-12.3.2-winx64.zip",
+   "dossier": "mariadb-12.3.2-winx64",
+   "bin": "mariadb-12.3.2-winx64/bin",
+   "type": "mysqli",
+   "declaration": "base-etalon-24.0.0.json",
+   "moteur_passage": "mysql",
+   "etalon": "etalons",
+   "base": "test_traql_bac_t1",
+   "port": 3326
+  },
+  "mysql8": {
+   "famille": "mysql",
+   "version": "8.4.13.1",
+   "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+   "sha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382",
+   "octets": 281355352,
+   "zip": "mysql-8.4.13.1-winx64.zip",
+   "dossier": "mysql-8.4.13.1-winx64",
+   "bin": "mysql-8.4.13.1-winx64/bin",
+   "type": "mysqli",
+   "declaration": "base-etalon-24.0.0.json",
+   "moteur_passage": "mysql8",
+   "etalon": "etalons-mysql8",
+   "base": "test_traql_bac_my8",
+   "port": 3324
+  },
+  "postgresql": {
+   "famille": "pg",
+   "version": "17.12-4",
+   "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64-binaries.zip",
+   "sha256": "a8cc32b7b87f849fe02f53a07a08f5f3fea1941bd607d347f1454e0502806a08",
+   "octets": 386261230,
+   "zip": "postgresql-17.12-4-windows-x64-binaries.zip",
+   "dossier": "pgsql",
+   "bin": "pgsql/bin",
+   "type": "pgsql",
+   "declaration": "base-etalon-24.0.0-pgsql.json",
+   "moteur_passage": "postgresql",
+   "etalon": "etalons-postgresql",
+   "base": "test_traql_bac_pg17",
+   "port": 5433
+  }
+ },
+ "outils": {
+  "_": "PHP ET LE PAQUET DOLIBARR, telecharges+verifies par rejouer.js (url+sha), comme les moteurs -- decision de Boss du 27 decembre 2026 (faire fondre les prerequis). --php / --paquet restent possibles en option. Les secrets banc/traql, eux, sont generes en memoire par rejouer (pas un telechargement).",
+  "php": {
+   "version": "8.3.38",
+   "url": "https://windows.php.net/downloads/releases/archives/php-8.3.38-nts-Win32-vs16-x64.zip",
+   "sha256": "609140c75d5a7af995ab350be3f5a0013940b9c36bfb5d7396ce11c94a50ca03",
+   "octets": 34232877,
+   "zip": "php-8.3.38-nts-Win32-vs16-x64.zip",
+   "dossier": "php-8.3.38",
+   "sha_publie": "editeur : windows.php.net/downloads/releases/sha256sum.txt porte la MEME ligne (609140c7...) pour php-8.3.38-nts-Win32-vs16-x64.zip -- verifie le 27 decembre 2026"
+  },
+  "dolibarr": {
+   "version": "24.0.0",
+   "url": "https://downloads.sourceforge.net/project/dolibarr/Dolibarr%20ERP-CRM/24.0.0/dolibarr-24.0.0.zip",
+   "sha256": "ee08409dfe0dc8c1bba776a1610214a33423a9f6e17d4d53ecb87e6be311c93a",
+   "octets": 95201521,
+   "sha256_est_le_notre": true,
+   "zip": "dolibarr-24.0.0.zip",
+   "sha_publie": "SourceForge publie « SHA-256: ee08409d...c93a » sur la page du fichier dolibarr-24.0.0.zip -- IDENTIQUE au notre (verifie le 27 decembre 2026) ; md5 publie au flux du projet : 1d8d105b9d47c42a8647aed2575cc43f (= md5 de notre zip). L'editeur n'expose pas de sha1 pour ce fichier."
+  }
+ }
+}

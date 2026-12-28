@@ -1,0 +1,94 @@
+﻿PASSER L'ECLAIREUR SUR UN VRAI DOLIBARR (L'USAGE REEL) — SUR LE LENOVO
+=====================================================================
+Pose par le conseil, mandat « refaire la chaine de preuve » (etape 5), 27 decembre 2026.
+But : prouver que l'eclaireur tourne sur un Dolibarr QUE NOUS N'AVONS PAS FABRIQUE — installe par
+l'installateur officiel de Windows —, et qu'il en rend un COMPTE DETERMINISTE (chaque ligne renvoie
+a une case : carte + numero + K-code ; aucune valeur inventee). C'est l'usage que verra un client.
+
+------------------------------------------------------------------------------------------------
+CE QUI A ETE MESURE LE 27 DECEMBRE 2026, ET QU'IL FAUT SAVOIR
+------------------------------------------------------------------------------------------------
+L'installateur officiel Windows est DoliWamp. MESURE LE 27 DECEMBRE 2026 (la LISTE REELLE du dossier
+officiel SourceForge, pas le wiki) : le dossier porte 24.0.4, 24.0.3, 22.0.4, 21.x, 18.x — et AUCUN
+23.0.1 (le sous-dossier 23.0.1 rend 404). On prend donc DoliWamp-24.0.4.exe, le plus recent.
+(Une note anterieure de ce document disait « DoliWamp plafonne a la 23.0.1, aucune build 24.0.0 », sur
+la seule foi du wiki ; la liste du dossier la CONTREDIT — c'est la famille #10, doc contre fichier.
+Corrigee ici le 27 decembre 2026.)
+
+C'EST MIEUX QUE 23.0.1, et voici pourquoi : DoliWamp 24.0.4 a la MEME majeure.mineure (24.0) que notre
+etalon 24.0.0, et l'eclaireur PASSE DE TOUTE FACON SUR TOUTE VERSION (la version n'est qu'une entree —
+correction de Boss du 27 decembre 2026). Donc :
+  - La preuve de l'usage reel se fait sur DoliWamp A SA VERSION OFFICIELLE (24.0.4) ; elle prouve
+    l'eclaireur sur une install qu'on n'a PAS faite.
+  - Le juge n'est PAS l'egalite a l'octet avec l'etalon 24.0.0 (comparer-au-tiers ne sert PAS ici :
+    autre install, et 24.0.4 n'est pas 24.0.0). Le juge est le COMPTE DETERMINISTE que
+    passer-sur-mon-dolibarr imprime : chaque ligne cite sa case. On le lit, on le colle.
+  - L'egalite a l'octet contre l'etalon 24.0.0, elle, reste prouvee ailleurs : REJOUABLE-PAR-UN-TIERS
+    (base 24.0.0 refaite depuis le zip de l'editeur). Les deux preuves sont distinctes, et voulues.
+
+------------------------------------------------------------------------------------------------
+CE QUE VOUS AVEZ DEJA (du rejeu REJOUABLE-PAR-UN-TIERS), ET QU'ON NE REFAIT PAS
+------------------------------------------------------------------------------------------------
+  - Le kit extrait dans un dossier NEUF (prerequis P1 de REJOUABLE-PAR-UN-TIERS). Si ce n'est pas fait, faites-le.
+  - Le node_modules est DEJA dans le kit (mysql2 compris) : « npm ci » n'est plus un prerequis (prerequis
+    fondus le 27 decembre 2026 ; REJOUABLE-PAR-UN-TIERS n'a plus de P6).
+  - Node (toute LTS recente convient).
+  - PHP n'est PAS requis ici : DoliWamp apporte le sien.
+Terminal = PowerShell. Chaque bloc se colle SEUL ; chaque saisie masquee se tape UNE A LA FOIS.
+Toutes les commandes node se lancent DEPUIS LE DOSSIER DU KIT (celui qui contient eclaireur/ et
+cartographe/).
+
+------------------------------------------------------------------------------------------------
+ETAPE A — INSTALLER DOLIBARR PAR DOLIWAMP (l'installateur officiel Windows)
+------------------------------------------------------------------------------------------------
+L'installation de Dolibarr par DoliWamp est decrite PAS A PAS dans INSTALLER-DOLIWAMP.txt
+(a cote de ce document) : la ligne lecture seule qui dit si un MariaDB/MySQL gene deja le port 3306,
+puis 3 gestes (verifier l'empreinte du .exe sur la cle, liberer 3306 s'il est pris, lancer
+l'installateur). Faites-les, PUIS revenez ici.
+A son geste 3, vous aurez NOTE : le mot de passe admin de la base, le nom de la base (defaut
+« dolibarr »), le port (3306), le dossier « htdocs », et la VERSION affichee.
+C'est la version sur laquelle l'eclaireur passe. Ce sont ces valeurs que vous mettez aux <...> ci-dessous.
+
+------------------------------------------------------------------------------------------------
+LES 3 GESTES APRES L'INSTALLATION (le geste « choisir un mot de passe » a DISPARU)
+------------------------------------------------------------------------------------------------
+Remplacez <...> par vos valeurs (le htdocs de l'etape A, la base, le port). Rien n'est tape en clair.
+VOUS NE CHOISISSEZ PLUS DE MOT DE PASSE POUR LE COMPTE DE LECTURE (correction du 28 decembre 2026, apres le
+test Lenovo) : un mot de passe fait de mots pouvait apparaitre dans un chemin de htdocs, que la garde refuse a
+bon droit. Desormais creer-compte-lecture le TIRE AU HASARD, le RANGE au trousseau, et passer-sur-mon-dolibarr
+le RELIT tout seul — il n'est jamais tape ni affiche.
+
+GESTE 1 — le mot de passe d'administration de la base (celui de l'etape A.3), en SAISIE MASQUEE :
+   $a = Read-Host -AsSecureString "Mot de passe admin de la base (DoliWamp)"
+   $env:TRAQL_MDP_ADMIN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($a))
+
+GESTE 2 — CREER le compte de lecture (SELECT seul sur la base, aucun droit d'ecriture ni global) :
+   node banc-de-gestes/construire/creer-compte-lecture.js --base <dolibarr> --compte traql_lecture --port <3306>
+   VOUS NE TAPEZ AUCUN MOT DE PASSE ICI : creer-compte-lecture le TIRE AU HASARD (32 caracteres) et le RANGE au
+   trousseau de Windows, sans jamais l'afficher. Le geste 3 le relira tout seul.
+   Attendu : « VERT — le compte de lecture « traql_lecture » est cree … SELECT seul … AUCUN droit d'ecriture,
+   AUCUN droit global (relu par information_schema) ; mot de passe : tire au hasard … et range au trousseau ».
+   (Pour relire le SQL sans rien poser : ajoutez --dire ; le mot de passe y est masque.)
+
+GESTE 3 — PASSER l'eclaireur et IMPRIMER le compte deterministe :
+   node banc-de-gestes/mesurer/passer-sur-mon-dolibarr.js --moteur mysql --base <dolibarr> --compte traql_lecture --htdocs <C:\dolibarr\www\dolibarr\htdocs> --port <3306> --sortie <un dossier neuf>
+   (« --moteur mysql » car DoliWamp est MariaDB/MySQL. Le mot de passe du compte de lecture est RELU au
+   trousseau, jamais tape. Si votre base est ailleurs que 127.0.0.1, ajoutez --hote <h>.)
+
+------------------------------------------------------------------------------------------------
+CE QUE BOSS VOIT A LA FIN, ET CE QU'IL COLLE
+------------------------------------------------------------------------------------------------
+A la fin du geste 3, l'ecran imprime :
+   « CE QUE L'ECLAIREUR A COMPTE SUR « <dolibarr> » (mysql) »
+   puis, carte par carte (100 fichiers, 200 structure, 300 reglages, 400 environnement/droits), une
+   LIGNE PAR CASE : son numero, son K-code, son objet, sa valeur, et entre crochets « [carte NNN,
+   case NNN] » — le temoin. En bas : le chemin des releves complets (octet a octet).
+
+CE QUE VOUS NOUS RAPPORTEZ (collez tel quel, a contact@traql.dev) :
+   - la VERSION de Dolibarr affichee (etape A.4) ;
+   - le bloc « CE QUE L'ECLAIREUR A COMPTE … » en entier (c'est le compte de temoins) ;
+   - une ligne par geste : « Gn | obtenu : … | annonce : … » (comme RESULTATS.txt).
+
+SI UN GESTE S'ARRETE : il nomme la cause (mot de passe admin faux, greffon de root, journal allume,
+NO_BACKSLASH_ESCAPES, htdocs introuvable). Lisez-la, corrigez, relancez le
+bloc. Ne devinez pas, ne contournez pas. Aucun mot de passe n'est jamais affiche ni journalise.

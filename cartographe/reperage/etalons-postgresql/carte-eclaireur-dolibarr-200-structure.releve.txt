@@ -1,0 +1,1926 @@
+#	02	structure de la base	cases	8	ouvert	8	fermé	0
+211	(K06)	ouvert
+	275
+212	(K49)	ouvert
+	0
+213	(K73)	ouvert
+	llx_accounting_account	18
+	llx_accounting_fiscalyear	10
+	llx_accounting_groups_account	3
+	llx_accounting_journal	6
+	llx_accounting_system	7
+	llx_actioncomm	50
+	llx_actioncomm_extrafields	4
+	llx_actioncomm_reminder	14
+	llx_actioncomm_resources	7
+	llx_adherent	45
+	llx_adherent_extrafields	4
+	llx_adherent_type	15
+	llx_adherent_type_extrafields	4
+	llx_adherent_type_lang	7
+	llx_bank	25
+	llx_bank_account	43
+	llx_bank_account_extrafields	4
+	llx_bank_extrafields	4
+	llx_bank_url	6
+	llx_blockedlog	27
+	llx_bookmark	9
+	llx_bordereau_cheque	15
+	llx_boxes	8
+	llx_boxes_def	6
+	llx_c_action_trigger	7
+	llx_c_actioncomm	10
+	llx_c_availability	7
+	llx_c_barcode_type	6
+	llx_c_chargesociales	8
+	llx_c_civility	5
+	llx_c_country	11
+	llx_c_currencies	6
+	llx_c_departements	8
+	llx_c_ecotaxe	7
+	llx_c_effectif	5
+	llx_c_email_senderprofile	10
+	llx_c_email_templates	22
+	llx_c_field_list	13
+	llx_c_format_cards	18
+	llx_c_forme_juridique	8
+	llx_c_holiday_types	11
+	llx_c_hrm_department	5
+	llx_c_hrm_function	6
+	llx_c_hrm_public_holiday	11
+	llx_c_incoterms	5
+	llx_c_input_method	5
+	llx_c_input_reason	5
+	llx_c_invoice_subtype	6
+	llx_c_lead_status	6
+	llx_c_paiement	9
+	llx_c_paper_format	8
+	llx_c_payment_term	13
+	llx_c_product_nature	4
+	llx_c_product_thirdparty_relation_type	4
+	llx_c_propalst	5
+	llx_c_prospectcontactlevel	5
+	llx_c_prospectlevel	5
+	llx_c_regions	7
+	llx_c_revenuestamp	8
+	llx_c_shipment_mode	9
+	llx_c_shipment_package_type	5
+	llx_c_socialnetworks	7
+	llx_c_stcomm	6
+	llx_c_stcommcontact	5
+	llx_c_transport_mode	5
+	llx_c_tva	18
+	llx_c_type_contact	8
+	llx_c_type_fees	8
+	llx_c_type_resource	4
+	llx_c_typent	7
+	llx_c_units	8
+	llx_c_ziptown	8
+	llx_categorie	17
+	llx_categorie_account	3
+	llx_categorie_actioncomm	3
+	llx_categorie_contact	3
+	llx_categorie_fournisseur	3
+	llx_categorie_lang	5
+	llx_categorie_lang_extrafields	4
+	llx_categorie_member	3
+	llx_categorie_product	3
+	llx_categorie_project	3
+	llx_categorie_societe	3
+	llx_categorie_supplier_invoice	3
+	llx_categorie_supplier_order	3
+	llx_categorie_user	3
+	llx_categories_extrafields	4
+	llx_category_bankline	3
+	llx_chargesociales	22
+	llx_commande	59
+	llx_commande_extrafields	4
+	llx_commande_fournisseur	50
+	llx_commande_fournisseur_extrafields	4
+	llx_commande_fournisseur_log	7
+	llx_commande_fournisseurdet	39
+	llx_commande_fournisseurdet_extrafields	4
+	llx_commandedet	44
+	llx_commandedet_extrafields	4
+	llx_comment	10
+	llx_const	8
+	llx_contrat	35
+	llx_contrat_extrafields	4
+	llx_contratdet	46
+	llx_contratdet_extrafields	4
+	llx_cronjob	36
+	llx_default_values	7
+	llx_delivery	23
+	llx_delivery_extrafields	4
+	llx_deliverydet	11
+	llx_deliverydet_extrafields	4
+	llx_document_model	7
+	llx_ecm_directories	15
+	llx_ecm_directories_extrafields	4
+	llx_ecm_files	30
+	llx_ecm_files_extrafields	4
+	llx_element_categorie	4
+	llx_element_contact	7
+	llx_element_element	6
+	llx_element_resources	10
+	llx_element_time	19
+	llx_emailcollector_emailcollector	30
+	llx_emailcollector_emailcollectoraction	11
+	llx_emailcollector_emailcollectorfilter	10
+	llx_entrepot	23
+	llx_entrepot_extrafields	4
+	llx_establishment	19
+	llx_eventorganization_conferenceorboothattendee	24
+	llx_eventorganization_conferenceorboothattendee_extrafields	4
+	llx_events	13
+	llx_expedition	37
+	llx_expedition_extrafields	4
+	llx_expedition_package	14
+	llx_expeditiondet	13
+	llx_expeditiondet_batch	8
+	llx_expeditiondet_extrafields	4
+	llx_expensereport	45
+	llx_expensereport_det	41
+	llx_expensereport_det_extrafields	4
+	llx_expensereport_extrafields	4
+	llx_export_model	7
+	llx_extrafields	33
+	llx_facture	74
+	llx_facture_extrafields	4
+	llx_facture_fourn	59
+	llx_facture_fourn_det	40
+	llx_facture_fourn_det_extrafields	4
+	llx_facture_fourn_det_rec	41
+	llx_facture_fourn_det_rec_extrafields	4
+	llx_facture_fourn_extrafields	4
+	llx_facture_fourn_rec	44
+	llx_facture_fourn_rec_extrafields	4
+	llx_facture_rec	48
+	llx_facture_rec_extrafields	4
+	llx_facturedet	51
+	llx_facturedet_extrafields	4
+	llx_facturedet_rec	44
+	llx_facturedet_rec_extrafields	4
+	llx_fichinter	30
+	llx_fichinter_extrafields	4
+	llx_fichinter_rec	21
+	llx_fichinterdet	10
+	llx_fichinterdet_extrafields	4
+	llx_fichinterdet_rec	36
+	llx_holiday	30
+	llx_holiday_config	4
+	llx_holiday_extrafields	4
+	llx_holiday_logs	8
+	llx_holiday_users	4
+	llx_import_model	6
+	llx_links	9
+	llx_localtax	12
+	llx_mailing_unsubscribe	7
+	llx_menu	22
+	llx_multicurrency	7
+	llx_multicurrency_rate	7
+	llx_notify	12
+	llx_notify_def	12
+	llx_notify_def_object	8
+	llx_oauth_state	6
+	llx_oauth_token	18
+	llx_object_lang	7
+	llx_onlinesignature	9
+	llx_overwrite_trans	5
+	llx_paiement	20
+	llx_paiement_extrafields	4
+	llx_paiement_facture	7
+	llx_paiementcharge	12
+	llx_paiementfourn	16
+	llx_paiementfourn_facturefourn	7
+	llx_payment_donation	14
+	llx_payment_expensereport	12
+	llx_payment_loan	15
+	llx_payment_salary	21
+	llx_payment_various	19
+	llx_payment_various_extrafields	4
+	llx_payment_vat	12
+	llx_paymentexpensereport_expensereport	7
+	llx_pos_cash_fence	30
+	llx_pos_cash_fence_extrafields	4
+	llx_prelevement	5
+	llx_prelevement_bons	17
+	llx_prelevement_demande	20
+	llx_prelevement_lignes	10
+	llx_prelevement_rejet	9
+	llx_printing	10
+	llx_product	85
+	llx_product_association	7
+	llx_product_batch	8
+	llx_product_customer_price	25
+	llx_product_customer_price_extrafields	4
+	llx_product_customer_price_log	24
+	llx_product_extrafields	4
+	llx_product_fournisseur_price	36
+	llx_product_fournisseur_price_extrafields	4
+	llx_product_fournisseur_price_log	11
+	llx_product_lang	7
+	llx_product_lang_extrafields	4
+	llx_product_lot	22
+	llx_product_lot_extrafields	4
+	llx_product_price	29
+	llx_product_price_by_qty	17
+	llx_product_price_extrafields	4
+	llx_product_pricerules	5
+	llx_product_stock	6
+	llx_product_thirdparty	18
+	llx_projet	44
+	llx_projet_extrafields	4
+	llx_projet_task	27
+	llx_projet_task_extrafields	4
+	llx_propal	57
+	llx_propal_extrafields	4
+	llx_propal_merge_pdf_product	9
+	llx_propaldet	42
+	llx_propaldet_extrafields	4
+	llx_reception	32
+	llx_reception_extrafields	4
+	llx_receptiondet_batch	22
+	llx_receptiondet_batch_extrafields	4
+	llx_resource	27
+	llx_resource_extrafields	4
+	llx_rights_def	13
+	llx_salary	25
+	llx_salary_extrafields	4
+	llx_societe	100
+	llx_societe_account	22
+	llx_societe_commerciaux	5
+	llx_societe_contacts	8
+	llx_societe_extrafields	4
+	llx_societe_prices	6
+	llx_societe_remise	8
+	llx_societe_remise_except	29
+	llx_societe_remise_supplier	8
+	llx_societe_rib	52
+	llx_socpeople	43
+	llx_socpeople_extrafields	4
+	llx_stock_mouvement	19
+	llx_stock_mouvement_extrafields	4
+	llx_subscription	15
+	llx_supplier_proposal	43
+	llx_supplier_proposal_extrafields	4
+	llx_supplier_proposaldet	42
+	llx_supplier_proposaldet_extrafields	4
+	llx_tva	16
+	llx_user	84
+	llx_user_alert	4
+	llx_user_clicktodial	5
+	llx_user_employment	16
+	llx_user_extrafields	4
+	llx_user_param	4
+	llx_user_rib	21
+	llx_user_rights	4
+	llx_usergroup	9
+	llx_usergroup_extrafields	4
+	llx_usergroup_rights	4
+	llx_usergroup_user	4
+214	(K79)	ouvert
+	llx_accounting_account	4
+	llx_accounting_fiscalyear	1
+	llx_accounting_groups_account	1
+	llx_accounting_journal	2
+	llx_accounting_system	2
+	llx_actioncomm	14
+	llx_actioncomm_extrafields	2
+	llx_actioncomm_reminder	7
+	llx_actioncomm_resources	3
+	llx_adherent	5
+	llx_adherent_extrafields	2
+	llx_adherent_type	2
+	llx_adherent_type_extrafields	2
+	llx_adherent_type_lang	1
+	llx_bank	6
+	llx_bank_account	3
+	llx_bank_account_extrafields	2
+	llx_bank_extrafields	2
+	llx_bank_url	3
+	llx_blockedlog	8
+	llx_bookmark	2
+	llx_bordereau_cheque	2
+	llx_boxes	4
+	llx_boxes_def	2
+	llx_c_action_trigger	3
+	llx_c_actioncomm	2
+	llx_c_availability	2
+	llx_c_barcode_type	2
+	llx_c_chargesociales	1
+	llx_c_civility	2
+	llx_c_country	4
+	llx_c_currencies	2
+	llx_c_departements	3
+	llx_c_ecotaxe	2
+	llx_c_effectif	2
+	llx_c_email_senderprofile	2
+	llx_c_email_templates	3
+	llx_c_field_list	1
+	llx_c_format_cards	1
+	llx_c_forme_juridique	2
+	llx_c_holiday_types	2
+	llx_c_hrm_department	1
+	llx_c_hrm_function	1
+	llx_c_hrm_public_holiday	3
+	llx_c_incoterms	2
+	llx_c_input_method	2
+	llx_c_input_reason	2
+	llx_c_invoice_subtype	2
+	llx_c_lead_status	2
+	llx_c_paiement	2
+	llx_c_paper_format	1
+	llx_c_payment_term	2
+	llx_c_product_nature	2
+	llx_c_product_thirdparty_relation_type	1
+	llx_c_propalst	2
+	llx_c_prospectcontactlevel	1
+	llx_c_prospectlevel	1
+	llx_c_regions	3
+	llx_c_revenuestamp	1
+	llx_c_shipment_mode	2
+	llx_c_shipment_package_type	1
+	llx_c_socialnetworks	2
+	llx_c_stcomm	2
+	llx_c_stcommcontact	2
+	llx_c_transport_mode	2
+	llx_c_tva	3
+	llx_c_type_contact	3
+	llx_c_type_fees	2
+	llx_c_type_resource	2
+	llx_c_typent	2
+	llx_c_units	2
+	llx_c_ziptown	5
+	llx_categorie	2
+	llx_categorie_account	3
+	llx_categorie_actioncomm	3
+	llx_categorie_contact	3
+	llx_categorie_fournisseur	3
+	llx_categorie_lang	2
+	llx_categorie_lang_extrafields	2
+	llx_categorie_member	3
+	llx_categorie_product	3
+	llx_categorie_project	3
+	llx_categorie_societe	3
+	llx_categorie_supplier_invoice	3
+	llx_categorie_supplier_order	3
+	llx_categorie_user	3
+	llx_categories_extrafields	2
+	llx_category_bankline	1
+	llx_chargesociales	9
+	llx_commande	9
+	llx_commande_extrafields	2
+	llx_commande_fournisseur	4
+	llx_commande_fournisseur_extrafields	2
+	llx_commande_fournisseur_log	1
+	llx_commande_fournisseurdet	3
+	llx_commande_fournisseurdet_extrafields	2
+	llx_commandedet	3
+	llx_commandedet_extrafields	2
+	llx_comment	1
+	llx_const	2
+	llx_contrat	4
+	llx_contrat_extrafields	2
+	llx_contratdet	7
+	llx_contratdet_extrafields	2
+	llx_cronjob	7
+	llx_default_values	2
+	llx_delivery	5
+	llx_delivery_extrafields	2
+	llx_deliverydet	2
+	llx_deliverydet_extrafields	2
+	llx_document_model	2
+	llx_ecm_directories	4
+	llx_ecm_directories_extrafields	2
+	llx_ecm_files	4
+	llx_ecm_files_extrafields	2
+	llx_element_categorie	3
+	llx_element_contact	3
+	llx_element_element	3
+	llx_element_resources	3
+	llx_element_time	4
+	llx_emailcollector_emailcollector	4
+	llx_emailcollector_emailcollectoraction	3
+	llx_emailcollector_emailcollectorfilter	2
+	llx_entrepot	2
+	llx_entrepot_extrafields	2
+	llx_establishment	1
+	llx_eventorganization_conferenceorboothattendee	10
+	llx_eventorganization_conferenceorboothattendee_extrafields	2
+	llx_events	2
+	llx_expedition	6
+	llx_expedition_extrafields	2
+	llx_expedition_package	1
+	llx_expeditiondet	5
+	llx_expeditiondet_batch	2
+	llx_expeditiondet_extrafields	2
+	llx_expensereport	9
+	llx_expensereport_det	1
+	llx_expensereport_det_extrafields	2
+	llx_expensereport_extrafields	2
+	llx_export_model	2
+	llx_extrafields	2
+	llx_facture	13
+	llx_facture_extrafields	2
+	llx_facture_fourn	9
+	llx_facture_fourn_det	5
+	llx_facture_fourn_det_extrafields	2
+	llx_facture_fourn_det_rec	1
+	llx_facture_fourn_det_rec_extrafields	1
+	llx_facture_fourn_extrafields	2
+	llx_facture_fourn_rec	5
+	llx_facture_fourn_rec_extrafields	2
+	llx_facture_rec	6
+	llx_facture_rec_extrafields	2
+	llx_facturedet	4
+	llx_facturedet_extrafields	2
+	llx_facturedet_rec	1
+	llx_facturedet_rec_extrafields	2
+	llx_fichinter	3
+	llx_fichinter_extrafields	2
+	llx_fichinter_rec	5
+	llx_fichinterdet	2
+	llx_fichinterdet_extrafields	2
+	llx_fichinterdet_rec	1
+	llx_holiday	8
+	llx_holiday_config	2
+	llx_holiday_extrafields	2
+	llx_holiday_logs	1
+	llx_holiday_users	1
+	llx_import_model	2
+	llx_links	2
+	llx_localtax	1
+	llx_mailing_unsubscribe	2
+	llx_menu	2
+	llx_multicurrency	1
+	llx_multicurrency_rate	1
+	llx_notify	1
+	llx_notify_def	1
+	llx_notify_def_object	1
+	llx_oauth_state	1
+	llx_oauth_token	1
+	llx_object_lang	2
+	llx_onlinesignature	1
+	llx_overwrite_trans	2
+	llx_paiement	1
+	llx_paiement_extrafields	2
+	llx_paiement_facture	4
+	llx_paiementcharge	2
+	llx_paiementfourn	1
+	llx_paiementfourn_facturefourn	4
+	llx_payment_donation	1
+	llx_payment_expensereport	1
+	llx_payment_loan	1
+	llx_payment_salary	6
+	llx_payment_various	1
+	llx_payment_various_extrafields	2
+	llx_payment_vat	1
+	llx_paymentexpensereport_expensereport	1
+	llx_pos_cash_fence	1
+	llx_pos_cash_fence_extrafields	2
+	llx_prelevement	2
+	llx_prelevement_bons	2
+	llx_prelevement_demande	4
+	llx_prelevement_lignes	2
+	llx_prelevement_rejet	1
+	llx_printing	1
+	llx_product	12
+	llx_product_association	3
+	llx_product_batch	4
+	llx_product_customer_price	4
+	llx_product_customer_price_extrafields	2
+	llx_product_customer_price_log	1
+	llx_product_extrafields	2
+	llx_product_fournisseur_price	5
+	llx_product_fournisseur_price_extrafields	2
+	llx_product_fournisseur_price_log	3
+	llx_product_lang	2
+	llx_product_lang_extrafields	2
+	llx_product_lot	2
+	llx_product_lot_extrafields	2
+	llx_product_price	3
+	llx_product_price_by_qty	3
+	llx_product_price_extrafields	2
+	llx_product_pricerules	2
+	llx_product_stock	4
+	llx_product_thirdparty	1
+	llx_projet	6
+	llx_projet_extrafields	2
+	llx_projet_task	5
+	llx_projet_task_extrafields	2
+	llx_propal	11
+	llx_propal_extrafields	2
+	llx_propal_merge_pdf_product	1
+	llx_propaldet	3
+	llx_propaldet_extrafields	2
+	llx_reception	6
+	llx_reception_extrafields	2
+	llx_receptiondet_batch	5
+	llx_receptiondet_batch_extrafields	2
+	llx_resource	5
+	llx_resource_extrafields	2
+	llx_rights_def	1
+	llx_salary	10
+	llx_salary_extrafields	2
+	llx_societe	15
+	llx_societe_account	8
+	llx_societe_commerciaux	2
+	llx_societe_contacts	2
+	llx_societe_extrafields	2
+	llx_societe_prices	1
+	llx_societe_remise	1
+	llx_societe_remise_except	7
+	llx_societe_remise_supplier	1
+	llx_societe_rib	2
+	llx_socpeople	4
+	llx_socpeople_extrafields	2
+	llx_stock_mouvement	4
+	llx_stock_mouvement_extrafields	2
+	llx_subscription	5
+	llx_supplier_proposal	7
+	llx_supplier_proposal_extrafields	2
+	llx_supplier_proposaldet	3
+	llx_supplier_proposaldet_extrafields	2
+	llx_tva	1
+	llx_user	7
+	llx_user_alert	1
+	llx_user_clicktodial	1
+	llx_user_employment	2
+	llx_user_extrafields	2
+	llx_user_param	1
+	llx_user_rib	1
+	llx_user_rights	2
+	llx_usergroup	2
+	llx_usergroup_extrafields	2
+	llx_usergroup_rights	2
+	llx_usergroup_user	2
+215	(nouvelle)	ouvert
+	llx_accounting_account	bigint	1
+	llx_accounting_account	character varying	7
+	llx_accounting_account	integer	5
+	llx_accounting_account	smallint	3
+	llx_accounting_account	timestamp without time zone	2
+	llx_accounting_fiscalyear	character varying	1
+	llx_accounting_fiscalyear	date	2
+	llx_accounting_fiscalyear	integer	4
+	llx_accounting_fiscalyear	smallint	1
+	llx_accounting_fiscalyear	timestamp without time zone	2
+	llx_accounting_groups_account	integer	3
+	llx_accounting_journal	character varying	2
+	llx_accounting_journal	integer	2
+	llx_accounting_journal	smallint	2
+	llx_accounting_system	character varying	2
+	llx_accounting_system	integer	3
+	llx_accounting_system	smallint	1
+	llx_accounting_system	timestamp without time zone	1
+	llx_actioncomm	character varying	21
+	llx_actioncomm	integer	17
+	llx_actioncomm	real	1
+	llx_actioncomm	smallint	5
+	llx_actioncomm	text	1
+	llx_actioncomm	timestamp without time zone	5
+	llx_actioncomm_extrafields	character varying	1
+	llx_actioncomm_extrafields	integer	2
+	llx_actioncomm_extrafields	timestamp without time zone	1
+	llx_actioncomm_reminder	character varying	3
+	llx_actioncomm_reminder	integer	9
+	llx_actioncomm_reminder	timestamp without time zone	2
+	llx_actioncomm_resources	character varying	2
+	llx_actioncomm_resources	integer	3
+	llx_actioncomm_resources	smallint	2
+	llx_adherent	character varying	25
+	llx_adherent	date	1
+	llx_adherent	integer	9
+	llx_adherent	smallint	2
+	llx_adherent	text	4
+	llx_adherent	timestamp without time zone	4
+	llx_adherent_extrafields	character varying	1
+	llx_adherent_extrafields	integer	2
+	llx_adherent_extrafields	timestamp without time zone	1
+	llx_adherent_type	character varying	5
+	llx_adherent_type	integer	3
+	llx_adherent_type	numeric	2
+	llx_adherent_type	smallint	1
+	llx_adherent_type	text	3
+	llx_adherent_type	timestamp without time zone	1
+	llx_adherent_type_extrafields	character varying	1
+	llx_adherent_type_extrafields	integer	2
+	llx_adherent_type_extrafields	timestamp without time zone	1
+	llx_adherent_type_lang	character varying	3
+	llx_adherent_type_lang	integer	2
+	llx_adherent_type_lang	text	2
+	llx_bank	character varying	10
+	llx_bank	date	2
+	llx_bank	integer	7
+	llx_bank	numeric	2
+	llx_bank	smallint	1
+	llx_bank	text	1
+	llx_bank	timestamp without time zone	2
+	llx_bank_account	character varying	25
+	llx_bank_account	integer	10
+	llx_bank_account	smallint	4
+	llx_bank_account	text	2
+	llx_bank_account	timestamp without time zone	2
+	llx_bank_account_extrafields	character varying	1
+	llx_bank_account_extrafields	integer	2
+	llx_bank_account_extrafields	timestamp without time zone	1
+	llx_bank_extrafields	character varying	1
+	llx_bank_extrafields	integer	2
+	llx_bank_extrafields	timestamp without time zone	1
+	llx_bank_url	character varying	3
+	llx_bank_url	integer	3
+	llx_blockedlog	character varying	14
+	llx_blockedlog	integer	5
+	llx_blockedlog	numeric	2
+	llx_blockedlog	text	3
+	llx_blockedlog	timestamp without time zone	3
+	llx_bookmark	character varying	3
+	llx_bookmark	integer	4
+	llx_bookmark	text	1
+	llx_bookmark	timestamp without time zone	1
+	llx_bordereau_cheque	character varying	4
+	llx_bordereau_cheque	date	1
+	llx_bordereau_cheque	integer	4
+	llx_bordereau_cheque	numeric	1
+	llx_bordereau_cheque	smallint	2
+	llx_bordereau_cheque	text	1
+	llx_bordereau_cheque	timestamp without time zone	2
+	llx_boxes	character varying	2
+	llx_boxes	integer	5
+	llx_boxes	smallint	1
+	llx_boxes_def	character varying	2
+	llx_boxes_def	integer	3
+	llx_boxes_def	timestamp without time zone	1
+	llx_c_action_trigger	character varying	5
+	llx_c_action_trigger	integer	2
+	llx_c_actioncomm	character varying	6
+	llx_c_actioncomm	integer	2
+	llx_c_actioncomm	smallint	2
+	llx_c_availability	character varying	3
+	llx_c_availability	integer	2
+	llx_c_availability	real	1
+	llx_c_availability	smallint	1
+	llx_c_barcode_type	character varying	4
+	llx_c_barcode_type	integer	2
+	llx_c_chargesociales	character varying	4
+	llx_c_chargesociales	integer	2
+	llx_c_chargesociales	smallint	2
+	llx_c_civility	character varying	3
+	llx_c_civility	integer	1
+	llx_c_civility	smallint	1
+	llx_c_country	character varying	5
+	llx_c_country	integer	2
+	llx_c_country	smallint	4
+	llx_c_currencies	character varying	3
+	llx_c_currencies	smallint	3
+	llx_c_departements	character varying	4
+	llx_c_departements	integer	3
+	llx_c_departements	smallint	1
+	llx_c_ecotaxe	character varying	3
+	llx_c_ecotaxe	integer	2
+	llx_c_ecotaxe	numeric	1
+	llx_c_ecotaxe	smallint	1
+	llx_c_effectif	character varying	3
+	llx_c_effectif	integer	1
+	llx_c_effectif	smallint	1
+	llx_c_email_senderprofile	character varying	2
+	llx_c_email_senderprofile	integer	2
+	llx_c_email_senderprofile	smallint	3
+	llx_c_email_senderprofile	text	1
+	llx_c_email_senderprofile	timestamp without time zone	2
+	llx_c_email_templates	character varying	9
+	llx_c_email_templates	integer	3
+	llx_c_email_templates	smallint	4
+	llx_c_email_templates	text	4
+	llx_c_email_templates	timestamp without time zone	2
+	llx_c_field_list	character varying	6
+	llx_c_field_list	integer	3
+	llx_c_field_list	smallint	3
+	llx_c_field_list	timestamp without time zone	1
+	llx_c_format_cards	character varying	5
+	llx_c_format_cards	integer	5
+	llx_c_format_cards	numeric	8
+	llx_c_forme_juridique	character varying	2
+	llx_c_forme_juridique	integer	4
+	llx_c_forme_juridique	smallint	2
+	llx_c_holiday_types	character varying	2
+	llx_c_holiday_types	integer	7
+	llx_c_holiday_types	numeric	1
+	llx_c_holiday_types	smallint	1
+	llx_c_hrm_department	character varying	2
+	llx_c_hrm_department	integer	1
+	llx_c_hrm_department	smallint	2
+	llx_c_hrm_function	character varying	2
+	llx_c_hrm_function	integer	1
+	llx_c_hrm_function	smallint	3
+	llx_c_hrm_public_holiday	character varying	3
+	llx_c_hrm_public_holiday	integer	8
+	llx_c_incoterms	character varying	3
+	llx_c_incoterms	integer	1
+	llx_c_incoterms	smallint	1
+	llx_c_input_method	character varying	3
+	llx_c_input_method	integer	1
+	llx_c_input_method	smallint	1
+	llx_c_input_reason	character varying	3
+	llx_c_input_reason	integer	1
+	llx_c_input_reason	smallint	1
+	llx_c_invoice_subtype	character varying	2
+	llx_c_invoice_subtype	integer	3
+	llx_c_invoice_subtype	smallint	1
+	llx_c_lead_status	character varying	2
+	llx_c_lead_status	integer	2
+	llx_c_lead_status	numeric	1
+	llx_c_lead_status	smallint	1
+	llx_c_paiement	character varying	4
+	llx_c_paiement	integer	3
+	llx_c_paiement	smallint	2
+	llx_c_paper_format	character varying	4
+	llx_c_paper_format	integer	1
+	llx_c_paper_format	numeric	2
+	llx_c_paper_format	smallint	1
+	llx_c_payment_term	character varying	4
+	llx_c_payment_term	integer	3
+	llx_c_payment_term	smallint	5
+	llx_c_payment_term	text	1
+	llx_c_product_nature	character varying	1
+	llx_c_product_nature	integer	1
+	llx_c_product_nature	smallint	2
+	llx_c_product_thirdparty_relation_type	character varying	2
+	llx_c_product_thirdparty_relation_type	integer	1
+	llx_c_product_thirdparty_relation_type	smallint	1
+	llx_c_propalst	character varying	2
+	llx_c_propalst	smallint	3
+	llx_c_prospectcontactlevel	character varying	3
+	llx_c_prospectcontactlevel	smallint	2
+	llx_c_prospectlevel	character varying	3
+	llx_c_prospectlevel	smallint	2
+	llx_c_regions	character varying	2
+	llx_c_regions	integer	4
+	llx_c_regions	smallint	1
+	llx_c_revenuestamp	character varying	4
+	llx_c_revenuestamp	integer	2
+	llx_c_revenuestamp	numeric	1
+	llx_c_revenuestamp	smallint	1
+	llx_c_shipment_mode	character varying	4
+	llx_c_shipment_mode	integer	2
+	llx_c_shipment_mode	smallint	1
+	llx_c_shipment_mode	text	1
+	llx_c_shipment_mode	timestamp without time zone	1
+	llx_c_shipment_package_type	character varying	2
+	llx_c_shipment_package_type	integer	3
+	llx_c_socialnetworks	character varying	3
+	llx_c_socialnetworks	integer	2
+	llx_c_socialnetworks	smallint	1
+	llx_c_socialnetworks	text	1
+	llx_c_stcomm	character varying	3
+	llx_c_stcomm	integer	1
+	llx_c_stcomm	smallint	2
+	llx_c_stcommcontact	character varying	3
+	llx_c_stcommcontact	integer	1
+	llx_c_stcommcontact	smallint	1
+	llx_c_transport_mode	character varying	2
+	llx_c_transport_mode	integer	2
+	llx_c_transport_mode	smallint	1
+	llx_c_tva	character varying	9
+	llx_c_tva	integer	5
+	llx_c_tva	numeric	1
+	llx_c_tva	smallint	3
+	llx_c_type_contact	character varying	5
+	llx_c_type_contact	integer	2
+	llx_c_type_contact	smallint	1
+	llx_c_type_fees	character varying	4
+	llx_c_type_fees	integer	3
+	llx_c_type_fees	smallint	1
+	llx_c_type_resource	character varying	2
+	llx_c_type_resource	integer	1
+	llx_c_type_resource	smallint	1
+	llx_c_typent	character varying	3
+	llx_c_typent	integer	3
+	llx_c_typent	smallint	1
+	llx_c_units	character varying	4
+	llx_c_units	integer	2
+	llx_c_units	smallint	2
+	llx_c_ziptown	character varying	4
+	llx_c_ziptown	integer	3
+	llx_c_ziptown	smallint	1
+	llx_categorie	character varying	5
+	llx_categorie	integer	8
+	llx_categorie	smallint	1
+	llx_categorie	text	1
+	llx_categorie	timestamp without time zone	2
+	llx_categorie_account	character varying	1
+	llx_categorie_account	integer	2
+	llx_categorie_actioncomm	character varying	1
+	llx_categorie_actioncomm	integer	2
+	llx_categorie_contact	character varying	1
+	llx_categorie_contact	integer	2
+	llx_categorie_fournisseur	character varying	1
+	llx_categorie_fournisseur	integer	2
+	llx_categorie_lang	character varying	2
+	llx_categorie_lang	integer	2
+	llx_categorie_lang	text	1
+	llx_categorie_lang_extrafields	character varying	1
+	llx_categorie_lang_extrafields	integer	2
+	llx_categorie_lang_extrafields	timestamp without time zone	1
+	llx_categorie_member	character varying	1
+	llx_categorie_member	integer	2
+	llx_categorie_product	character varying	1
+	llx_categorie_product	integer	2
+	llx_categorie_project	character varying	1
+	llx_categorie_project	integer	2
+	llx_categorie_societe	character varying	1
+	llx_categorie_societe	integer	2
+	llx_categorie_supplier_invoice	character varying	1
+	llx_categorie_supplier_invoice	integer	2
+	llx_categorie_supplier_order	character varying	1
+	llx_categorie_supplier_order	integer	2
+	llx_categorie_user	character varying	1
+	llx_categorie_user	integer	2
+	llx_categories_extrafields	character varying	1
+	llx_categories_extrafields	integer	2
+	llx_categories_extrafields	timestamp without time zone	1
+	llx_category_bankline	character varying	1
+	llx_category_bankline	integer	2
+	llx_chargesociales	character varying	3
+	llx_chargesociales	date	1
+	llx_chargesociales	integer	10
+	llx_chargesociales	numeric	1
+	llx_chargesociales	smallint	1
+	llx_chargesociales	text	2
+	llx_chargesociales	timestamp without time zone	4
+	llx_commande	character varying	15
+	llx_commande	date	1
+	llx_commande	integer	18
+	llx_commande	numeric	11
+	llx_commande	real	3
+	llx_commande	smallint	4
+	llx_commande	text	2
+	llx_commande	timestamp without time zone	5
+	llx_commande_extrafields	character varying	1
+	llx_commande_extrafields	integer	2
+	llx_commande_extrafields	timestamp without time zone	1
+	llx_commande_fournisseur	character varying	10
+	llx_commande_fournisseur	date	1
+	llx_commande_fournisseur	integer	15
+	llx_commande_fournisseur	numeric	10
+	llx_commande_fournisseur	real	2
+	llx_commande_fournisseur	smallint	3
+	llx_commande_fournisseur	text	2
+	llx_commande_fournisseur	timestamp without time zone	7
+	llx_commande_fournisseur_extrafields	character varying	1
+	llx_commande_fournisseur_extrafields	integer	2
+	llx_commande_fournisseur_extrafields	timestamp without time zone	1
+	llx_commande_fournisseur_log	character varying	1
+	llx_commande_fournisseur_log	integer	3
+	llx_commande_fournisseur_log	smallint	1
+	llx_commande_fournisseur_log	timestamp without time zone	2
+	llx_commande_fournisseurdet	character varying	8
+	llx_commande_fournisseurdet	integer	10
+	llx_commande_fournisseurdet	numeric	15
+	llx_commande_fournisseurdet	real	3
+	llx_commande_fournisseurdet	text	1
+	llx_commande_fournisseurdet	timestamp without time zone	2
+	llx_commande_fournisseurdet_extrafields	character varying	1
+	llx_commande_fournisseurdet_extrafields	integer	2
+	llx_commande_fournisseurdet_extrafields	timestamp without time zone	1
+	llx_commandedet	character varying	8
+	llx_commandedet	integer	13
+	llx_commandedet	numeric	16
+	llx_commandedet	real	4
+	llx_commandedet	text	1
+	llx_commandedet	timestamp without time zone	2
+	llx_commandedet_extrafields	character varying	1
+	llx_commandedet_extrafields	integer	2
+	llx_commandedet_extrafields	timestamp without time zone	1
+	llx_comment	character varying	2
+	llx_comment	integer	5
+	llx_comment	text	1
+	llx_comment	timestamp without time zone	2
+	llx_const	character varying	2
+	llx_const	integer	2
+	llx_const	smallint	1
+	llx_const	text	2
+	llx_const	timestamp without time zone	1
+	llx_contrat	character varying	10
+	llx_contrat	integer	9
+	llx_contrat	numeric	6
+	llx_contrat	smallint	2
+	llx_contrat	text	2
+	llx_contrat	timestamp without time zone	6
+	llx_contrat_extrafields	character varying	1
+	llx_contrat_extrafields	integer	2
+	llx_contrat_extrafields	timestamp without time zone	1
+	llx_contratdet	character varying	5
+	llx_contratdet	integer	13
+	llx_contratdet	numeric	16
+	llx_contratdet	real	2
+	llx_contratdet	smallint	1
+	llx_contratdet	text	3
+	llx_contratdet	timestamp without time zone	6
+	llx_contratdet_extrafields	character varying	1
+	llx_contratdet_extrafields	integer	2
+	llx_contratdet_extrafields	timestamp without time zone	1
+	llx_cronjob	character varying	12
+	llx_cronjob	integer	13
+	llx_cronjob	text	4
+	llx_cronjob	timestamp without time zone	7
+	llx_default_values	character varying	4
+	llx_default_values	integer	3
+	llx_delivery	character varying	8
+	llx_delivery	integer	7
+	llx_delivery	numeric	1
+	llx_delivery	smallint	1
+	llx_delivery	text	2
+	llx_delivery	timestamp without time zone	4
+	llx_delivery_extrafields	character varying	1
+	llx_delivery_extrafields	integer	2
+	llx_delivery_extrafields	timestamp without time zone	1
+	llx_deliverydet	character varying	1
+	llx_deliverydet	integer	5
+	llx_deliverydet	numeric	3
+	llx_deliverydet	real	1
+	llx_deliverydet	text	1
+	llx_deliverydet_extrafields	character varying	1
+	llx_deliverydet_extrafields	integer	2
+	llx_deliverydet_extrafields	timestamp without time zone	1
+	llx_document_model	character varying	3
+	llx_document_model	integer	2
+	llx_document_model	text	1
+	llx_document_model	timestamp without time zone	1
+	llx_ecm_directories	character varying	4
+	llx_ecm_directories	integer	6
+	llx_ecm_directories	text	3
+	llx_ecm_directories	timestamp without time zone	2
+	llx_ecm_directories_extrafields	character varying	1
+	llx_ecm_directories_extrafields	integer	2
+	llx_ecm_directories_extrafields	timestamp without time zone	1
+	llx_ecm_files	character varying	14
+	llx_ecm_files	integer	7
+	llx_ecm_files	numeric	2
+	llx_ecm_files	point	1
+	llx_ecm_files	text	4
+	llx_ecm_files	timestamp without time zone	2
+	llx_ecm_files_extrafields	character varying	1
+	llx_ecm_files_extrafields	integer	2
+	llx_ecm_files_extrafields	timestamp without time zone	1
+	llx_element_categorie	character varying	1
+	llx_element_categorie	integer	3
+	llx_element_contact	integer	4
+	llx_element_contact	smallint	2
+	llx_element_contact	timestamp without time zone	1
+	llx_element_element	character varying	3
+	llx_element_element	integer	3
+	llx_element_resources	character varying	2
+	llx_element_resources	integer	6
+	llx_element_resources	real	1
+	llx_element_resources	timestamp without time zone	1
+	llx_element_time	character varying	3
+	llx_element_time	date	1
+	llx_element_time	integer	9
+	llx_element_time	numeric	2
+	llx_element_time	text	1
+	llx_element_time	timestamp without time zone	3
+	llx_emailcollector_emailcollector	character varying	13
+	llx_emailcollector_emailcollector	integer	9
+	llx_emailcollector_emailcollector	text	4
+	llx_emailcollector_emailcollector	timestamp without time zone	4
+	llx_emailcollector_emailcollectoraction	character varying	2
+	llx_emailcollector_emailcollectoraction	integer	6
+	llx_emailcollector_emailcollectoraction	text	1
+	llx_emailcollector_emailcollectoraction	timestamp without time zone	2
+	llx_emailcollector_emailcollectorfilter	character varying	3
+	llx_emailcollector_emailcollectorfilter	integer	5
+	llx_emailcollector_emailcollectorfilter	timestamp without time zone	2
+	llx_entrepot	character varying	10
+	llx_entrepot	integer	9
+	llx_entrepot	smallint	1
+	llx_entrepot	text	1
+	llx_entrepot	timestamp without time zone	2
+	llx_entrepot_extrafields	character varying	1
+	llx_entrepot_extrafields	integer	2
+	llx_entrepot_extrafields	timestamp without time zone	1
+	llx_establishment	character varying	10
+	llx_establishment	integer	6
+	llx_establishment	smallint	1
+	llx_establishment	timestamp without time zone	2
+	llx_eventorganization_conferenceorboothattendee	character varying	9
+	llx_eventorganization_conferenceorboothattendee	integer	8
+	llx_eventorganization_conferenceorboothattendee	numeric	1
+	llx_eventorganization_conferenceorboothattendee	smallint	1
+	llx_eventorganization_conferenceorboothattendee	text	2
+	llx_eventorganization_conferenceorboothattendee	timestamp without time zone	3
+	llx_eventorganization_conferenceorboothattendee_extrafields	character varying	1
+	llx_eventorganization_conferenceorboothattendee_extrafields	integer	2
+	llx_eventorganization_conferenceorboothattendee_extrafields	timestamp without time zone	1
+	llx_events	character varying	6
+	llx_events	integer	5
+	llx_events	timestamp without time zone	2
+	llx_expedition	character varying	11
+	llx_expedition	integer	12
+	llx_expedition	numeric	4
+	llx_expedition	smallint	3
+	llx_expedition	text	2
+	llx_expedition	timestamp without time zone	5
+	llx_expedition_extrafields	character varying	1
+	llx_expedition_extrafields	integer	2
+	llx_expedition_extrafields	timestamp without time zone	1
+	llx_expedition_package	character varying	2
+	llx_expedition_package	integer	6
+	llx_expedition_package	numeric	5
+	llx_expedition_package	smallint	1
+	llx_expeditiondet	character varying	2
+	llx_expeditiondet	integer	9
+	llx_expeditiondet	real	1
+	llx_expeditiondet	text	1
+	llx_expeditiondet_batch	character varying	1
+	llx_expeditiondet_batch	date	2
+	llx_expeditiondet_batch	integer	4
+	llx_expeditiondet_batch	numeric	1
+	llx_expeditiondet_extrafields	character varying	1
+	llx_expeditiondet_extrafields	integer	2
+	llx_expeditiondet_extrafields	timestamp without time zone	1
+	llx_expensereport	character varying	8
+	llx_expensereport	date	2
+	llx_expensereport	integer	17
+	llx_expensereport	numeric	9
+	llx_expensereport	smallint	1
+	llx_expensereport	text	2
+	llx_expensereport	timestamp without time zone	6
+	llx_expensereport_det	character varying	6
+	llx_expensereport_det	date	1
+	llx_expensereport_det	integer	14
+	llx_expensereport_det	numeric	16
+	llx_expensereport_det	real	2
+	llx_expensereport_det	text	2
+	llx_expensereport_det_extrafields	character varying	1
+	llx_expensereport_det_extrafields	integer	2
+	llx_expensereport_det_extrafields	timestamp without time zone	1
+	llx_expensereport_extrafields	character varying	1
+	llx_expensereport_extrafields	integer	2
+	llx_expensereport_extrafields	timestamp without time zone	1
+	llx_export_model	character varying	2
+	llx_export_model	integer	3
+	llx_export_model	text	2
+	llx_extrafields	boolean	1
+	llx_extrafields	character varying	13
+	llx_extrafields	integer	11
+	llx_extrafields	smallint	1
+	llx_extrafields	text	5
+	llx_extrafields	timestamp without time zone	2
+	llx_facture	character varying	17
+	llx_facture	date	5
+	llx_facture	integer	23
+	llx_facture	numeric	12
+	llx_facture	real	5
+	llx_facture	smallint	7
+	llx_facture	text	2
+	llx_facture	timestamp without time zone	3
+	llx_facture_extrafields	character varying	1
+	llx_facture_extrafields	integer	2
+	llx_facture_extrafields	timestamp without time zone	1
+	llx_facture_fourn	character varying	13
+	llx_facture_fourn	date	4
+	llx_facture_fourn	integer	18
+	llx_facture_fourn	numeric	14
+	llx_facture_fourn	smallint	5
+	llx_facture_fourn	text	2
+	llx_facture_fourn	timestamp without time zone	3
+	llx_facture_fourn_det	character varying	8
+	llx_facture_fourn_det	integer	12
+	llx_facture_fourn_det	numeric	15
+	llx_facture_fourn_det	real	2
+	llx_facture_fourn_det	text	1
+	llx_facture_fourn_det	timestamp without time zone	2
+	llx_facture_fourn_det_extrafields	character varying	1
+	llx_facture_fourn_det_extrafields	integer	2
+	llx_facture_fourn_det_extrafields	timestamp without time zone	1
+	llx_facture_fourn_det_rec	character varying	8
+	llx_facture_fourn_det_rec	integer	15
+	llx_facture_fourn_det_rec	numeric	15
+	llx_facture_fourn_det_rec	real	2
+	llx_facture_fourn_det_rec	text	1
+	llx_facture_fourn_det_rec_extrafields	character varying	1
+	llx_facture_fourn_det_rec_extrafields	integer	2
+	llx_facture_fourn_det_rec_extrafields	timestamp without time zone	1
+	llx_facture_fourn_extrafields	character varying	1
+	llx_facture_fourn_extrafields	integer	2
+	llx_facture_fourn_extrafields	timestamp without time zone	1
+	llx_facture_fourn_rec	character varying	7
+	llx_facture_fourn_rec	date	1
+	llx_facture_fourn_rec	integer	18
+	llx_facture_fourn_rec	numeric	10
+	llx_facture_fourn_rec	real	1
+	llx_facture_fourn_rec	smallint	1
+	llx_facture_fourn_rec	text	2
+	llx_facture_fourn_rec	timestamp without time zone	4
+	llx_facture_fourn_rec_extrafields	character varying	1
+	llx_facture_fourn_rec_extrafields	integer	2
+	llx_facture_fourn_rec_extrafields	timestamp without time zone	1
+	llx_facture_rec	character varying	6
+	llx_facture_rec	date	1
+	llx_facture_rec	integer	20
+	llx_facture_rec	numeric	11
+	llx_facture_rec	real	3
+	llx_facture_rec	smallint	1
+	llx_facture_rec	text	2
+	llx_facture_rec	timestamp without time zone	4
+	llx_facture_rec_extrafields	character varying	1
+	llx_facture_rec_extrafields	integer	2
+	llx_facture_rec_extrafields	timestamp without time zone	1
+	llx_facturedet	character varying	9
+	llx_facturedet	integer	18
+	llx_facturedet	numeric	17
+	llx_facturedet	real	4
+	llx_facturedet	text	1
+	llx_facturedet	timestamp without time zone	2
+	llx_facturedet_extrafields	character varying	1
+	llx_facturedet_extrafields	integer	2
+	llx_facturedet_extrafields	timestamp without time zone	1
+	llx_facturedet_rec	character varying	7
+	llx_facturedet_rec	integer	16
+	llx_facturedet_rec	numeric	17
+	llx_facturedet_rec	real	3
+	llx_facturedet_rec	text	1
+	llx_facturedet_rec_extrafields	character varying	1
+	llx_facturedet_rec_extrafields	integer	2
+	llx_facturedet_rec_extrafields	timestamp without time zone	1
+	llx_fichinter	character varying	9
+	llx_fichinter	date	4
+	llx_fichinter	integer	8
+	llx_fichinter	real	1
+	llx_fichinter	smallint	2
+	llx_fichinter	text	3
+	llx_fichinter	timestamp without time zone	3
+	llx_fichinter_extrafields	character varying	1
+	llx_fichinter_extrafields	integer	2
+	llx_fichinter_extrafields	timestamp without time zone	1
+	llx_fichinter_rec	character varying	3
+	llx_fichinter_rec	integer	10
+	llx_fichinter_rec	real	1
+	llx_fichinter_rec	smallint	1
+	llx_fichinter_rec	text	3
+	llx_fichinter_rec	timestamp without time zone	3
+	llx_fichinterdet	character varying	1
+	llx_fichinterdet	integer	7
+	llx_fichinterdet	text	1
+	llx_fichinterdet	timestamp without time zone	1
+	llx_fichinterdet_extrafields	character varying	1
+	llx_fichinterdet_extrafields	integer	2
+	llx_fichinterdet_extrafields	timestamp without time zone	1
+	llx_fichinterdet_rec	character varying	5
+	llx_fichinterdet_rec	integer	13
+	llx_fichinterdet_rec	numeric	14
+	llx_fichinterdet_rec	text	1
+	llx_fichinterdet_rec	timestamp without time zone	3
+	llx_holiday	character varying	6
+	llx_holiday	date	2
+	llx_holiday	integer	13
+	llx_holiday	numeric	1
+	llx_holiday	text	2
+	llx_holiday	timestamp without time zone	6
+	llx_holiday_config	character varying	1
+	llx_holiday_config	integer	2
+	llx_holiday_config	text	1
+	llx_holiday_extrafields	character varying	1
+	llx_holiday_extrafields	integer	2
+	llx_holiday_extrafields	timestamp without time zone	1
+	llx_holiday_logs	character varying	3
+	llx_holiday_logs	integer	4
+	llx_holiday_logs	timestamp without time zone	1
+	llx_holiday_users	character varying	1
+	llx_holiday_users	integer	2
+	llx_holiday_users	real	1
+	llx_import_model	character varying	2
+	llx_import_model	integer	3
+	llx_import_model	text	1
+	llx_links	character varying	5
+	llx_links	integer	3
+	llx_links	timestamp without time zone	1
+	llx_localtax	character varying	1
+	llx_localtax	date	2
+	llx_localtax	integer	5
+	llx_localtax	numeric	1
+	llx_localtax	smallint	1
+	llx_localtax	text	1
+	llx_localtax	timestamp without time zone	1
+	llx_mailing_unsubscribe	character varying	3
+	llx_mailing_unsubscribe	integer	2
+	llx_mailing_unsubscribe	timestamp without time zone	2
+	llx_menu	character varying	11
+	llx_menu	integer	6
+	llx_menu	smallint	1
+	llx_menu	text	3
+	llx_menu	timestamp without time zone	1
+	llx_multicurrency	character varying	2
+	llx_multicurrency	integer	3
+	llx_multicurrency	timestamp without time zone	2
+	llx_multicurrency_rate	integer	3
+	llx_multicurrency_rate	numeric	2
+	llx_multicurrency_rate	timestamp without time zone	2
+	llx_notify	character varying	4
+	llx_notify	integer	6
+	llx_notify	timestamp without time zone	2
+	llx_notify_def	character varying	3
+	llx_notify_def	date	1
+	llx_notify_def	integer	6
+	llx_notify_def	numeric	1
+	llx_notify_def	timestamp without time zone	1
+	llx_notify_def_object	character varying	3
+	llx_notify_def_object	integer	4
+	llx_notify_def_object	timestamp without time zone	1
+	llx_oauth_state	character varying	2
+	llx_oauth_state	integer	4
+	llx_oauth_token	bigint	3
+	llx_oauth_token	character varying	2
+	llx_oauth_token	integer	5
+	llx_oauth_token	text	4
+	llx_oauth_token	timestamp without time zone	4
+	llx_object_lang	character varying	4
+	llx_object_lang	integer	2
+	llx_object_lang	text	1
+	llx_onlinesignature	character varying	4
+	llx_onlinesignature	integer	3
+	llx_onlinesignature	timestamp without time zone	2
+	llx_overwrite_trans	character varying	2
+	llx_overwrite_trans	integer	2
+	llx_overwrite_trans	text	1
+	llx_paiement	character varying	5
+	llx_paiement	integer	7
+	llx_paiement	numeric	3
+	llx_paiement	smallint	1
+	llx_paiement	text	1
+	llx_paiement	timestamp without time zone	3
+	llx_paiement_extrafields	character varying	1
+	llx_paiement_extrafields	integer	2
+	llx_paiement_extrafields	timestamp without time zone	1
+	llx_paiement_facture	character varying	1
+	llx_paiement_facture	integer	3
+	llx_paiement_facture	numeric	3
+	llx_paiementcharge	character varying	1
+	llx_paiementcharge	integer	6
+	llx_paiementcharge	numeric	1
+	llx_paiementcharge	text	1
+	llx_paiementcharge	timestamp without time zone	3
+	llx_paiementfourn	character varying	3
+	llx_paiementfourn	integer	6
+	llx_paiementfourn	numeric	2
+	llx_paiementfourn	smallint	1
+	llx_paiementfourn	text	1
+	llx_paiementfourn	timestamp without time zone	3
+	llx_paiementfourn_facturefourn	character varying	1
+	llx_paiementfourn_facturefourn	integer	3
+	llx_paiementfourn_facturefourn	numeric	3
+	llx_payment_donation	character varying	3
+	llx_payment_donation	integer	6
+	llx_payment_donation	numeric	1
+	llx_payment_donation	text	1
+	llx_payment_donation	timestamp without time zone	3
+	llx_payment_expensereport	character varying	1
+	llx_payment_expensereport	integer	6
+	llx_payment_expensereport	numeric	1
+	llx_payment_expensereport	text	1
+	llx_payment_expensereport	timestamp without time zone	3
+	llx_payment_loan	character varying	1
+	llx_payment_loan	integer	6
+	llx_payment_loan	numeric	3
+	llx_payment_loan	text	2
+	llx_payment_loan	timestamp without time zone	3
+	llx_payment_salary	character varying	3
+	llx_payment_salary	date	3
+	llx_payment_salary	integer	9
+	llx_payment_salary	numeric	2
+	llx_payment_salary	text	1
+	llx_payment_salary	timestamp without time zone	3
+	llx_payment_various	character varying	5
+	llx_payment_various	date	2
+	llx_payment_various	integer	7
+	llx_payment_various	numeric	1
+	llx_payment_various	smallint	1
+	llx_payment_various	text	1
+	llx_payment_various	timestamp without time zone	2
+	llx_payment_various_extrafields	character varying	1
+	llx_payment_various_extrafields	integer	2
+	llx_payment_various_extrafields	timestamp without time zone	1
+	llx_payment_vat	character varying	1
+	llx_payment_vat	integer	6
+	llx_payment_vat	numeric	1
+	llx_payment_vat	text	1
+	llx_payment_vat	timestamp without time zone	3
+	llx_paymentexpensereport_expensereport	character varying	1
+	llx_paymentexpensereport_expensereport	integer	3
+	llx_paymentexpensereport_expensereport	numeric	3
+	llx_pos_cash_fence	character varying	5
+	llx_pos_cash_fence	integer	11
+	llx_pos_cash_fence	numeric	10
+	llx_pos_cash_fence	timestamp without time zone	4
+	llx_pos_cash_fence_extrafields	character varying	1
+	llx_pos_cash_fence_extrafields	integer	2
+	llx_pos_cash_fence_extrafields	timestamp without time zone	1
+	llx_prelevement	integer	5
+	llx_prelevement_bons	character varying	2
+	llx_prelevement_bons	integer	6
+	llx_prelevement_bons	numeric	1
+	llx_prelevement_bons	smallint	3
+	llx_prelevement_bons	text	1
+	llx_prelevement_bons	timestamp without time zone	4
+	llx_prelevement_demande	character varying	8
+	llx_prelevement_demande	integer	8
+	llx_prelevement_demande	numeric	1
+	llx_prelevement_demande	smallint	1
+	llx_prelevement_demande	timestamp without time zone	2
+	llx_prelevement_lignes	character varying	1
+	llx_prelevement_lignes	integer	5
+	llx_prelevement_lignes	numeric	1
+	llx_prelevement_lignes	smallint	1
+	llx_prelevement_lignes	text	1
+	llx_prelevement_lignes	timestamp without time zone	1
+	llx_prelevement_rejet	integer	5
+	llx_prelevement_rejet	smallint	1
+	llx_prelevement_rejet	text	1
+	llx_prelevement_rejet	timestamp without time zone	2
+	llx_printing	character varying	3
+	llx_printing	integer	3
+	llx_printing	text	2
+	llx_printing	timestamp without time zone	2
+	llx_product	character varying	24
+	llx_product	integer	19
+	llx_product	numeric	21
+	llx_product	real	1
+	llx_product	smallint	15
+	llx_product	text	3
+	llx_product	timestamp without time zone	2
+	llx_product_association	character varying	1
+	llx_product_association	integer	5
+	llx_product_association	numeric	1
+	llx_product_batch	character varying	2
+	llx_product_batch	integer	2
+	llx_product_batch	numeric	1
+	llx_product_batch	timestamp without time zone	3
+	llx_product_customer_price	character varying	9
+	llx_product_customer_price	date	2
+	llx_product_customer_price	integer	6
+	llx_product_customer_price	numeric	5
+	llx_product_customer_price	real	1
+	llx_product_customer_price	timestamp without time zone	2
+	llx_product_customer_price_extrafields	character varying	1
+	llx_product_customer_price_extrafields	integer	2
+	llx_product_customer_price_extrafields	timestamp without time zone	1
+	llx_product_customer_price_log	character varying	9
+	llx_product_customer_price_log	date	2
+	llx_product_customer_price_log	integer	6
+	llx_product_customer_price_log	numeric	5
+	llx_product_customer_price_log	real	1
+	llx_product_customer_price_log	timestamp without time zone	1
+	llx_product_extrafields	character varying	1
+	llx_product_extrafields	integer	2
+	llx_product_extrafields	timestamp without time zone	1
+	llx_product_fournisseur_price	character varying	8
+	llx_product_fournisseur_price	integer	12
+	llx_product_fournisseur_price	numeric	12
+	llx_product_fournisseur_price	real	1
+	llx_product_fournisseur_price	text	1
+	llx_product_fournisseur_price	timestamp without time zone	2
+	llx_product_fournisseur_price_extrafields	character varying	1
+	llx_product_fournisseur_price_extrafields	integer	2
+	llx_product_fournisseur_price_extrafields	timestamp without time zone	1
+	llx_product_fournisseur_price_log	character varying	1
+	llx_product_fournisseur_price_log	integer	4
+	llx_product_fournisseur_price_log	numeric	5
+	llx_product_fournisseur_price_log	timestamp without time zone	1
+	llx_product_lang	character varying	3
+	llx_product_lang	integer	2
+	llx_product_lang	text	2
+	llx_product_lang_extrafields	character varying	1
+	llx_product_lang_extrafields	integer	2
+	llx_product_lang_extrafields	timestamp without time zone	1
+	llx_product_lot	character varying	4
+	llx_product_lot	date	2
+	llx_product_lot	integer	9
+	llx_product_lot	text	2
+	llx_product_lot	timestamp without time zone	5
+	llx_product_lot_extrafields	character varying	1
+	llx_product_lot_extrafields	integer	2
+	llx_product_lot_extrafields	timestamp without time zone	1
+	llx_product_price	character varying	7
+	llx_product_price	integer	8
+	llx_product_price	numeric	10
+	llx_product_price	smallint	2
+	llx_product_price	timestamp without time zone	2
+	llx_product_price_by_qty	character varying	3
+	llx_product_price_by_qty	integer	5
+	llx_product_price_by_qty	numeric	8
+	llx_product_price_by_qty	timestamp without time zone	1
+	llx_product_price_extrafields	character varying	1
+	llx_product_price_extrafields	integer	2
+	llx_product_price_extrafields	timestamp without time zone	1
+	llx_product_pricerules	integer	3
+	llx_product_pricerules	real	2
+	llx_product_stock	character varying	1
+	llx_product_stock	integer	3
+	llx_product_stock	real	1
+	llx_product_stock	timestamp without time zone	1
+	llx_product_thirdparty	character varying	3
+	llx_product_thirdparty	integer	8
+	llx_product_thirdparty	text	3
+	llx_product_thirdparty	timestamp without time zone	4
+	llx_projet	character varying	10
+	llx_projet	date	2
+	llx_projet	integer	18
+	llx_projet	numeric	5
+	llx_projet	text	3
+	llx_projet	timestamp without time zone	6
+	llx_projet_extrafields	character varying	1
+	llx_projet_extrafields	integer	2
+	llx_projet_extrafields	timestamp without time zone	1
+	llx_projet_task	character varying	4
+	llx_projet_task	integer	10
+	llx_projet_task	numeric	1
+	llx_projet_task	real	2
+	llx_projet_task	smallint	2
+	llx_projet_task	text	3
+	llx_projet_task	timestamp without time zone	5
+	llx_projet_task_extrafields	character varying	1
+	llx_projet_task_extrafields	integer	2
+	llx_projet_task_extrafields	timestamp without time zone	1
+	llx_propal	character varying	14
+	llx_propal	date	2
+	llx_propal	integer	19
+	llx_propal	numeric	9
+	llx_propal	real	4
+	llx_propal	smallint	1
+	llx_propal	text	2
+	llx_propal	timestamp without time zone	6
+	llx_propal_extrafields	character varying	1
+	llx_propal_extrafields	integer	2
+	llx_propal_extrafields	timestamp without time zone	1
+	llx_propal_merge_pdf_product	character varying	3
+	llx_propal_merge_pdf_product	integer	4
+	llx_propal_merge_pdf_product	timestamp without time zone	2
+	llx_propaldet	character varying	7
+	llx_propaldet	integer	12
+	llx_propaldet	numeric	16
+	llx_propaldet	real	4
+	llx_propaldet	text	1
+	llx_propaldet	timestamp without time zone	2
+	llx_propaldet_extrafields	character varying	1
+	llx_propaldet_extrafields	integer	2
+	llx_propaldet_extrafields	timestamp without time zone	1
+	llx_reception	character varying	8
+	llx_reception	integer	11
+	llx_reception	numeric	4
+	llx_reception	smallint	2
+	llx_reception	text	2
+	llx_reception	timestamp without time zone	5
+	llx_reception_extrafields	character varying	1
+	llx_reception_extrafields	integer	2
+	llx_reception_extrafields	timestamp without time zone	1
+	llx_receptiondet_batch	character varying	4
+	llx_receptiondet_batch	date	2
+	llx_receptiondet_batch	integer	11
+	llx_receptiondet_batch	numeric	2
+	llx_receptiondet_batch	text	1
+	llx_receptiondet_batch	timestamp without time zone	2
+	llx_receptiondet_batch_extrafields	character varying	1
+	llx_receptiondet_batch_extrafields	integer	2
+	llx_receptiondet_batch_extrafields	timestamp without time zone	1
+	llx_resource	character varying	12
+	llx_resource	integer	8
+	llx_resource	smallint	1
+	llx_resource	text	3
+	llx_resource	timestamp without time zone	3
+	llx_resource_extrafields	character varying	1
+	llx_resource_extrafields	integer	2
+	llx_resource_extrafields	timestamp without time zone	1
+	llx_rights_def	character varying	7
+	llx_rights_def	integer	4
+	llx_rights_def	smallint	1
+	llx_rights_def	text	1
+	llx_salary	character varying	5
+	llx_salary	date	4
+	llx_salary	integer	9
+	llx_salary	numeric	2
+	llx_salary	smallint	1
+	llx_salary	text	2
+	llx_salary	timestamp without time zone	2
+	llx_salary_extrafields	character varying	1
+	llx_salary_extrafields	integer	2
+	llx_salary_extrafields	timestamp without time zone	1
+	llx_societe	character varying	48
+	llx_societe	date	1
+	llx_societe	integer	19
+	llx_societe	numeric	8
+	llx_societe	point	1
+	llx_societe	real	4
+	llx_societe	smallint	14
+	llx_societe	text	3
+	llx_societe	timestamp without time zone	2
+	llx_societe_account	character varying	9
+	llx_societe_account	integer	7
+	llx_societe_account	text	1
+	llx_societe_account	timestamp without time zone	5
+	llx_societe_commerciaux	character varying	2
+	llx_societe_commerciaux	integer	3
+	llx_societe_contacts	character varying	1
+	llx_societe_contacts	integer	5
+	llx_societe_contacts	timestamp without time zone	2
+	llx_societe_extrafields	character varying	1
+	llx_societe_extrafields	integer	2
+	llx_societe_extrafields	timestamp without time zone	1
+	llx_societe_prices	integer	3
+	llx_societe_prices	smallint	1
+	llx_societe_prices	timestamp without time zone	2
+	llx_societe_remise	integer	4
+	llx_societe_remise	numeric	1
+	llx_societe_remise	text	1
+	llx_societe_remise	timestamp without time zone	2
+	llx_societe_remise_except	character varying	4
+	llx_societe_remise_except	integer	11
+	llx_societe_remise_except	numeric	12
+	llx_societe_remise_except	text	1
+	llx_societe_remise_except	timestamp without time zone	1
+	llx_societe_remise_supplier	integer	4
+	llx_societe_remise_supplier	numeric	1
+	llx_societe_remise_supplier	text	1
+	llx_societe_remise_supplier	timestamp without time zone	2
+	llx_societe_rib	character varying	34
+	llx_societe_rib	date	3
+	llx_societe_rib	integer	9
+	llx_societe_rib	numeric	2
+	llx_societe_rib	smallint	1
+	llx_societe_rib	timestamp without time zone	3
+	llx_socpeople	character varying	22
+	llx_socpeople	date	1
+	llx_socpeople	integer	9
+	llx_socpeople	numeric	2
+	llx_socpeople	point	1
+	llx_socpeople	smallint	3
+	llx_socpeople	text	3
+	llx_socpeople	timestamp without time zone	2
+	llx_socpeople_extrafields	character varying	1
+	llx_socpeople_extrafields	integer	2
+	llx_socpeople_extrafields	timestamp without time zone	1
+	llx_stock_mouvement	character varying	5
+	llx_stock_mouvement	date	2
+	llx_stock_mouvement	integer	7
+	llx_stock_mouvement	numeric	1
+	llx_stock_mouvement	real	1
+	llx_stock_mouvement	smallint	1
+	llx_stock_mouvement	timestamp without time zone	2
+	llx_stock_mouvement_extrafields	character varying	1
+	llx_stock_mouvement_extrafields	integer	2
+	llx_stock_mouvement_extrafields	timestamp without time zone	1
+	llx_subscription	character varying	2
+	llx_subscription	integer	6
+	llx_subscription	numeric	1
+	llx_subscription	text	2
+	llx_subscription	timestamp without time zone	4
+	llx_supplier_proposal	character varying	9
+	llx_supplier_proposal	date	1
+	llx_supplier_proposal	integer	13
+	llx_supplier_proposal	numeric	13
+	llx_supplier_proposal	smallint	1
+	llx_supplier_proposal	text	2
+	llx_supplier_proposal	timestamp without time zone	4
+	llx_supplier_proposal_extrafields	character varying	1
+	llx_supplier_proposal_extrafields	integer	2
+	llx_supplier_proposal_extrafields	timestamp without time zone	1
+	llx_supplier_proposaldet	character varying	7
+	llx_supplier_proposaldet	integer	12
+	llx_supplier_proposaldet	numeric	20
+	llx_supplier_proposaldet	text	1
+	llx_supplier_proposaldet	timestamp without time zone	2
+	llx_supplier_proposaldet_extrafields	character varying	1
+	llx_supplier_proposaldet_extrafields	integer	2
+	llx_supplier_proposaldet_extrafields	timestamp without time zone	1
+	llx_tva	character varying	3
+	llx_tva	date	2
+	llx_tva	integer	6
+	llx_tva	numeric	1
+	llx_tva	smallint	1
+	llx_tva	text	1
+	llx_tva	timestamp without time zone	2
+	llx_user	character varying	42
+	llx_user	date	3
+	llx_user	integer	18
+	llx_user	numeric	5
+	llx_user	smallint	4
+	llx_user	text	4
+	llx_user	timestamp without time zone	8
+	llx_user_alert	integer	4
+	llx_user_clicktodial	character varying	4
+	llx_user_clicktodial	integer	1
+	llx_user_employment	character varying	3
+	llx_user_employment	date	2
+	llx_user_employment	integer	6
+	llx_user_employment	numeric	3
+	llx_user_employment	timestamp without time zone	2
+	llx_user_extrafields	character varying	1
+	llx_user_extrafields	integer	2
+	llx_user_extrafields	timestamp without time zone	1
+	llx_user_param	character varying	1
+	llx_user_param	integer	2
+	llx_user_param	text	1
+	llx_user_rib	character varying	13
+	llx_user_rib	integer	5
+	llx_user_rib	smallint	1
+	llx_user_rib	timestamp without time zone	2
+	llx_user_rights	integer	4
+	llx_usergroup	character varying	3
+	llx_usergroup	integer	3
+	llx_usergroup	text	1
+	llx_usergroup	timestamp without time zone	2
+	llx_usergroup_extrafields	character varying	1
+	llx_usergroup_extrafields	integer	2
+	llx_usergroup_extrafields	timestamp without time zone	1
+	llx_usergroup_rights	integer	4
+	llx_usergroup_user	integer	4
+216	(nouvelle)	ouvert
+	llx_accounting_account	8f5078b728772cf44dcbd9795b5e9118244587cfae6869d845d7800b2d1a4b75
+	llx_accounting_fiscalyear	46598d1aaa5aaa8a4c9b8b63bf4591ffe73738034d388310e1dddda35df902ee
+	llx_accounting_groups_account	cca4cbd5ae1c1babaa37362b92ca0658b83b1b538cf9607746bc70f7fef12b49
+	llx_accounting_journal	c22f74b1d70dbdb2777905be0726e401334acf9dc4dcdbd973f62b545c8959c9
+	llx_accounting_system	9d48347ca1c4d0f3f7f31496430336d1bbb20ad9a2cdcdb2fa55c79aae210a17
+	llx_actioncomm	1040ad0c93b5692c5ba98bb78831a8039db97124007963f9e6bd73cbde9654e8
+	llx_actioncomm_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_actioncomm_reminder	d2a2e704c47cbe670dc86eba90b787b4d8f67ecc495b68e3838ea292528bc064
+	llx_actioncomm_resources	bacd267ca46b1d7cfa432ab96e7e29de02eef11d8650908988ff60d29639b582
+	llx_adherent	b01230b9f83edb6a877361826280cb6e58c336c9d077aa210eb61be49efc8ead
+	llx_adherent_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_adherent_type	9ef457fc4ff6a2c85a03e6685d8845ab3c048fae66f93b05e2358c6a0ce0c3d5
+	llx_adherent_type_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_adherent_type_lang	77a8c03efcd9e063375e00ac995aa7dc9771d91a79d6051ab9c0c0c994176389
+	llx_bank	55f2c44fd13f664b3158c52c42ad7c1eaede9c8bd70dc7fffb326da326f3c948
+	llx_bank_account	3988ac718549282e6a8d498deeb92cbd249a3fdef9592b7e0aed64b8cfee2b06
+	llx_bank_account_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_bank_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_bank_url	ae18d1a50eea695206bc1f8a671f15d173aaf627ae3a35fc1f17b5a707790c03
+	llx_blockedlog	f36ad1b097b20d2ccc8e9a6cad4d02fd19f4fe39048d7cbbf776ce912da8562c
+	llx_bookmark	d14726dd935679ed9b4ef72a3b497fa06450e920ca290ffc8bf155178e929ffa
+	llx_bordereau_cheque	4f35a2bc0f1bd2308b25475e1f74533fb2cb5f8754d0f97ff868ee284a643ab0
+	llx_boxes	103dcfcc46f7fc97a41c68fa2f86dea7e252ff1b43e2683c17eb73708420eccb
+	llx_boxes_def	c0d60b9c0bdd1712022b9fd25608a8d9edb79a98bfd68476673e03f68dc0769c
+	llx_c_action_trigger	678629321c8fa1bd655fba933d8d914ab96cbf5a869fe5d46c20422efa913f42
+	llx_c_actioncomm	8d69838787c6b110f73976e4db2bcb267eb9c68994c0388734865c5c32adb846
+	llx_c_availability	83ed13cef0af8c4bc15635b09d07a06ae21ea93b2c97a21aedf0bcb26b8ba345
+	llx_c_barcode_type	1cb70af9e5951985acd66caf616cae07c2ab1b1ab129cb0c682dde1f43a68a94
+	llx_c_chargesociales	b9fe6f30f37539ecdca771f0b9920b075f147912ecb803bdce382ce4367643e4
+	llx_c_civility	32ce7fed3bc243632fea1f7bf0ef9dfdecb5224f930abb3fa8f3b4dcc53b0ece
+	llx_c_country	378d8c60c12956a9120126f03fd18ad4090b740092524e1ce76d8602646913bf
+	llx_c_currencies	6ceea3968d59a662e44deeee500f59be90a1b5b4d1bb415cd658d4f67f1fc0e4
+	llx_c_departements	acc025550ea0c6000618eedaba7c502ac900cfcde8d21e8e8dd12ff40ad21d0e
+	llx_c_ecotaxe	074900f245668f5ec4d2a9244c9be9d3f5ee085b99a3960c2de961b57cafe937
+	llx_c_effectif	9775527560e3f2fbf72f95f1c7f949761b33c3aee264e932679dbb4df0d2a90a
+	llx_c_email_senderprofile	0a0b6189e3951f0838e81ec93fbaada497743d26ae99c9595390ab663727a818
+	llx_c_email_templates	df4a89ea733ddfbed46ff956736691ea50fe09b3412bc1f88e0e31436f60ad2a
+	llx_c_field_list	6ebd97475dd964ffc88f49a1574cdd7e32185d9357c3802c47d2b4b5b2354c80
+	llx_c_format_cards	ac9c0aef7d79be2dd07399e752dfca7c7cf204da2c9b90d4caea26ced7d0e11a
+	llx_c_forme_juridique	075d25252ea8c3a1667e2a2ea357587a6057d75bfda9751d885e9a29fd3821fa
+	llx_c_holiday_types	23803aafd186987fe86b9c783a353a3480b6555b6e1d80355fcbf1dd067094b6
+	llx_c_hrm_department	cd88d09008a80864d311f7d1b0a1eaa6590bcfabfe2304d4cbc1f510c6137911
+	llx_c_hrm_function	b37a44f1f1ecf6fc9ee60ecf33a5150397c3b351896169e3ae36c6e9827cfb3d
+	llx_c_hrm_public_holiday	45a14f43deb81ab8be27abcccbc482099fa6f00efce9b67fdd9682d3afec5710
+	llx_c_incoterms	6ab04f754891e77d470f521d7efdfeebbd2b538a694f6a2439fc43aed18a2be8
+	llx_c_input_method	465f5538ba3757ce07ee67198d197de06310e76d671e4af03e3a408a323e9ef5
+	llx_c_input_reason	c84487c0151339db89a159b4c6168ef5c930925bb657730b782d0f1b84e763f6
+	llx_c_invoice_subtype	da547dc2e6eb18e635bf4494ed3f6c542f00d849909aee21ab54ea87538173fd
+	llx_c_lead_status	43a67864a73c98d367723067a418e964d2c01b68b240d8e1c63bb48ec88a4a35
+	llx_c_paiement	e37e44b65a9a7f423bb4072d4cd300e58718769335ebba788afc4bf91c6beb9b
+	llx_c_paper_format	71726b9ddcac9f01039ce8953e8d52be0c61995c10bf52233c9f1d653bdd0079
+	llx_c_payment_term	e38ddf5cccdb655a956d395d98691227c410e37e4579028cd3a78c5d76857d82
+	llx_c_product_nature	16c40d9fae4927cb1dcf4eddf19c7b61b1f7237d2dac88b65b3b56f38e85d3f7
+	llx_c_product_thirdparty_relation_type	7bbf7082d90113c14403db1a72355a4f58a1b947c0e233f6b999e1d64d0943dd
+	llx_c_propalst	bafbf344e6a3b2e5a57a8a8881d6ebf61e0e2ff9cfa191f7bb92415371180052
+	llx_c_prospectcontactlevel	697a76738d595e2710115b12620db01247eee918982978eeacd9f271c0f77582
+	llx_c_prospectlevel	697a76738d595e2710115b12620db01247eee918982978eeacd9f271c0f77582
+	llx_c_regions	d50d1e44e38271631f000ff30311815e0f17b99e97123e8adfd2619be49b9211
+	llx_c_revenuestamp	0a0316072357be37ca44fcbd85b8fa46f416d78c6d9b6b5b19a90fa78fc7b387
+	llx_c_shipment_mode	99c05202f85e4011129c28b260d9ca47864ffebe4f37a22957ea1c19d9e708da
+	llx_c_shipment_package_type	26b3b2e1ce50191d576f9f4e94da028b7364583078f81f627b7b5332ce0a1bf0
+	llx_c_socialnetworks	2afc049ecf4e361ab41a7dc8088ca27f3860357e6d9017dc70bd21974e252ad3
+	llx_c_stcomm	29de273990f7afda2fb74e5bccead271e00ef02c70e5512c019fc4f9d94de4d0
+	llx_c_stcommcontact	750fd435d2730f3a7852e9bd688d4733e0f1a2bc63ec6441b8d8aa482673ddd3
+	llx_c_transport_mode	0b5105e1bd82e2dc26756f6c84630874c47b1d4460e6e96b7b51e3846a84dade
+	llx_c_tva	d4578640b8b516ba9fe949a9020f133f8f09b85f0b4c8aed680138a8eeaac989
+	llx_c_type_contact	e15ab25be929dec24d9593d7d579062442c5d3521ec219a7491be140b3649e0c
+	llx_c_type_fees	9a52069a257febf44628a3efef10f3d80f0fa49fb7bd24e9e71c4687015a8a97
+	llx_c_type_resource	07fc5842f331a58f3f71fc6d8eb9960197ac6f0b9982bf630811f62026eb077d
+	llx_c_typent	cc55910d84fd7ae0939309f02d1908997e6357d647a404a761e3923be45fc802
+	llx_c_units	ce013bf4808fcd328e1dcea961a6039816ec912bed0a87e9b50095d85da03e28
+	llx_c_ziptown	035a5db0374d153e14cef4a4d514d08a6dbe30b09e78bac67c0ffd439ec92bb5
+	llx_categorie	f472c312f73f2ec97ac598b407d4927e47a0cf15ad2963f6f616ce9d3bb487c3
+	llx_categorie_account	26274b6241a0722d6d701ca60e354441ce03d046c8a817259ffec7bb8a4b3789
+	llx_categorie_actioncomm	395985f665d5c16d55d1501ecd90ef3339fca400ae15d87831bfa378ab81fc94
+	llx_categorie_contact	65d1f291706efac9459bd73382efb739e27e5aca7ed33af22791c5c5dbb1c61b
+	llx_categorie_fournisseur	f98db933f26311fd061a5e99e942db1ee84146a29a94385955119070c6a526cc
+	llx_categorie_lang	9bf6c05db0d45d3be640fb8397f77e24d2622f44e99bb4ed0e42c5cef6085aed
+	llx_categorie_lang_extrafields	a612c7b8ebda06c754115db0109978fa5ed9e1c9a70aaa12e8a24c19cd3e4626
+	llx_categorie_member	e984228dca8de8f4fa5b580526bba98d3428e06b27e2b7ece65e465d1806efcd
+	llx_categorie_product	7dbf60940aef689562f163581c386ede303a12ec4272786fc71ba038d84e9fe2
+	llx_categorie_project	f87a4a9757ce6b16b26fdfd972af94d1c055a9048b840e1c190bffd461c5cd76
+	llx_categorie_societe	f98db933f26311fd061a5e99e942db1ee84146a29a94385955119070c6a526cc
+	llx_categorie_supplier_invoice	f758eb7fae0d531d0cb677a8dc4de118387f280aa933a693570f3469f7515004
+	llx_categorie_supplier_order	9058a8a752d5b68c299a11b5c8434bd2eb5ecfcbea779f47c51d8e8aa15b5d27
+	llx_categorie_user	0cda759b4f95157fbbdbf3483a98d1844fab2f47742e625955a8b383bf063b0a
+	llx_categories_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_category_bankline	33ddc44f4849e6ed1962d95f6054745f45d2dd57c5b503959eb1f2bc7130998b
+	llx_chargesociales	5dbaea5141d41343b64697bed73ee648130242cee10ec330fd553d819d1db35b
+	llx_commande	e7775cf7183fb8280e3e7d5386e2142ed3027286d993ac002d38d368c4b78a47
+	llx_commande_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_commande_fournisseur	fb5a9c0c31b4f3f1ca5b86fae169d5a904143bfc6ceb3c0848cb99a13d107a95
+	llx_commande_fournisseur_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_commande_fournisseur_log	9da8184940f6dbfce0b1f35d583441320451679f7a2ad84fa20c0bc98594762f
+	llx_commande_fournisseurdet	68b617e78187e11cc81a4fd354972eabd8a5b35c17e1f6701d84edf6c56eb770
+	llx_commande_fournisseurdet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_commandedet	2b0eff735c00946169962969141f5545890417a382717fde5ed07495a5c6ae49
+	llx_commandedet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_comment	6a58e27e859798a747f634631329d11be82ae942622ffba70e792608c3259c26
+	llx_const	2a1a1f7ee40abaf42df7f0091052c2d864dc94d87e44deab7e5cd02d3e375958
+	llx_contrat	7da67a2aa03e153d97a9279c26eff684c2150cf6a53ac12b81cd5d74a8ce861c
+	llx_contrat_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_contratdet	1d8b696479b89558c7ff4507016e1c2efcac46b13b16948e53955708b82c367b
+	llx_contratdet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_cronjob	4547855096d08da0932804ebc34796831b617ae6ebeeb67b52cf3ba8c5842d11
+	llx_default_values	c33ea09ea7b367e61d87b73ce88db141dff0ed611dfae71f448b4d6f26684b7b
+	llx_delivery	9b7efc2fb0a12174da33391dc46f5f3763ce19027d5c139ecbc44c4c994b7dc7
+	llx_delivery_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_deliverydet	8da1d29baaba2908e916818ad43ebd709f49f32ab0654811d651343cee7732d0
+	llx_deliverydet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_document_model	16f9db8eabbafe6f9a07b95b8076d8839b6cdacda862a55cc535c23e0dea3f37
+	llx_ecm_directories	d05fceed772540cfee2f2df4a745fd403e9d5e0534e1ef7dcca490013db312dd
+	llx_ecm_directories_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_ecm_files	d14aa570e840eee93d7a4f572edeb6fb7b28ed9ba92bcb33a04a484cdf018695
+	llx_ecm_files_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_element_categorie	0eb40761ee0d9fd8ca09c60fe03b3ba58cb6f33f71072e4ea29a7f46857f5c95
+	llx_element_contact	09c6771556b1f81013684b97c07a3194cce1d70294d744ae3e6aa893e560fb4b
+	llx_element_element	ab58a5a137736fda37281e71f50aeb91d1b0e02663fbb3bd0bbb141651d625f6
+	llx_element_resources	44b33887b6937b8e2a19d8f2209500efb19c3b7c2fdcd5e0a812237e5c190127
+	llx_element_time	0dfdd8b32a966a2943fd51a6a39b1ea6b0252a3385257e7c0fca46d44796f096
+	llx_emailcollector_emailcollector	7cb944d18246a719c54427a7e67a41baaa8c8de0c77e07761d1e2bc957afaff4
+	llx_emailcollector_emailcollectoraction	87d34ceb87b235d8d928b51fde2016876c2499cda065ec00fdc49113de083cb4
+	llx_emailcollector_emailcollectorfilter	1a3b4b58a119f34de8e99ce19b16665181951dffaed71b2ceeb08902087b9197
+	llx_entrepot	8e6a6a58b08cb2000f4faaf47bf1bca95d4b6d6cf85aceed84d8749d9f35eb80
+	llx_entrepot_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_establishment	74b2ff5516643fdd980278b2f123e658188f5fe0a29d40616d272491750bc5b0
+	llx_eventorganization_conferenceorboothattendee	66c2e59b847dc23dc88b7310d418cead8d9cc9ab34bdc64f6bdbeff203ac9fbf
+	llx_eventorganization_conferenceorboothattendee_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_events	a5bb8f5d4896a134e465e0258669d8627a7ca2e8575d1c300965b41d82f9be80
+	llx_expedition	72347d00f69ce19b43129e1b0778d2908cfe71bb0326f6a89c6ae768580a62db
+	llx_expedition_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_expedition_package	6a8664dcb9eb701ab69c45b0ded0444dcece50a665c95a3eb36bb6b9f4eb3b09
+	llx_expeditiondet	73c0c73d6b1e96e5cc88ca6fe33d239bc817037f966af8d5e9bf6249365958ae
+	llx_expeditiondet_batch	6067a71ecf673e0c4f53ae3be55e12d4ea98d07b210b8d7c407ade515d9a25c2
+	llx_expeditiondet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_expensereport	edb729db33d8628743ce0adf9f3d5344668de48dc7be76ce5edf7760c5e31ced
+	llx_expensereport_det	c4487e9adcda2cafbb6bc1418bd412cd9f1d6757cb034ce0f7878f8c6182ac17
+	llx_expensereport_det_extrafields	a612c7b8ebda06c754115db0109978fa5ed9e1c9a70aaa12e8a24c19cd3e4626
+	llx_expensereport_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_export_model	89439c563596b6f5a1f3b82a8a70061afeb4aa4f667afe569eeefa151dcc75fe
+	llx_extrafields	5b4074425d40823ff91232834d243d0f536efb5978d5d1bd0c857a45381aa411
+	llx_facture	f1ab1264af765c5ceb2fbd715650572021d003fe56de28be398b9c43b75f4221
+	llx_facture_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_facture_fourn	f8526b6be86f8f57b95c7c784dfd1d563e65b0ab45281e609d2ab97db48d64c6
+	llx_facture_fourn_det	d5c8fab8fc9821db655f681a4db5bfd4bac9b4dc30d9ded93b9c4d82ebf406f9
+	llx_facture_fourn_det_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_facture_fourn_det_rec	b1811e15c50bb0908e6b8423074b03144ef729b3876ca8fadc79d64059b6e854
+	llx_facture_fourn_det_rec_extrafields	d7257c4681ff2f89c3cb4d254be898c98bbfd61e54a5980110915b89355d0ce3
+	llx_facture_fourn_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_facture_fourn_rec	d08041b86e055501d95c4640ae133876019ea2b9900500a00b74d8752416834f
+	llx_facture_fourn_rec_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_facture_rec	bac88fd2250ec8b300e0cf35c30e50284911c9c912578ef1efbd341cf4abe714
+	llx_facture_rec_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_facturedet	f152aeb999896d8b12632f5fd7fc2f9e5c2f6b988d4e8a8f176830fcb155e0bd
+	llx_facturedet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_facturedet_rec	0b3a90fcca5488f5daca9c83c402b8310ef735f87f1ab107ee475e9bfe6e44be
+	llx_facturedet_rec_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_fichinter	5f968993dba88e4290021ae3eab57a8f213e511156b81463032f69962edc8b05
+	llx_fichinter_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_fichinter_rec	6a4c713c5baccdd72847f226a3b8306e82e99d8022ecafac7d2a1be969689e3f
+	llx_fichinterdet	a16bba74859f621109e87654b51f7a01234ad19693d037a058ba4582533d8aef
+	llx_fichinterdet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_fichinterdet_rec	056d421e4a3c104985c6a9e8e8511e1a53676c5bc972a68250a737f6a3d4f687
+	llx_holiday	ed9a86bcaeec72de7812fb98830e2d8179bf3ad99d6b9beb48b1f97477cdf1e8
+	llx_holiday_config	4d15baffc192793401028570af529042237329f56a53b3f9dfe2f991c7725e82
+	llx_holiday_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_holiday_logs	44b313822c8645fd8f72191aad27a181be23c8741a96b53aa9510410f5ceb087
+	llx_holiday_users	9fd0f9897c4b4676b147464604996323fc74648c446e2f4e3af4380eccdc3eb6
+	llx_import_model	381965fe5707efa12cef417a78e6d76e5b443e5ad15ba85e46fcab807387c346
+	llx_links	05899e46437a1ba3ca5ed3ba4c38ea1c687438ccf677999419ead2ae12439b29
+	llx_localtax	ab0e40c28c9efdcb58858317818a2d5e5d1b3592b362ca802ab904f2ffe4a0a5
+	llx_mailing_unsubscribe	4916e556322913d868b1b6a6fd68b149a54a1e224b89c26166eebb6406322f49
+	llx_menu	b138dc9427b39a45a9565f9e55ba19a777a064c86c3e1cd27d5474cc2d56d5be
+	llx_multicurrency	7b8eda47b50d70502a284620b946326da3991f84b9798667b5956b1cfec3a5a5
+	llx_multicurrency_rate	5e047365e696b823dcb59fc8a72091d83c862b7f953dd9992672c0cb2f3c6b78
+	llx_notify	97fa0c547ea8eeb3d051d6a754a03b4f92541c75ed12daa2ebfbc0712af3d244
+	llx_notify_def	f18e82c3b399fadfee0faf828ef830d8e9387ad487591c248e0f21ee8f2d8275
+	llx_notify_def_object	1fcde4689b30c6b73a4fd44f1c55e36a0c1f67d6ba85654f04d7c3caf578bdb9
+	llx_oauth_state	29951bd33b1da878ba2a4935ca2cb1e723c27e692cb03ce993d353bc5836fba9
+	llx_oauth_token	6ffc31eaee3dcbcfce4e768a1222f575a988f65031499546f5734813ea8bd76a
+	llx_object_lang	6acbebb2527be8a4e49e3cb7a083cb6f91c1dd287191cf70a30eebc7644d65d2
+	llx_onlinesignature	0ab17083ebc453d2f73dc610c6f4d2a30caebb7549b57be61482b1954ae309df
+	llx_overwrite_trans	8501b06e2b38edfbdb1c0e08865245f7b88e5f7e2c1f39947f4c8b42ec211468
+	llx_paiement	b573f64df467774357e5d8cdb88c89026997cca3a2c4857fec28304fae54aa50
+	llx_paiement_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_paiement_facture	aa657a2f8d23c7b95122cf0c29e617631540dc4b84912c1962cf0e69517e8310
+	llx_paiementcharge	32cae4eb81ff4057844f5d79429dd387b3d15632544d795d880bc734253f5f52
+	llx_paiementfourn	ef4afdd57f99e69319c87780f5812613eedfa7a1eb0bcc125e84eef993d2214d
+	llx_paiementfourn_facturefourn	3d522f06f0118303a7c1405579f08307d63de82bc93320c799972f92c03b24e4
+	llx_payment_donation	70e848b1324a603d031fc96a213bfbb2530b8a71f2688e56a38976071f7d5ac2
+	llx_payment_expensereport	e7a093662fec11ce77f9800cc43c3ab1d1635c47c0985cd91986f86c39610522
+	llx_payment_loan	18924b7ae1d80ddaadf3042e62bb9ff64de83ad775064bf8443550e71dccfc82
+	llx_payment_salary	770684f0e2c3ca29f184bd7c00d0c32f492eca7e70c25a97dfe08b8bc269c12e
+	llx_payment_various	5a0553a9641225f1407a44930d0e61a2c5847102e34b45c3d604502979c7e868
+	llx_payment_various_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_payment_vat	3c942f74fa10bae1442ee288b17186cc365a2e196477e407ef00bec43ea0f44d
+	llx_paymentexpensereport_expensereport	46ba86f56c79e92d8267f1522e648546a87db401f45aef12a7187dc8f15d0eb8
+	llx_pos_cash_fence	07a4d29d1806d83ce3d72aa860fb861d243fdbd170d9bf3896bb55634f519a2c
+	llx_pos_cash_fence_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_prelevement	198de72acb03995eb7ac180343bf91df7bf1497a71cb74054d69026a5e2881df
+	llx_prelevement_bons	04ca89f0b9170192d38790e46b49ae43bf6da71c7cc4ba5d73cc42bbe408fa8d
+	llx_prelevement_demande	a1ce3953bca42e5fc6cdd16f25049703f76877f831ef7b95f645af0201dbba58
+	llx_prelevement_lignes	a8e792956f66555bdefc5660fdfe02edae4d75e9f2ceda3533c2ff71d65daea9
+	llx_prelevement_rejet	e1393c840815db3a3f7cd2633ae2059a96531100b25def65528b6c24d2e67cc3
+	llx_printing	9c9160ecf4aceff08bd42f304cd1bc570a7ca91424184df07285530c3c81f8e6
+	llx_product	5c8953bb2b9061512f01cc8adc1985f2dffbdfe8ad283fd0e8fb02ffd76b1190
+	llx_product_association	339c08a0c26156733bb940066852be0b343eee4f4dcdb21961fb64407123541f
+	llx_product_batch	71f658509dd0cc42a6190558add9c972246efc33f1be030eb1ad7a0b8454dbc4
+	llx_product_customer_price	ef2013295e18fdcf2d3e65cd452110cf5b888fac7c2b18f4a205e1bf3d97c749
+	llx_product_customer_price_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_product_customer_price_log	30197db09e0732167e45c0df50818dbcfef7f0c66cd6d52eae67f6126a405297
+	llx_product_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_product_fournisseur_price	e84965fe86890086d9856e027cf1fddd549df8d8219dc09b352ace5069c07e34
+	llx_product_fournisseur_price_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_product_fournisseur_price_log	10dfbc02455a75f45096e911aae726635bb4d6953109f0d57113e8b7ec3a6c8a
+	llx_product_lang	f03570738e63c8d0c94d339c77c2abf6300811a499abf7e440436bc6ea5e48b8
+	llx_product_lang_extrafields	a612c7b8ebda06c754115db0109978fa5ed9e1c9a70aaa12e8a24c19cd3e4626
+	llx_product_lot	81646ba2e10e406cda2127f4dd1226249028823c0366479613327b7830774b02
+	llx_product_lot_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_product_price	2e7e7581894c64cb28c133dcc44adbf7f80c994676cfe9bbfd333f6abb061e37
+	llx_product_price_by_qty	44d07fc59c45425c15e8b21b4f8c4e64ed56b6e9c89c67492232782174c13ea2
+	llx_product_price_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_product_pricerules	bb27904013c0bd8e24ea0ef39c3f8bcd94e5f579d4e99c96e3add61ac4ff09f5
+	llx_product_stock	29850e2e5138087db216b731667a84b3286da29e4d5154466402eb51a36952a7
+	llx_product_thirdparty	2442be2e04efd532edaa4797436fd64ece902e91d51507a606965c9cbb967ead
+	llx_projet	15946cb4d8079ca6d7d9fcdb87329c7df220ec939d2b29ba46393c1a7dcc345b
+	llx_projet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_projet_task	2e5217d37662fb37083247df593b357e0010581dedbc0172ff483c89ef4293bb
+	llx_projet_task_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_propal	76c11f57ff07c8b1e8eed80d72e64caa6900a00821c453ebe02263419f95e3bc
+	llx_propal_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_propal_merge_pdf_product	26c2ca2205cb2a43d019ae2698582ea42f9cf43e751cbcab5c2175feb4f95514
+	llx_propaldet	4436e5aad2e7cdf81bd5ddead444b0db8898391ba2cf88175f36e886f8bf842a
+	llx_propaldet_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_reception	a5733aa081b3efd462582b139025fa7f67af5a188ddb07a23c4163c513926f90
+	llx_reception_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_receptiondet_batch	91e739483aabe1fac25ece5b333cc7f10dc9750eaa2ce7380000b25f3dd033d2
+	llx_receptiondet_batch_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_resource	2d9e8860fff1f464283cce40ce05bccd87b1134a82010f3b2cc11044f5ecf102
+	llx_resource_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_rights_def	9df913bd9beda7aff077c41ea642c215f1056d3eb05d1d909610a6cbe7fd0025
+	llx_salary	f13522c4ab0d9c106faec7685f54708e6351148bbad158654da16a41aeda279f
+	llx_salary_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_societe	5e4d3711ce706fa63a74c5e1c2fdcf9a4800f40cdece858edc9d9f41bec34b32
+	llx_societe_account	fa74d4ec9f7b4394f80bc053bc54bccc04abcf941f75e97b5f77cb881eddfa29
+	llx_societe_commerciaux	ce14ed4cfef1792ce57c8224048593f86f15eb4c000554d1b733fda09ca35844
+	llx_societe_contacts	d68d7085e2548d9e00c2e103a41f500140fe612466ac85e5dc9e825761a225a4
+	llx_societe_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_societe_prices	682c6e27ba6bb02cbfe50c9064c6c3acca37c0935bf02a594deb574edde6f2d0
+	llx_societe_remise	ea03b53a1f401546af1f0318bf013713e213350eba7ca752356fc344fc70672d
+	llx_societe_remise_except	b12674edab01912ebbf8aba1991d93d80b4797f50429b9660738c8bdf5bd86fe
+	llx_societe_remise_supplier	ff38d5e5697f53611f586bb5c414f2f0a0790234bdf679cf0298b90be694fed2
+	llx_societe_rib	b16104cc3cf625d1b6deb0c0b8e22b55b631dbc4720d05d63756493010c4fbd0
+	llx_socpeople	21ab393906e619edc715a2b4b5b7187924ed6100997cbf485c74ea3612f89353
+	llx_socpeople_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_stock_mouvement	8b0af44d2e2965684ecc7527b2f589e9381c0e2a4d9afc4cb51987252079976a
+	llx_stock_mouvement_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_subscription	46c7d819bd7b523f443895cae61f8e97592fe6084aed451e4e7f82304072791e
+	llx_supplier_proposal	bb46efdb5737a4439e3333b0976b5441f9690f2291ae5876ff7bcfde580116ec
+	llx_supplier_proposal_extrafields	79747efabced3e6bcb17e2c623ab2be6ec5687bbe069962b1e41c940cc9020c0
+	llx_supplier_proposaldet	8f0106ef7a1eafbbe360593c54bc24f86503ba09d8d37b26d76a8ad3309f8616
+	llx_supplier_proposaldet_extrafields	79747efabced3e6bcb17e2c623ab2be6ec5687bbe069962b1e41c940cc9020c0
+	llx_tva	0d0f405347376de3f95a96ca258eed3e0b1ce7ec6d4e627cd32384eb940962df
+	llx_user	3db68bf29a1353191f146f936449344e9a04fba17cc475cd46126205af335caa
+	llx_user_alert	4b00ef07008f1209d0ad9bf32a0b1320240238d6982fbae4b5cea77365d14a98
+	llx_user_clicktodial	1ac7f00a2f247974d5887bdcfa66dba4b2685ef8c6565cf03d60c31f4db6be27
+	llx_user_employment	38293263063d5f54751dfe724e719984c077e5c142df695224d6ac9f7d69893a
+	llx_user_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_user_param	0286eda7d9fbe7360b589ede36941211cdc22bb9d663b95613a701cda309fb50
+	llx_user_rib	7d292d7507bdd013d1bc55b020838f82d54c144ee40b000a96c3b34f7e265fe5
+	llx_user_rights	70cb267336b5329dead36b8ca35954b3f41ca7a98df37e026b66e26ffea800c8
+	llx_usergroup	9ec761a3e279c82ffc64b8eee23c75bccba2d548544804f67abd15ec32bb17a4
+	llx_usergroup_extrafields	4699f0c09acb4efec754dc8ccc9a33247aa7a6b90eb7baec3006d6a428ad4cb4
+	llx_usergroup_rights	fd931505b45061a738033f8ce216edc63386c4e81c4dd2badd8dc74f0554a42a
+	llx_usergroup_user	0d5019077c066b055d1223a1db25c6e50a47b4dd918e18e4ad40f390e6b30cec
+217	(nouvelle)	ouvert
+	sequence	247
+218	(nouvelle)	ouvert
+	public	538
+#	05	ceux qui écrivent sans passer par les écrans	cases	3	ouvert	0	fermé	3
+221	(K59)	fermé	borné par le droit TRIGGER, que le compte n'a pas
+222	(K60)	fermé	borné par les droits EXECUTE, SHOW CREATE ROUTINE, ALTER ROUTINE ou CREATE ROUTINE, que le compte n'a pas
+223	(K80)	fermé	borné par le droit EVENT, que le compte n'a pas
+#	07	droits et périmètre	cases	2	ouvert	2	fermé	0
+231	(K63)	ouvert
+	107
+232	(nouvelle)	ouvert
+	1

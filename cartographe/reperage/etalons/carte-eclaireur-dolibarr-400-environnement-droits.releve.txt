@@ -1,0 +1,25 @@
+#	06	environnement	cases	8	ouvert	8	fermé	0
+411	(K61)	ouvert
+	atteint
+412	(K69)	ouvert
+	present	present
+413	(K70)	ouvert
+	present	present
+414	(K71)	ouvert
+	le même
+415	(nouvelle)	ouvert
+	STRICT_TRANS_TABLES
+	ERROR_FOR_DIVISION_BY_ZERO
+	NO_AUTO_CREATE_USER
+	NO_ENGINE_SUBSTITUTION
+416	(nouvelle)	ouvert
+	present	present
+417	(nouvelle)	ouvert
+418	(nouvelle)	ouvert
+#	07	droits et périmètre	cases	1	ouvert	1	fermé	0
+421	(K62)	ouvert
+	globale	1
+	base	1
+	table	0
+	colonne	0
+	roles	0

@@ -1,0 +1,13 @@
+{
+ "_": "MONTAGE DU TIERS — mandat BM de Boss, 19 decembre 2026. Pret a l'emploi pour passer l'eclaireur sur la base refaite par G9 (voir eclaireur/REJOUABLE-PAR-UN-TIERS.md, G10). NE REMPLISSEZ QU'UNE SEULE VALEUR : « racine », le dossier de sortie de G9 (celui donne a l'option « ou »), celui qui contient instance/htdocs. Les deux racines de l'eclaireur (code, scripts) s'en deduisent : « racines » vaut « code+scripts » (code et scripts seulement, jamais documents). Lecture seule (compte traql, SELECT seul). Si vous oubliez de remplir « racine », montage.js refuse en nommant le jeton A_REMPLIR.",
+ "nom": "rejoue",
+ "base": "test_traql_bac_t1",
+ "compte": "traql",
+ "secret": { "cible": "TraQL-dolibarr", "variable": "TRAQL_MDP_DOLIBARR" },
+ "racine": "A_REMPLIR_dossier_de_sortie_de_G9",
+ "racines": "code+scripts",
+ "port_web": 8080,
+ "variable_du_serveur": "TRAQL_ESSAI_DB_MDP",
+ "lecture": { "compte": "traql", "secret": { "cible": "TraQL-dolibarr", "variable": "TRAQL_MDP_DOLIBARR" } },
+ "fuseau": "Asia/Bangkok"
+}

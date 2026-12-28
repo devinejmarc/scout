@@ -1,0 +1,110 @@
+{
+ "_": "LA FICHE DU MOTEUR mysql (MariaDB, et MySQL que l'atelier sert sous le même nom) — pose 4 du plan AR, mandat AV de Boss, 15 décembre 2026 : « ce qui appartient au moteur de base vit dans la déclaration du moteur, sourcée par son rayon de l'entrepôt ; l'adaptateur la lit au lieu de l'écrire ». Elle ne porte que ce qui appartient au moteur, et ne nomme aucun logiciel — mandat AX de Boss, 15 décembre 2026 : « chaque département ne sait que ce qui lui appartient — la fiche du moteur ne nomme aucun logiciel ; ce que la perfo lit ou ne lit pas se calcule côté perfo ». Chaque vue du catalogue que lit l'adaptateur : sa clé (le rôle que l'adaptateur lui donne), son nom dans le catalogue, et, pour celles qui portent une source, son étiquette, sa preuve et sa source ; chaque source cite sa page du rayon. Quelles cases lisent chaque vue, et quelles vues ne sont lues par aucune case, ne s'écrit pas ici : la perfo le calcule. Elle voyage avec l'éclaireur, à côté de son adaptateur, et l'empreinte de l'éclaireur la couvre. Fichier figé : le registre du gel en porte la photo, et cartographe/garde-gel.js lit ses éléments.",
+ "moteur": "mysql",
+ "rayon": "cartographe/reperage/RAYON-MARIADB-DOCUMENTATION.json",
+ "schema": "information_schema",
+ "vues": [
+  {
+   "cle": "privileges_globaux",
+   "nom": "USER_PRIVILEGES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-user_privileges-table/ (« lists global privileges granted to user accounts ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "privileges_de_base",
+   "nom": "SCHEMA_PRIVILEGES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-schema_privileges-table/ (« contains information about database-level privileges ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "tables",
+   "nom": "TABLES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-tables-table/ (« shows information about the various tables and views on the server ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "vues",
+   "nom": "VIEWS",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-views-table/ (« contains information about views ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "colonnes",
+   "nom": "COLUMNS",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-columns-table/ (« provides information about columns in each table on the server ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "index",
+   "nom": "STATISTICS",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-statistics-table/ (« provides information about table indexes ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "declencheurs",
+   "nom": "TRIGGERS",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-triggers-table/ (« contains information about triggers ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "routines",
+   "nom": "ROUTINES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-routines-table/ (« stores information about stored procedures and stored functions ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "evenements",
+   "nom": "EVENTS",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-events-table/ (« stores information about scheduled events on the server ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "variables_globales",
+   "nom": "GLOBAL_VARIABLES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-global_variables-and-session_variables-tables/ (les tables « store the global and session values of all system variables » ; colonnes VARIABLE_NAME et VARIABLE_VALUE) — lue le 15 décembre 2026 (mandat AJ)"
+  },
+  {
+   "cle": "bases",
+   "nom": "SCHEMATA",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-schemata-table/ (« stores information about databases on the server ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "privileges_de_table",
+   "nom": "TABLE_PRIVILEGES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-table_privileges-table/ (« lists privileges granted specifically at the table level ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "privileges_de_colonne",
+   "nom": "COLUMN_PRIVILEGES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-column_privileges-table/ (« contains column privilege information ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "roles_actifs",
+   "nom": "ENABLED_ROLES",
+   "etiquette": "DÉCLARÉ-SOURCÉ",
+   "preuve": "écrit à la main dans eclaireur/moteurs/mysql.json, que eclaireur/adaptateur.js lit par sa clé depuis la pose 4 (mandat AV, 15 décembre 2026)",
+   "source": "https://mariadb.com/kb/en/information-schema-enabled_roles-table/ (« lists all roles that are currently enabled for the current session ») — lue le 15 décembre 2026 (mandat AL)"
+  },
+  {
+   "cle": "variables_de_session",
+   "nom": "SESSION_VARIABLES"
+  }
+ ]
+}

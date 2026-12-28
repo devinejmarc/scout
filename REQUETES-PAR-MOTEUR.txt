@@ -1,0 +1,189 @@
+﻿LES REQUÊTES DE L'ÉCLAIREUR, PAR MOTEUR — tirées du code (fichier:ligne), produites par cartographe/lister-les-requetes.js.
+Chaque requête sort de l'adaptateur du moteur ; elle n'est pas recopiée à la main. Les « ? » sont les valeurs passées à côté (jamais collées).
+
+================================================================
+MOTEUR mysql (MariaDB)  —  eclaireur/adaptateur.js
+================================================================
+-- CATALOGUE (compter_catalogue) : une lecture par clé « objet:par »
+  • catalogue tables:aucun  [eclaireur/adaptateur.js:52]
+      SELECT COUNT(*) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+  • catalogue vues:aucun  [eclaireur/adaptateur.js:53]
+      SELECT COUNT(*) AS n FROM information_schema.VIEWS WHERE TABLE_SCHEMA = DATABASE()
+  • catalogue colonnes:table  [eclaireur/adaptateur.js:54]
+      SELECT TABLE_NAME AS g1, COUNT(*) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() GROUP BY TABLE_NAME
+  • catalogue colonnes:table_et_type  [eclaireur/adaptateur.js:57]
+      SELECT TABLE_NAME AS g1, DATA_TYPE AS g2, COUNT(*) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() GROUP BY TABLE_NAME, DATA_TYPE
+  • catalogue index:table  [eclaireur/adaptateur.js:59]
+      SELECT t.TABLE_NAME AS g1, COUNT(DISTINCT s.INDEX_NAME) AS n FROM information_schema.TABLES t LEFT JOIN information_schema.STATISTICS s ON s.TABLE_SCHEMA = t.TABLE_SCHEMA AND s.TABLE_NAME = t.TABLE_NAME WHERE t.TABLE_SCHEMA = DATABASE() AND t.TABLE_TYPE = 'BASE TABLE' GROUP BY t.TABLE_NAME
+  • catalogue triggers:table  [eclaireur/adaptateur.js:60]
+      SELECT EVENT_OBJECT_TABLE AS g1, COUNT(*) AS n FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE() GROUP BY EVENT_OBJECT_TABLE
+  • catalogue routines:sorte  [eclaireur/adaptateur.js:61]
+      SELECT ROUTINE_TYPE AS g1, COUNT(*) AS n FROM information_schema.ROUTINES WHERE ROUTINE_SCHEMA = DATABASE() GROUP BY ROUTINE_TYPE
+  • catalogue evenements:base  [eclaireur/adaptateur.js:62]
+      SELECT DATABASE() AS g1, COUNT(*) AS n FROM information_schema.EVENTS WHERE EVENT_SCHEMA = DATABASE()
+  • catalogue objets_du_moteur:sorte  [eclaireur/adaptateur.js:66]
+      SELECT LOWER(TABLE_TYPE) AS g1, COUNT(*) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'SEQUENCE' GROUP BY TABLE_TYPE
+  • catalogue objets_du_moteur:schema  [eclaireur/adaptateur.js:72]
+      SELECT g1, n FROM (SELECT 'schemas_hors_defaut' AS g1, (COUNT(DISTINCT TABLE_SCHEMA) - 1) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()) r WHERE n > 0
+  • catalogue reglages:portee  [eclaireur/adaptateur.js:76]
+      SELECT g1, n FROM (SELECT 'reglage_sur_base' AS g1, 0 AS n UNION ALL SELECT 'reglage_sur_role' AS g1, 0 AS n) x WHERE n > 0
+  • catalogue reglages:serveur  [eclaireur/adaptateur.js:81]
+      SELECT g1, g2, n FROM (SELECT 'serveur' AS g1, '' AS g2, 0 AS n) x WHERE n > 0
+-- LA BORNE (le droit qui montre les objets du catalogue)
+  • borne  [eclaireur/adaptateur.js:101]
+      SELECT COUNT(*) AS n FROM (SELECT PRIVILEGE_TYPE FROM information_schema.USER_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''') AND PRIVILEGE_TYPE IN (?) UNION ALL SELECT PRIVILEGE_TYPE FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''') AND CAST(DATABASE() AS BINARY) LIKE CAST(TABLE_SCHEMA AS BINARY) AND PRIVILEGE_TYPE IN (?)) x
+-- LES PRIVILÈGES DU COMPTE, PAR PORTÉE, ET SES RÔLES
+  • privileges globale  [eclaireur/adaptateur.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.USER_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges base  [eclaireur/adaptateur.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges table  [eclaireur/adaptateur.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.TABLE_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges colonne  [eclaireur/adaptateur.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.COLUMN_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges roles  [eclaireur/adaptateur.js:111]
+      SELECT COUNT(ROLE_NAME) AS n FROM information_schema.ENABLED_ROLES
+-- LES AUTRES LECTURES
+  • prefixe des tables  [eclaireur/adaptateur.js:117]
+      SELECT COUNT(*) AS n, CASE WHEN COUNT(*) = 1 THEN CAST(MIN(c.p) AS CHAR CHARACTER SET utf8mb4) END AS p FROM (SELECT DISTINCT CAST(LEFT(TABLE_NAME, CHAR_LENGTH(TABLE_NAME) - CHAR_LENGTH(?)) AS BINARY) AS p FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE' AND CHAR_LENGTH(TABLE_NAME) >= CHAR_LENGTH(?) AND CAST(RIGHT(TABLE_NAME, CHAR_LENGTH(?)) AS BINARY) = CAST(? AS BINARY)) c WHERE (SELECT COUNT(*) FROM information_schema.TABLES t WHERE t.TABLE_SCHEMA = DATABASE() AND t.TABLE_TYPE = 'BASE TABLE' AND CAST(t.TABLE_NAME AS BINARY) IN (CAST(CONCAT(c.p, ?) AS BINARY), CAST(CONCAT(c.p, ?) AS BINARY))) = 2
+  • tables portant une colonne  [eclaireur/adaptateur.js:126]
+      SELECT COUNT(DISTINCT TABLE_NAME) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND CAST(COLUMN_NAME AS BINARY) = CAST(? AS BINARY)
+  • jeu de caractères et collation de la base  [eclaireur/adaptateur.js:128]
+      SELECT DEFAULT_COLLATION_NAME IS NOT NULL AS p0 FROM information_schema.SCHEMATA WHERE SCHEMA_NAME = DATABASE()
+  • version du moteur  [eclaireur/adaptateur.js:139]
+      SELECT CASE WHEN VARIABLE_VALUE NOT LIKE CONCAT('%', ?, '%') THEN 2 WHEN CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(VARIABLE_VALUE, '.', 1), '.', -1) AS UNSIGNED) > ? OR (CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(VARIABLE_VALUE, '.', 1), '.', -1) AS UNSIGNED) = ? AND CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(VARIABLE_VALUE, '.', 2), '.', -1) AS UNSIGNED) >= ?) THEN 1 ELSE 0 END AS c FROM information_schema.GLOBAL_VARIABLES WHERE VARIABLE_NAME = 'VERSION'
+  • variable présente  [eclaireur/adaptateur.js:137]
+      SELECT COUNT(*) AS n FROM information_schema.GLOBAL_VARIABLES WHERE VARIABLE_NAME = ?
+  • comparer deux variables  [eclaireur/adaptateur.js:145]
+      SELECT CASE WHEN a IS NULL OR b IS NULL THEN NULL WHEN a = b OR a = CAST(? AS BINARY) THEN 1 ELSE 0 END AS c FROM (SELECT (SELECT CAST(VARIABLE_VALUE AS BINARY) FROM information_schema.GLOBAL_VARIABLES WHERE VARIABLE_NAME = ?) AS a, (SELECT CAST(VARIABLE_VALUE AS BINARY) FROM information_schema.GLOBAL_VARIABLES WHERE VARIABLE_NAME = ?) AS b) AS t
+  • mots d'une variable  [eclaireur/adaptateur.js:152]
+      SELECT CASE WHEN v IS NULL THEN NULL WHEN v = '' THEN 0 ELSE CHAR_LENGTH(v) - CHAR_LENGTH(REPLACE(v, ',', '')) + 1 END AS n, FIND_IN_SET(CAST(? AS BINARY), v) > 0 AS p0 FROM (SELECT (SELECT CAST(VARIABLE_VALUE AS BINARY) FROM information_schema.GLOBAL_VARIABLES WHERE VARIABLE_NAME = ?) AS v) AS t
+  • liste des tables (empreinte de définition)  [eclaireur/adaptateur.js:165]
+      SELECT TABLE_NAME AS g1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE' ORDER BY TABLE_NAME
+  • définition d'une table (empreinte)  [eclaireur/adaptateur.js:166]
+      SHOW CREATE TABLE `x`
+
+================================================================
+MOTEUR mysql8 (MySQL 8)  —  eclaireur/adaptateur-mysql.js
+================================================================
+-- CATALOGUE (compter_catalogue) : une lecture par clé « objet:par »
+  • catalogue tables:aucun  [eclaireur/adaptateur-mysql.js:64]
+      SELECT COUNT(*) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+  • catalogue vues:aucun  [eclaireur/adaptateur-mysql.js:65]
+      SELECT COUNT(*) AS n FROM information_schema.VIEWS WHERE TABLE_SCHEMA = DATABASE()
+  • catalogue colonnes:table  [eclaireur/adaptateur-mysql.js:66]
+      SELECT TABLE_NAME AS g1, COUNT(*) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() GROUP BY TABLE_NAME
+  • catalogue colonnes:table_et_type  [eclaireur/adaptateur-mysql.js:67]
+      SELECT TABLE_NAME AS g1, DATA_TYPE AS g2, COUNT(*) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() GROUP BY TABLE_NAME, DATA_TYPE
+  • catalogue index:table  [eclaireur/adaptateur-mysql.js:68]
+      SELECT t.TABLE_NAME AS g1, COUNT(DISTINCT s.INDEX_NAME) AS n FROM information_schema.TABLES t LEFT JOIN information_schema.STATISTICS s ON s.TABLE_SCHEMA = t.TABLE_SCHEMA AND s.TABLE_NAME = t.TABLE_NAME WHERE t.TABLE_SCHEMA = DATABASE() AND t.TABLE_TYPE = 'BASE TABLE' GROUP BY t.TABLE_NAME
+  • catalogue triggers:table  [eclaireur/adaptateur-mysql.js:69]
+      SELECT EVENT_OBJECT_TABLE AS g1, COUNT(*) AS n FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE() GROUP BY EVENT_OBJECT_TABLE
+  • catalogue routines:sorte  [eclaireur/adaptateur-mysql.js:70]
+      SELECT ROUTINE_TYPE AS g1, COUNT(*) AS n FROM information_schema.ROUTINES WHERE ROUTINE_SCHEMA = DATABASE() GROUP BY ROUTINE_TYPE
+  • catalogue evenements:base  [eclaireur/adaptateur-mysql.js:71]
+      SELECT DATABASE() AS g1, COUNT(*) AS n FROM information_schema.EVENTS WHERE EVENT_SCHEMA = DATABASE()
+  • catalogue objets_du_moteur:sorte  [eclaireur/adaptateur-mysql.js:74]
+      SELECT LOWER(TABLE_TYPE) AS g1, COUNT(*) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'SEQUENCE' GROUP BY TABLE_TYPE
+  • catalogue objets_du_moteur:schema  [eclaireur/adaptateur-mysql.js:79]
+      SELECT g1, n FROM (SELECT 'schemas_hors_defaut' AS g1, (COUNT(DISTINCT TABLE_SCHEMA) - 1) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()) r WHERE n > 0
+  • catalogue reglages:portee  [eclaireur/adaptateur-mysql.js:83]
+      SELECT g1, n FROM (SELECT 'reglage_sur_base' AS g1, 0 AS n UNION ALL SELECT 'reglage_sur_role' AS g1, 0 AS n) x WHERE n > 0
+  • catalogue reglages:serveur  [eclaireur/adaptateur-mysql.js:88]
+      SELECT g1, g2, n FROM (SELECT 'serveur' AS g1, '' AS g2, 0 AS n) x WHERE n > 0
+-- LA BORNE (le droit qui montre les objets du catalogue)
+  • borne  [eclaireur/adaptateur-mysql.js:102]
+      SELECT COUNT(*) AS n FROM (SELECT PRIVILEGE_TYPE FROM information_schema.USER_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''') AND PRIVILEGE_TYPE IN (?) UNION ALL SELECT PRIVILEGE_TYPE FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''') AND CAST(DATABASE() AS BINARY) LIKE CAST(TABLE_SCHEMA AS BINARY) AND PRIVILEGE_TYPE IN (?)) x
+-- LES PRIVILÈGES DU COMPTE, PAR PORTÉE, ET SES RÔLES
+  • privileges globale  [eclaireur/adaptateur-mysql.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.USER_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges base  [eclaireur/adaptateur-mysql.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges table  [eclaireur/adaptateur-mysql.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.TABLE_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges colonne  [eclaireur/adaptateur-mysql.js:108]
+      SELECT COUNT(*) AS n FROM information_schema.COLUMN_PRIVILEGES WHERE GRANTEE = CONCAT('''', REPLACE(CURRENT_USER(), '@', '''@'''), '''')
+  • privileges roles  [eclaireur/adaptateur-mysql.js:111]
+      SELECT COUNT(ROLE_NAME) AS n FROM information_schema.ENABLED_ROLES
+-- LES AUTRES LECTURES
+  • prefixe des tables  [eclaireur/adaptateur-mysql.js:115]
+      SELECT COUNT(*) AS n, CASE WHEN COUNT(*) = 1 THEN CAST(MIN(c.p) AS CHAR CHARACTER SET utf8mb4) END AS p FROM (SELECT DISTINCT CAST(LEFT(TABLE_NAME, CHAR_LENGTH(TABLE_NAME) - CHAR_LENGTH(?)) AS BINARY) AS p FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE' AND CHAR_LENGTH(TABLE_NAME) >= CHAR_LENGTH(?) AND CAST(RIGHT(TABLE_NAME, CHAR_LENGTH(?)) AS BINARY) = CAST(? AS BINARY)) c WHERE (SELECT COUNT(*) FROM information_schema.TABLES t WHERE t.TABLE_SCHEMA = DATABASE() AND t.TABLE_TYPE = 'BASE TABLE' AND CAST(t.TABLE_NAME AS BINARY) IN (CAST(CONCAT(c.p, ?) AS BINARY), CAST(CONCAT(c.p, ?) AS BINARY))) = 2
+  • tables portant une colonne  [eclaireur/adaptateur-mysql.js:123]
+      SELECT COUNT(DISTINCT TABLE_NAME) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND CAST(COLUMN_NAME AS BINARY) = CAST(? AS BINARY)
+  • jeu de caractères et collation de la base  [eclaireur/adaptateur-mysql.js:124]
+      SELECT DEFAULT_COLLATION_NAME IS NOT NULL AS p0 FROM information_schema.SCHEMATA WHERE SCHEMA_NAME = DATABASE()
+  • version du moteur  [eclaireur/adaptateur-mysql.js:133]
+      SELECT CASE WHEN VARIABLE_VALUE NOT LIKE CONCAT('%', ?, '%') THEN 2 WHEN CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(VARIABLE_VALUE, '.', 1), '.', -1) AS UNSIGNED) > ? OR (CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(VARIABLE_VALUE, '.', 1), '.', -1) AS UNSIGNED) = ? AND CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(VARIABLE_VALUE, '.', 2), '.', -1) AS UNSIGNED) >= ?) THEN 1 ELSE 0 END AS c FROM performance_schema.global_variables WHERE VARIABLE_NAME = 'VERSION'
+  • variable présente  [eclaireur/adaptateur-mysql.js:132]
+      SELECT COUNT(*) AS n FROM performance_schema.global_variables WHERE VARIABLE_NAME = ?
+  • comparer deux variables  [eclaireur/adaptateur-mysql.js:138]
+      SELECT CASE WHEN a IS NULL OR b IS NULL THEN NULL WHEN a = b OR a = CAST(? AS BINARY) THEN 1 ELSE 0 END AS c FROM (SELECT (SELECT CAST(VARIABLE_VALUE AS BINARY) FROM performance_schema.global_variables WHERE VARIABLE_NAME = ?) AS a, (SELECT CAST(VARIABLE_VALUE AS BINARY) FROM performance_schema.global_variables WHERE VARIABLE_NAME = ?) AS b) AS t
+  • mots d'une variable  [eclaireur/adaptateur-mysql.js:143]
+      SELECT CASE WHEN v IS NULL THEN NULL WHEN v = '' THEN 0 ELSE CHAR_LENGTH(v) - CHAR_LENGTH(REPLACE(v, ',', '')) + 1 END AS n, FIND_IN_SET(CAST(? AS BINARY), v) > 0 AS p0 FROM (SELECT (SELECT CAST(VARIABLE_VALUE AS BINARY) FROM performance_schema.global_variables WHERE VARIABLE_NAME = ?) AS v) AS t
+  • liste des tables (empreinte de définition)  [eclaireur/adaptateur-mysql.js:153]
+      SELECT TABLE_NAME AS g1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE' ORDER BY TABLE_NAME
+  • définition d'une table (empreinte)  [eclaireur/adaptateur-mysql.js:154]
+      SHOW CREATE TABLE `x`
+
+================================================================
+MOTEUR postgresql (PostgreSQL)  —  eclaireur/adaptateur-postgresql.js
+================================================================
+-- CATALOGUE (compter_catalogue) : une lecture par clé « objet:par »
+  • catalogue tables:aucun  [eclaireur/adaptateur-postgresql.js:83]
+      SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = current_schema() AND table_type = 'BASE TABLE'
+  • catalogue vues:aucun  [eclaireur/adaptateur-postgresql.js:84]
+      SELECT COUNT(*) AS n FROM information_schema.views WHERE table_schema = current_schema()
+  • catalogue colonnes:table  [eclaireur/adaptateur-postgresql.js:85]
+      SELECT CAST(table_name AS TEXT) AS g1, COUNT(*) AS n FROM information_schema.columns WHERE table_schema = current_schema() GROUP BY table_name
+  • catalogue colonnes:table_et_type  [eclaireur/adaptateur-postgresql.js:86]
+      SELECT CAST(table_name AS TEXT) AS g1, CAST(data_type AS TEXT) AS g2, COUNT(*) AS n FROM information_schema.columns WHERE table_schema = current_schema() GROUP BY table_name, data_type
+  • catalogue index:table  [eclaireur/adaptateur-postgresql.js:88]
+      SELECT CAST(t.table_name AS TEXT) AS g1, COUNT(DISTINCT i.indexname) AS n FROM information_schema.tables t LEFT JOIN pg_catalog.pg_indexes i ON i.schemaname = t.table_schema AND i.tablename = t.table_name WHERE t.table_schema = current_schema() AND t.table_type = 'BASE TABLE' GROUP BY t.table_name
+  • catalogue triggers:table  [eclaireur/adaptateur-postgresql.js:90]
+      SELECT CAST(event_object_table AS TEXT) AS g1, COUNT(DISTINCT trigger_name) AS n FROM information_schema.triggers WHERE trigger_schema = current_schema() GROUP BY event_object_table
+  • catalogue routines:sorte  [eclaireur/adaptateur-postgresql.js:91]
+      SELECT CAST(routine_type AS TEXT) AS g1, COUNT(*) AS n FROM information_schema.routines WHERE routine_schema = current_schema() GROUP BY routine_type
+  • catalogue objets_du_moteur:sorte  [eclaireur/adaptateur-postgresql.js:95]
+      SELECT sorte AS g1, COUNT(*) AS n FROM ( SELECT CASE c.relkind WHEN 'S' THEN 'sequence' WHEN 'm' THEN 'vue_materialisee' WHEN 'f' THEN 'table_etrangere' END AS sorte FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace s ON s.oid = c.relnamespace WHERE s.nspname = current_schema() AND c.relkind IN ('S','m','f') UNION ALL SELECT 'declencheur_evenement' FROM pg_catalog.pg_event_trigger UNION ALL SELECT 'regle' FROM pg_catalog.pg_rewrite r JOIN pg_catalog.pg_class c ON c.oid = r.ev_class JOIN pg_catalog.pg_namespace s ON s.oid = c.relnamespace WHERE s.nspname = current_schema() AND r.rulename <> '_RETURN' UNION ALL SELECT 'politique_rls' FROM pg_catalog.pg_policy p JOIN pg_catalog.pg_class c ON c.oid = p.polrelid JOIN pg_catalog.pg_namespace s ON s.oid = c.relnamespace WHERE s.nspname = current_schema() UNION ALL SELECT CASE t.typtype WHEN 'd' THEN 'domaine' WHEN 'e' THEN 'enum' WHEN 'r' THEN 'type_intervalle' ELSE 'type_compose' END FROM pg_catalog.pg_type t JOIN pg_catalog.pg_namespace s ON s.oid = t.typnamespace WHERE s.nspname = current_schema() AND (t.typtype IN ('d','e','r') OR (t.typtype = 'c' AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_class k WHERE k.reltype = t.oid AND k.relkind <> 'c'))) UNION ALL SELECT 'operateur' FROM pg_catalog.pg_operator o JOIN pg_catalog.pg_namespace s ON s.oid = o.oprnamespace WHERE s.nspname = current_schema() UNION ALL SELECT 'cast' FROM pg_catalog.pg_cast WHERE oid >= 16384 UNION ALL SELECT 'collation' FROM pg_catalog.pg_collation co JOIN pg_catalog.pg_namespace s ON s.oid = co.collnamespace WHERE s.nspname = current_schema() UNION ALL SELECT 'statistiques' FROM pg_catalog.pg_statistic_ext e JOIN pg_catalog.pg_namespace s ON s.oid = e.stxnamespace WHERE s.nspname = current_schema() UNION ALL SELECT 'publication' FROM pg_catalog.pg_publication ) z WHERE sorte IS NOT NULL GROUP BY sorte
+  • catalogue objets_du_moteur:schema  [eclaireur/adaptateur-postgresql.js:113]
+      WITH o AS (SELECT s.nspname AS nsp FROM ( SELECT c.relnamespace AS ns FROM pg_catalog.pg_class c WHERE c.oid >= 16384 AND c.relkind IN ('r','p','v','m','f','S') UNION ALL SELECT t.typnamespace FROM pg_catalog.pg_type t WHERE t.oid >= 16384 AND t.typtype IN ('d','e') UNION ALL SELECT t.typnamespace FROM pg_catalog.pg_type t WHERE t.oid >= 16384 AND t.typtype = 'c' AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_class k WHERE k.reltype = t.oid AND k.relkind <> 'c') UNION ALL SELECT p.pronamespace FROM pg_catalog.pg_proc p WHERE p.oid >= 16384 UNION ALL SELECT o.oprnamespace FROM pg_catalog.pg_operator o WHERE o.oid >= 16384 UNION ALL SELECT co.collnamespace FROM pg_catalog.pg_collation co WHERE co.oid >= 16384 UNION ALL SELECT e.stxnamespace FROM pg_catalog.pg_statistic_ext e WHERE e.oid >= 16384 ) z JOIN pg_catalog.pg_namespace s ON s.oid = z.ns WHERE s.nspname NOT IN ('pg_catalog','information_schema') AND s.nspname NOT LIKE 'pg_toast%' AND s.nspname NOT LIKE 'pg_temp%') SELECT g1, n FROM ( SELECT CASE WHEN nsp = 'public' THEN 'public' ELSE 'hors_public' END AS g1, COUNT(*) AS n FROM o GROUP BY 1 UNION ALL SELECT 'schemas_hors_public' AS g1, COUNT(DISTINCT nsp) AS n FROM o WHERE nsp <> 'public' ) r WHERE n > 0
+  • catalogue reglages:portee  [eclaireur/adaptateur-postgresql.js:132]
+      SELECT g1, n FROM ( SELECT 'reglage_sur_base' AS g1, COUNT(*) AS n FROM (SELECT unnest(setconfig) FROM pg_catalog.pg_db_role_setting WHERE setrole = 0 AND setdatabase = (SELECT oid FROM pg_catalog.pg_database WHERE datname = current_database())) b UNION ALL SELECT 'reglage_sur_role' AS g1, COUNT(*) AS n FROM (SELECT unnest(setconfig) FROM pg_catalog.pg_db_role_setting WHERE setrole <> 0 AND (setdatabase = 0 OR setdatabase = (SELECT oid FROM pg_catalog.pg_database WHERE datname = current_database()))) r ) x WHERE n > 0
+  • catalogue reglages:serveur  [eclaireur/adaptateur-postgresql.js:150]
+      SELECT lower(s.reglage) AS g1, encode(sha256(convert_to(lower(s.reglage) || '=' || s.setting, 'UTF8')), 'hex') AS g2, 1 AS n FROM pg_catalog.pg_settings AS s(reglage) WHERE lower(s.reglage) IN ('timezone', 'datestyle', 'intervalstyle', 'lc_numeric', 'lc_monetary', 'search_path', 'standard_conforming_strings', 'extra_float_digits')
+-- LA BORNE (le droit qui montre les objets du catalogue)
+  • borne  [eclaireur/adaptateur-postgresql.js:159]
+      SELECT COUNT(*) AS n FROM (SELECT CAST(privilege_type AS TEXT) AS p FROM information_schema.role_table_grants WHERE table_schema = current_schema() AND CAST(grantee AS TEXT) IN (SELECT rolname FROM pg_catalog.pg_roles WHERE pg_catalog.pg_has_role(current_user, oid, 'USAGE')) AND CAST(privilege_type AS TEXT) IN (CAST(? AS TEXT)) UNION ALL SELECT 'SUPERUSER' FROM pg_catalog.pg_roles WHERE rolname = current_user AND rolsuper) x
+-- LES PRIVILÈGES DU COMPTE, PAR PORTÉE, ET SES RÔLES
+  • privileges globale  [eclaireur/adaptateur-postgresql.js:169]
+      SELECT CASE WHEN r.rolsuper THEN 1 ELSE 0 END + CASE WHEN r.rolcreaterole THEN 1 ELSE 0 END + CASE WHEN r.rolcreatedb THEN 1 ELSE 0 END + CASE WHEN r.rolreplication THEN 1 ELSE 0 END + CASE WHEN r.rolbypassrls THEN 1 ELSE 0 END AS n FROM pg_catalog.pg_roles r WHERE r.rolname = current_user
+  • privileges base  [eclaireur/adaptateur-postgresql.js:169]
+      SELECT CASE WHEN pg_catalog.has_database_privilege(current_database(), 'CREATE') THEN 1 ELSE 0 END + CASE WHEN pg_catalog.has_database_privilege(current_database(), 'CONNECT') THEN 1 ELSE 0 END + CASE WHEN pg_catalog.has_database_privilege(current_database(), 'TEMPORARY') THEN 1 ELSE 0 END AS n
+  • privileges table  [eclaireur/adaptateur-postgresql.js:169]
+      SELECT COUNT(*) AS n FROM information_schema.role_table_grants WHERE CAST(grantee AS TEXT) IN (SELECT rolname FROM pg_catalog.pg_roles WHERE pg_catalog.pg_has_role(current_user, oid, 'USAGE'))
+  • privileges colonne  [eclaireur/adaptateur-postgresql.js:169]
+      SELECT COUNT(*) AS n FROM pg_catalog.pg_attribute a, LATERAL pg_catalog.aclexplode(a.attacl) x WHERE a.attacl IS NOT NULL AND x.grantee IN (SELECT oid FROM pg_catalog.pg_roles WHERE pg_catalog.pg_has_role(current_user, oid, 'USAGE'))
+  • privileges roles  [eclaireur/adaptateur-postgresql.js:179]
+      SELECT COUNT(*) AS n FROM pg_catalog.pg_roles WHERE pg_catalog.pg_has_role(current_user, oid, 'USAGE') AND rolname <> current_user
+-- LES AUTRES LECTURES
+  • prefixe des tables  [eclaireur/adaptateur-postgresql.js:185]
+      SELECT COUNT(*) AS n, CASE WHEN COUNT(*) = 1 THEN MIN(c.p) END AS p FROM (SELECT DISTINCT LEFT(CAST(table_name AS TEXT), char_length(CAST(table_name AS TEXT)) - char_length(CAST(? AS TEXT))) COLLATE "C" AS p FROM information_schema.tables WHERE table_schema = current_schema() AND table_type = 'BASE TABLE' AND char_length(CAST(table_name AS TEXT)) >= char_length(CAST(? AS TEXT)) AND CAST(RIGHT(CAST(table_name AS TEXT), char_length(CAST(? AS TEXT))) AS TEXT) COLLATE "C" = CAST(? AS TEXT) COLLATE "C") c WHERE (SELECT COUNT(*) FROM information_schema.tables t WHERE t.table_schema = current_schema() AND t.table_type = 'BASE TABLE' AND CAST(t.table_name AS TEXT) COLLATE "C" IN (CAST(CONCAT(c.p, CAST(? AS TEXT)) AS TEXT) COLLATE "C", CAST(CONCAT(c.p, CAST(? AS TEXT)) AS TEXT) COLLATE "C")) = 2
+  • tables portant une colonne  [eclaireur/adaptateur-postgresql.js:200]
+      SELECT COUNT(DISTINCT table_name) AS n FROM information_schema.columns WHERE table_schema = current_schema() AND CAST(column_name AS TEXT) COLLATE "C" = CAST(? AS TEXT) COLLATE "C"
+  • jeu de caractères et collation de la base  [eclaireur/adaptateur-postgresql.js:203]
+      SELECT d.datcollate IS NOT NULL AS p0 FROM pg_catalog.pg_database d WHERE d.datname = current_database()
+  • version du moteur  [eclaireur/adaptateur-postgresql.js:219]
+      SELECT CASE WHEN version() NOT LIKE CONCAT('%', CAST(? AS TEXT), '%') THEN 2 WHEN COALESCE(CAST(NULLIF(split_part(substring(current_setting('server_version') from '^[0-9.]+'), '.', 1), '') AS INTEGER), 0) > CAST(? AS INTEGER) OR (COALESCE(CAST(NULLIF(split_part(substring(current_setting('server_version') from '^[0-9.]+'), '.', 1), '') AS INTEGER), 0) = CAST(? AS INTEGER) AND COALESCE(CAST(NULLIF(split_part(substring(current_setting('server_version') from '^[0-9.]+'), '.', 2), '') AS INTEGER), 0) >= CAST(? AS INTEGER)) THEN 1 ELSE 0 END AS c
+  • variable présente  [eclaireur/adaptateur-postgresql.js:217]
+      SELECT COUNT(*) AS n FROM pg_catalog.pg_settings AS s(reglage) WHERE lower(s.reglage) = CAST(? AS TEXT)
+  • comparer deux variables  [eclaireur/adaptateur-postgresql.js:225]
+      SELECT CASE WHEN a IS NULL OR b IS NULL THEN NULL WHEN a = b OR a = CAST(? AS TEXT) COLLATE "C" THEN 1 ELSE 0 END AS c FROM (SELECT (SELECT CAST(reset_val AS TEXT) COLLATE "C" FROM pg_catalog.pg_settings AS s(reglage) WHERE lower(s.reglage) = CAST(? AS TEXT)) AS a, (SELECT CAST(reset_val AS TEXT) COLLATE "C" FROM pg_catalog.pg_settings AS s(reglage) WHERE lower(s.reglage) = CAST(? AS TEXT)) AS b) AS t
+  • mots d'une variable  [eclaireur/adaptateur-postgresql.js:233]
+      SELECT CASE WHEN v IS NULL THEN NULL WHEN v = '' THEN 0 ELSE array_length(regexp_split_to_array(v, '\s*,\s*'), 1) END AS n, (CAST(? AS TEXT) COLLATE "C" = ANY(regexp_split_to_array(v, '\s*,\s*'))) AS p0 FROM (SELECT (SELECT reset_val FROM pg_catalog.pg_settings AS s(reglage) WHERE lower(s.reglage) = CAST(? AS TEXT)) AS v) AS t
+  • liste des tables (empreinte de définition)  [eclaireur/adaptateur-postgresql.js:253]
+      SELECT CAST(c.relname AS TEXT) AS g1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = current_schema() AND c.relkind IN ('r', 'p') ORDER BY c.relname
+  • définition d'une table (empreinte)  [eclaireur/adaptateur-postgresql.js:254]
+      WITH cible AS ( SELECT c.oid AS oid FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = current_schema() AND CAST(c.relname AS TEXT) COLLATE "C" = CAST(? AS TEXT) COLLATE "C" AND c.relkind IN ('r', 'p') ) SELECT 'T' || chr(10) || -- LE PARTITIONNEMENT (25 décembre 2026) : une table partitionnée (relkind 'p') porte sa clé de partition ; une table ordinaire n'a pas cette ligne COALESCE((SELECT 'PART ' || pg_catalog.pg_get_partkeydef(k.oid) || chr(10) FROM pg_catalog.pg_class k WHERE k.oid = (SELECT oid FROM cible) AND k.relkind = 'p'), '') || COALESCE((SELECT string_agg( 'C ' || quote_ident(a.attname) || ' ' || pg_catalog.format_type(a.atttypid, a.atttypmod) || CASE WHEN a.attnotnull THEN ' NN' ELSE ' NU' END -- LA COLLATION (25 décembre 2026) : seulement si elle DIFFÈRE de celle par défaut du type (ty.typcollation) ; sinon on l'omet, pour que -- l'empreinte reste la même d'une machine à l'autre (la collation par défaut dépend de la locale du serveur). Une collation posée à la main se voit. || CASE WHEN a.attcollation <> 0 AND a.attcollation <> ty.typcollation THEN ' COLL ' || (SELECT quote_ident(cl.collname) FROM pg_catalog.pg_collation cl WHERE cl.oid = a.attcollation) ELSE '' END -- UNE COLONNE GÉNÉRÉE (attgenerated = 's', stockée) porte « GEN <expression> », jamais « DEF » : elle est calculée, pas défaillie || CASE WHEN a.attgenerated = 's' THEN ' GEN ' || COALESCE(pg_catalog.pg_get_expr(ad.adbin, ad.adrelid), '') WHEN ad.adbin IS NULL THEN '' WHEN pg_catalog.pg_get_expr(ad.adbin, ad.adrelid) LIKE 'nextval(%' THEN ' DEF <sequence>' ELSE ' DEF ' || pg_catalog.pg_get_expr(ad.adbin, ad.adrelid) END, chr(10) ORDER BY a.attnum) FROM pg_catalog.pg_attribute a LEFT JOIN pg_catalog.pg_attrdef ad ON ad.adrelid = a.attrelid AND ad.adnum = a.attnum JOIN pg_catalog.pg_type ty ON ty.oid = a.atttypid WHERE a.attrelid = (SELECT oid FROM cible) AND a.attnum > 0 AND NOT a.attisdropped), '') || chr(10) || COALESCE((SELECT string_agg(ligne, chr(10) ORDER BY ligne) FROM ( SELECT CASE k.contype WHEN 'p' THEN 'PK (' || (SELECT string_agg(quote_ident(att.attname), ',' ORDER BY u.ord) FROM unnest(k.conkey) WITH ORDINALITY u(num, ord) JOIN pg_catalog.pg_attribute att ON att.attrelid = k.conrelid AND att.attnum = u.num) || ')' WHEN 'u' THEN 'UQ (' || (SELECT string_agg(quote_ident(att.attname), ',' ORDER BY u.ord) FROM unnest(k.conkey) WITH ORDINALITY u(num, ord) JOIN pg_catalog.pg_attribute att ON att.attrelid = k.conrelid AND att.attnum = u.num) || ')' WHEN 'f' THEN 'FK (' || (SELECT string_agg(quote_ident(att.attname), ',' ORDER BY u.ord) FROM unnest(k.conkey) WITH ORDINALITY u(num, ord) JOIN pg_catalog.pg_attribute att ON att.attrelid = k.conrelid AND att.attnum = u.num) || ') REF ' || ('"' || replace(rf.relname, '"', '""') || '"') || ' (' || (SELECT string_agg(quote_ident(att.attname), ',' ORDER BY u.ord) FROM unnest(k.confkey) WITH ORDINALITY u(num, ord) JOIN pg_catalog.pg_attribute att ON att.attrelid = k.confrelid AND att.attnum = u.num) || ') ' || 'DEL ' || k.confdeltype::text || ' UPD ' || k.confupdtype::text || ' MATCH ' || k.confmatchtype::text WHEN 'c' THEN 'CK ' || pg_catalog.pg_get_constraintdef(k.oid) END AS ligne FROM pg_catalog.pg_constraint k LEFT JOIN pg_catalog.pg_class rf ON rf.oid = k.confrelid WHERE k.conrelid = (SELECT oid FROM cible) AND k.contype IN ('p', 'u', 'f', 'c')) z), '') || chr(10) || COALESCE((SELECT string_agg(ligne, chr(10) ORDER BY ligne) FROM ( SELECT 'IX ' || CASE WHEN ix.indisunique THEN 'U' ELSE 'N' END || ' ' || am.amname || ' (' || (SELECT string_agg(CASE WHEN u.num = 0 THEN '(expr)' ELSE quote_ident(att.attname) END, ',' ORDER BY u.ord) FROM unnest(ix.indkey) WITH ORDINALITY u(num, ord) LEFT JOIN pg_catalog.pg_attribute att ON att.attrelid = ix.indrelid AND att.attnum = u.num) || ')' AS ligne FROM pg_catalog.pg_index ix JOIN pg_catalog.pg_class ic ON ic.oid = ix.indexrelid JOIN pg_catalog.pg_am am ON am.oid = ic.relam WHERE ix.indrelid = (SELECT oid FROM cible) AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_constraint k WHERE k.conindid = ix.indexrelid)) z), '') AS def
+  • tables nommées présentes au catalogue  [eclaireur/adaptateur-postgresql.js:197]
+      SELECT COUNT(*) AS n FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace s ON s.oid = c.relnamespace WHERE s.nspname = current_schema() AND c.relkind IN ('r', 'p', 'v', 'f') AND CAST(c.relname AS TEXT) COLLATE "C" IN (CAST(? AS TEXT) COLLATE "C")
+

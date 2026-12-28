@@ -1,0 +1,53 @@
+{
+  "name": "traql-couverture",
+  "version": "1.0.0",
+  "description": "Ce qu'un moteur déterministe sait répondre sur une base ERP — et surtout ce qu'il ne sait pas, avec la cause de chaque « non ». Aucun modèle de langage, aucune donnée qui sort.",
+  "private": true,
+  "_private": "private empêche une publication accidentelle sur le registre public. La licence n'est pas décidée ici : c'est une décision de direction, pas un choix d'emballage.",
+  "engines": {
+    "node": ">=18"
+  },
+  "_engines": "18 suffit pour la couverture, le diagnostic et le lecteur sur MySQL. L'exécution sur un fichier SQLite emploie node:sqlite et demande Node 22.",
+  "scripts": {
+    "prepack": "echo REFUSE - npm pack emporterait des fichiers PAR CLIENT && echo Ce dossier porte le journal et la connexion de CETTE installation && echo ils ne doivent pas sortir d ici. Pour transmettre Moka, copiez le dossier. && exit 1",
+    "comparer": "node cartographe/comparer.js",
+    "couverture": "node cartographe/couverture.js",
+    "check": "node cartographe/check.js",
+    "certifier": "node cartographe/certifier.js",
+    "traverser": "node cartographe/traverser.js",
+    "suivre": "node cartographe/suivre.js",
+    "diagnostic": "node cartographe/diagnostic.js",
+    "sonder": "node cartographe/sonder.js",
+    "verifier": "node cartographe/verifier.js",
+    "banc": "node cartographe/banc.js",
+    "epreuve": "node cartographe/epreuve-gardes.js",
+    "mutation": "node cartographe/mutation.js",
+    "exemple": "node cartographe/diagnostic.js --annee 2025 --exemple > cartographe/exemple.txt",
+    "exemple:verifier": "node cartographe/diagnostic.js --verifier-exemple",
+    "identites": "node cartographe/identites.js",
+    "carte": "node cartographe/carte.js",
+    "avec-et-sans": "node cartographe/avec-et-sans.js",
+    "assembler": "node cartographe/assembler.js",
+    "banc-reconnaissance": "node cartographe/banc-reconnaissance.js",
+    "catalogue": "node cartographe/catalogue.js",
+    "epreuve-couverture": "node cartographe/epreuve-couverture.js",
+    "demandes": "node cartographe/demandes.js",
+    "renvois": "node cartographe/renvois.js",
+    "perimees": "node cartographe/perimees.js",
+    "couplages": "node cartographe/couplages.js",
+    "liens": "node cartographe/liens.js",
+    "echeances": "node cartographe/echeances.js"
+  },
+  "_scripts": "Aucun script d'installation, aucun postinstall : rien ne s'exécute à l'insu de celui qui installe. C'est la première chose qu'un RSSI regarde.",
+  "dependencies": {
+    "mysql2": "^3.25.0",
+    "pg": "^8.22.0"
+  },
+  "_dependencies": "DEUX, et elles ne servent qu'à LIRE : mysql2 pour MariaDB et MySQL (Dolibarr, ERPNext), pg pour PostgreSQL (Odoo). Chez le client elles s'installent par « npm ci », depuis le dossier du paquet : il pose les versions du verrou livré. La couverture, elle, n'ouvre aucune connexion : elle n'a besoin de rien. — Corrigé le 11 septembre 2026 : cette ligne disait « UNE SEULE » et « ajoutez pg à la main », alors que pg est déclaré juste au-dessus.",
+  "files": [
+    "cartographe/",
+    "bibliotheque/"
+  ],
+  "_exemple": "exemple.txt est PRODUIT, jamais recopie. Trois fois en une journee, deux artefacts disant la meme chose ont diverge : la garantie de fuseau entre le lecteur et le diagnostic, un mot dans le LISEZ-MOI, et cet exemple. CE QUI SE RECOPIE FINIT PAR MENTIR — donc ce qui peut etre produit se produit, et ce qui ne peut pas se verifie.",
+  "_prepack": "L'ATELIER PORTE LE VRAI JOURNAL, PAS UN FAUX. « npm pack » ici emporterait journal.jsonl, memoire.json, connexion.json, connexion-odoo.json, modele.json et clown.json. « private: true » ne couvre que l'ENVOI : lu dans le source de npm 11.12.1, il est teste a trois endroits, tous dans « publish », et « pack.js » n'en porte aucun. Le hook « prepack » est le seul mecanisme qui arrete la FABRICATION — et « --ignore-scripts » le desarme, mesure le 25 aout. Le trou est REDUIT, pas ferme."
+}

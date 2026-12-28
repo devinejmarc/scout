@@ -1,0 +1,28 @@
+#	06	environnement	cases	8	ouvert	8	fermé	0
+411	(K61)	ouvert
+	autre moteur
+412	(K69)	ouvert
+	present	present
+413	(K70)	ouvert
+	absent	absent
+414	(K71)	ouvert
+415	(nouvelle)	ouvert
+416	(nouvelle)	ouvert
+	absent	absent
+417	(nouvelle)	ouvert
+418	(nouvelle)	ouvert
+	datestyle	ca76ab969f40744b86dd7a9389ba236235d80253d61267abe50a92c6c12b6e44	1
+	extra_float_digits	23fa05ac6086ef6321f6b17def7e18ad0093bf5ed52121937081cf80bbac4786	1
+	intervalstyle	c36fbdcd885466abd6836172142458f6507a8355416127abc6999c15af2719f0	1
+	lc_monetary	c1828b445ea569ee89c01c9deffd02cba89d41149ed91468b7f3b30a8a394730	1
+	lc_numeric	89659f2c0932497d324383c1a49e09403e1d0fba57aa9f5b69dad1b3bebcc386	1
+	search_path	b41d03330098bdedbd0aa6348709b155eef5fe300d1f19d3001f5632c52915ec	1
+	standard_conforming_strings	a7909fc04903fc9301e924b4db4353eb29a234910a3d9287dfdda67dc67103be	1
+	timezone	a799f516c5dcfec39211c43c4d5a0595a6393a99c5c6bd36a3f88f224ebbbed1	1
+#	07	droits et périmètre	cases	1	ouvert	1	fermé	0
+421	(K62)	ouvert
+	globale	0
+	base	2
+	table	275
+	colonne	0
+	roles	0

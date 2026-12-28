@@ -1,0 +1,39 @@
+{
+ "_": "CE QUE LA RECETTE DE LA BASE ETALON PREND POUR DOLIBARR 24.0.0 SUR POSTGRESQL -- 25 decembre 2026, mandat « l'eclaireur voit tout » (famille PostgreSQL). Lu par banc-de-gestes/construire/installer-la-base-etalon.js --type pgsql, qui ne connait ni version ni chemin. MEME paquet officiel que la variante MariaDB : c'est l'installateur de Dolibarr (step2.php) qui convertit le schema pour PostgreSQL. Aucun secret ici : les comptes sont nommes par leur cible au trousseau (les MEMES que MariaDB), et la recette les y demande. Aucune donnee client : la base est celle que l'installateur officiel pose, et rien d'autre. Le serveur pg est jetable (127.0.0.1:5433), les roles sont banc (CREATEDB) et traql (SELECT) ; sur un serveur en trust, le mot de passe lu au trousseau est transmis mais non verifie.",
+ "logiciel": "dolibarr",
+ "version": "24.0.0",
+ "paquet": {
+  "_": "le paquet officiel de l'editeur, identique a la variante MariaDB : son empreinte, le dossier qu'il porte, sa liste signee et l'empreinte de celle-ci",
+  "sha256": "ee08409dfe0dc8c1bba776a1610214a33423a9f6e17d4d53ecb87e6be311c93a",
+  "octets": 95201521,
+  "dossier": "dolibarr-24.0.0",
+  "liste_signee": "htdocs/install/filelist-24.0.0.xml",
+  "liste_signee_sha256": "528746c44823655122c57ade05ea207b13e3def3bf42c9a413fd02e30e94e2f0"
+ },
+ "base": {
+  "_": "la base est creee par le compte d'installation (OWNER), en UTF8 ; PostgreSQL force UTF8 (core/db/pgsql.class.php l.47, forcecharset='UTF8'), et sa collation par defaut est vide (forcecollate=''). Le cluster jetable est deja en UTF8.",
+  "forme_du_nom": "^test_traql_bac_[a-z0-9_]+$",
+  "jeu_de_caracteres": "UTF8",
+  "collation": "",
+  "hote": "127.0.0.1",
+  "port": 5433,
+  "prefixe": "llx_"
+ },
+ "comptes": {
+  "_": "LES MEMES CIBLES DE TROUSSEAU QUE MARIADB (le mot de passe ne s'ecrit nulle part ; sur un pg en trust il est transmis sans etre verifie). Les roles pg banc (CREATEDB) et traql (SELECT) existent sur le serveur jetable. Le compte de lecture n'a AUCUN droit d'ecriture ; la recette lui accorde SELECT sur le schema public apres l'installation.",
+  "createur": { "compte": "postgres", "variable": "TRAQL_MDP_PG_RACINE", "_": "le superutilisateur du serveur pg jetable (trust, local) ; aucun secret exige en trust" },
+  "installation": { "compte": "banc", "cible": "TraQL-dolibarr-banc", "variable": "TRAQL_MDP_DOLIBARR_BANC", "droits": "CREATEDB", "_": "cree la base (OWNER) et l'installateur y pose les tables" },
+  "lecture": { "compte": "traql", "cible": "TraQL-dolibarr", "variable": "TRAQL_MDP_DOLIBARR", "droits": "SELECT", "_": "SELECT seul : le compte qui releve, l'eclaireur, et par lequel la recette verifie" }
+ },
+ "php": {
+  "_": "les memes reglages que la variante MariaDB, l'extension du moteur mise a pgsql (le pilote pg de Dolibarr, core/db/pgsql.class.php, emploie les fonctions pg_*)",
+  "extensions": ["pgsql", "mbstring", "intl", "gd", "curl", "fileinfo", "openssl", "zip"],
+  "reglages": ["memory_limit=1024M", "max_execution_time=0", "display_errors=stderr", "error_reporting=E_ALL", "date.timezone=Asia/Bangkok", "variables_order=EGPCS"]
+ },
+ "installation": {
+  "adresse_ecrite": "http://127.0.0.1:8794",
+  "administrateur": "admin",
+  "pages": [["step2.php", "set", "auto"], ["step5.php", "", "", "auto", "set"]],
+  "_": "les memes pages que la variante MariaDB ; step2.php lit le type pgsql dans le fichier de connexion et convertit le schema"
+ }
+}

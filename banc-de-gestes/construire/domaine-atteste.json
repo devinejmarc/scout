@@ -1,0 +1,7 @@
+{
+ "_": "LE DOMAINE ATTESTE DE LA CHAINE DE PREUVE -- mandat de Boss du 27 decembre 2026 (« refus nomme si la version de Dolibarr n'est pas 24.0.0 ou si le systeme n'est pas atteste »). Ce qui a ete EPROUVE, et rien de plus : hors de la, passer et rejouer REFUSENT en le nommant, plutot que de rendre un releve non garanti en silence. C'est une DONNEE DECLAREE (CLAUDE.md §0, regle 2), lue par banc-de-gestes/communs/domaine.js et nulle part ailleurs. L'eclaireur gele n'en sait rien.",
+ "_versions": "La seule version de Dolibarr dont l'etalon est etabli (base-etalon-24.0.0.json, paquet verifie). Une autre version rend un autre releve : refus clair.",
+ "versions": ["24.0.0"],
+ "_systemes": "Les systemes (process.platform) sur lesquels la chaine a ete rejouee de bout en bout et le releve mesure identique a l'octet. win32 : eprouve (ce cycle, et le Lenovo comme 2e machine). linux/darwin NE SONT PAS encore attestes ici (le document les mentionne, mais le rejeu complet n'y a pas ete mesure -- a ajouter quand il le sera, pas avant).",
+ "systemes": ["win32"]
+}

@@ -1,0 +1,4 @@
+{
+ "_": "LES PIÈCES DE L'ÉCLAIREUR — mandat BB de Boss, 16 décembre 2026, point 2 : « une seule liste de ce qui part ; l'aller et l'empreinte lisent la même liste, aucune des deux n'en recopie une ». Lue par eclaireur/eclaireur.js (les pièces que son empreinte couvre, à côté de lui) et par cartographe/atelier-de-banc.js (les pièces que l'aller pose, depuis le dossier de l'éclaireur qu'on lui donne). Elle part avec elles et se nomme elle-même : l'empreinte la couvre. « adaptateur.js » est l'adaptateur du moteur servi, que l'atelier pose sous ce nom. Les déclarations de moteur (« moteurs/*.json ») ne sont pas ici : elles se lisent dans le dossier, des deux côtés.",
+ "pieces": ["carte.js", "eclaireur.js", "ecrire.js", "instructions.js", "adaptateur.js", "pieces.json"]
+}

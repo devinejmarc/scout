@@ -1,0 +1,17 @@
+{
+ "_": "LES PARTIES D'UNE INSTALLATION, ET COMMENT L'ÉCLAIREUR VÉRIFIE QU'UNE PARTIE DÉCLARÉE CONTIENT LE LOGICIEL — 12 décembre 2026, mandat N de Boss (décision du même jour : « la confiance n'exclut pas le contrôle ; l'intégrateur déclare toujours où est chaque partie, et l'éclaireur vérifie toujours »). L'aller exige les quatre parties, chacune avec son endroit (« --parties base=<endroit>,code=<endroit>,scripts=<endroit>,documents=<endroit> » de cartographe/atelier-de-banc.js) ; un passage par endroit distinct, numérotés dans l'ordre de cette liste. Une case regarde la base quand son instruction lit la base (« lit_la_base » du jeu de l'éclaireur), sinon la racine qu'elle nomme (« racine »). LA VÉRIFICATION : pour la base, les tables témoins du préfixe que déclare une carte de l'aller (« moteur.prefixe_des_tables ») — au moins un préfixe les porte toutes ; pour le code, au moins un des chemins ci-dessous, à son chemin, avec l'empreinte que la liste signée de l'éditeur lui donne (prise dans la carte qui porte les empreintes de la racine du code). Une partie qui ne passe pas : toutes ses cases sont « fermé », avec la raison ci-dessous. Aucun de ces chemins n'est le fichier de connexion : l'éclaireur ne le lit jamais, et aucun secret n'est touché. Ce qui diffère d'un logiciel à l'autre se déclare ici, jamais dans les pièces.",
+ "logiciel": "dolibarr",
+ "version": "24.0.0",
+ "parties": ["base", "code", "scripts", "documents"],
+ "_partie_de_la_base": "13 décembre 2026, mandat W de Boss (« la carrosserie sort du moteur ») : la partie que regarde une case dont l'instruction lit la base. Elle était écrite dans eclaireur/eclaireur.js et cartographe/atelier-de-banc.js ; elle se déclare ici, et l'aller la porte (« verification_des_parties »). De même, chaque partie de « verification » se vérifie par le geste que nomme « par », et par aucun nom écrit dans une pièce.",
+ "partie_de_la_base": "base",
+ "forme_d_un_endroit": "^[a-z0-9][a-z0-9-]{0,39}$",
+ "verification": {
+  "base": { "par": "tables_de_la_carte", "_": "14 décembre 2026, mandat AD de Boss : « la partie base de l'aller ne dépend plus d'un préfixe ». Elle se vérifie par les tables que les cartes de l'aller déclarent elles-mêmes : les tables témoins du préfixe, quand une carte en déclare un (le geste d'avant, « prefixe_des_tables », recopié à l'octet dans l'aller) ; sinon, les tables que leurs cases nomment et ne disent pas pouvoir manquer, qui doivent toutes être au catalogue de la base (« tables »). Ce qui diffère d'une carrosserie à l'autre est déclaré par la carte." },
+  "code": {
+   "par": "empreintes",
+   "chemins": ["index.php", "main.inc.php", "master.inc.php", "filefunc.inc.php", "core/lib/functions.lib.php", "core/class/commonobject.class.php", "compta/facture/card.php", "societe/card.php"]
+  }
+ },
+ "raison": "la partie déclarée ne contient pas Dolibarr"
+}

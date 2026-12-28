@@ -1,0 +1,40 @@
+#	01	code	cases	5	ouvert	5	fermé	0
+311	(K01)	ouvert
+312	(K02)	ouvert
+	0
+313	(K03)	ouvert
+	0	1
+	1	4
+314	(K04)	ouvert
+315	(nouvelle)	ouvert
+	0	conforme
+#	03	réglages	cases	14	ouvert	14	fermé	0
+321	(K50)	ouvert
+322	(K51)	ouvert
+	1
+323	(K52)	ouvert
+324	(K53)	ouvert
+325	(K54)	ouvert
+326	(K55)	ouvert
+327	(K56)	ouvert
+328	(K72)	ouvert
+	0	10	10	0
+	1	201	201	0
+329	(K74)	ouvert
+331	(K75)	ouvert
+332	(K76)	ouvert
+333	(K77)	ouvert
+	1
+334	(K78)	ouvert
+335	(nouvelle)	ouvert
+#	04	champs calculés	cases	1	ouvert	1	fermé	0
+341	(K57)	ouvert
+#	05	ceux qui écrivent sans passer par les écrans	cases	2	ouvert	2	fermé	0
+351	(K58)	ouvert
+352	(K68)	ouvert
+	1	2	2	0
+#	07	droits et périmètre	cases	2	ouvert	2	fermé	0
+362	(nouvelle)	ouvert
+	1	10
+363	(nouvelle)	ouvert
+	1
