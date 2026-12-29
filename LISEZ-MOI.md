@@ -1,28 +1,38 @@
 ﻿# L'ÉCLAIREUR DE TraQL
 
-**Les LLM inventent des chiffres quand ils parlent d'un ERP.** TraQL est en construction : un outil déterministe qu'un LLM appelle pour ne dire que ce qu'il voit réellement dans une installation donnée, et dire clairement ce qu'il ne voit pas. Le LLM ne calcule jamais ; chaque fait du relevé se rejoue sans lui.
+**Les LLM inventent des chiffres quand ils lisent un ERP.** Avant de croire un chiffre, il faut savoir tout ce qui, dans l'installation, peut le changer. **scout le liste.** Il trouve les personnalisations d'une installation Dolibarr — tables, colonnes, déclencheurs, modules, réglages, fichiers ajoutés ou modifiés — en lecture seule, sans lire une seule valeur, identique à l'octet d'un passage à l'autre. Pour les intégrateurs Dolibarr qui reprennent ou auditent une installation qu'ils n'ont pas construite. Intégrateur Dolibarr ? Nous cherchons de vraies installations à relever, en lecture seule : contact@traql.dev
 
-**scout** est la première pièce, construite et prouvée aujourd'hui. Il prend une photo en lecture seule d'une installation Dolibarr (tables, colonnes, déclencheurs, modules, réglages, fichiers ajoutés ou modifiés par rapport à la liste de référence 24.0.0) sans lire une seule valeur, identique à l'octet d'un passage à l'autre. Prouvé sur Dolibarr 24.0.0 avec MariaDB, MySQL 8 et PostgreSQL 17. Passé aussi sur un Dolibarr 24.0.4 installé par l'installeur officiel DoliWamp sur une seconde machine Windows, pas par nos outils : deux passages, relevés identiques à l'octet. Windows seulement pour l'instant. Le branchement au LLM est prévu, pas livré.
+**Pourquoi ce kit existe.** L'éclaireur est le premier étage de TraQL : un outil déterministe qu'un LLM appelle pour répondre aux questions sur les chiffres d'un ERP sans hallucination. TraQL répond avec la preuve, ou dit qu'il ne peut pas et pourquoi. Le LLM ne calcule rien et ne choisit rien. L'éclaireur est la partie construite et prouvée aujourd'hui : il dresse la liste fermée de tout ce qui, dans une installation, peut conditionner un chiffre, sans lire une seule valeur.
 
-Nous cherchons des intégrateurs Dolibarr avec de vraies installations, et toute personne qui branche des LLM sur des ERP : contact@traql.dev
+L'éclaireur **inventorie la structure** d'une base de données d'un logiciel (ici Dolibarr). Il dit, case par case, ce qui existe et s'il a pu le lire. Il ne juge pas, et il ne **confronte**
+rien : la comparaison à une **référence gelée** est le rôle de `rejouer` (plus bas), et seulement pour montrer
+que le relevé est **reproductible et égal à cette référence**, refaite depuis le paquet de l'éditeur. Il tourne
+sur **trois moteurs** : MariaDB, MySQL 8, PostgreSQL 17.
+
+Éprouvé sur Dolibarr 24.0.0 (relevé égal à l'étalon, à l'octet, sur les trois moteurs) et 24.0.4 (le même relevé deux fois, à l'octet, sur une installation que nous n'avons pas construite).
+
+**Livré aujourd'hui :** l'éclaireur. **Prévu :** le scan (le jugement), le trieur, et le branchement au LLM.
 
 ## Ce qu'il fait
 - Il **inventorie** le **catalogue** du moteur (tables, colonnes, index, déclencheurs, routines, séquences,
   schémas, réglages…) et le **disque** du code, par un compte en **lecture seule** (SELECT).
 - Il rend un **relevé** par carte : des **comptes**, des **présences**, des **empreintes** (sha256) de
   structure, chaque case **ouverte ou fermée** — **jamais une donnée**.
-- Il ne **confronte** rien lui-même : la comparaison du relevé à l'étalon de la famille du moteur (dossiers
-  `cartographe/reperage/etalons`, `…-mysql8`, `…-postgresql`) est le rôle de `rejouer`, et ne sert qu'à
-  prouver que l'éclaireur voit juste (voir plus bas).
+- Il ne **confronte** rien lui-même : la comparaison du relevé à la référence gelée de la famille du moteur
+  (dossiers `cartographe/reperage/etalons`, `…-mysql8`, `…-postgresql`) est le rôle de `rejouer`, et ne sert
+  qu'à montrer que le relevé est reproductible et égal à cette référence (voir plus bas).
 
 ## Ce qu'il ne fait PAS
 - **Aucune valeur ne sort** : il compte, il constate une présence, il hache une structure — il ne rend
-  jamais le contenu d'une ligne, ni une valeur de réglage (p. ex. une empreinte de la valeur, jamais la
-  valeur ; un nom de réglage du moteur, jamais le fuseau ni la locale).
+  jamais le contenu d'une ligne, ni une valeur de réglage. Certains réglages n'apparaissent **que par une
+  empreinte de la valeur, jamais la valeur** ; un nom de réglage du moteur se nomme, jamais le fuseau ni la locale.
 - **Jamais les documents** : il lit le code et le catalogue, pas le dossier `documents` du client.
-- **Il n'écrit RIEN chez le client** : lecture seule, garantie par les droits du compte, pas par une
-  expression régulière.
-- **Il n'ouvre aucune connexion et ne lit aucun secret** : l'appelant lui passe une connexion déjà ouverte.
+- **Il n'écrit RIEN chez le client** : l'éclaireur est en lecture seule, garantie par les droits du compte,
+  pas par une expression régulière. Seule l'installation (une fois) crée le compte de lecture (SELECT seul), et
+  la créer demande un compte **administrateur** de la base (CREATE USER + GRANT SELECT) ; l'éclaireur lui-même n'écrit jamais.
+- **Il n'ouvre aucune connexion et ne lit aucun secret** : l'appelant lui passe une connexion déjà ouverte, et
+  les seuls fichiers qu'il ouvre pour les hacher sont les fichiers listés par l'éditeur — jamais le fichier de
+  configuration de l'installation, ni aucun fichier portant un mot de passe (la liste de référence n'en porte aucun).
 - **Aucun nom de client** ne quitte la base : ce qui appartient au logiciel se nomme (tables `llx_…`,
   réglages du moteur) ; ce qui appartient au client se **compte**, sans se nommer.
 
@@ -31,7 +41,7 @@ Un compte réel, déterministe, imprimé à l'écran — ici un extrait d'un Dol
 une seconde machine Windows, avec une installation que nous n'avons pas faite (aucune valeur n'y figure —
 vérifié) :
 ```
-==================== CE QUE L'ÉCLAIREUR A COMPTÉ SUR « dolibarr » (mysql) ====================
+==================== CE QUE L'ÉCLAIREUR A COMPTÉ SUR LA BASE INDIQUÉE (mysql) ====================
   (déterministe : chaque ligne renvoie à un témoin — carte, case, K-code ; aucune valeur inventée)
 
   CARTE 100-FICHIERS — fichiers
@@ -76,11 +86,12 @@ Un relevé est un texte simple (UTF-8 sans BOM, fins de ligne LF). Une **case** 
 Un en-tête `#` par zone donne le compte de cases ouvertes / fermées.
 
 ## Comment prouver l'éclaireur — commencez par rejouer
-Éprouvé sous Windows seulement pour l'instant (Windows 10/11). Linux et macOS ne sont pas encore attestés.
+Éprouvé sous Windows (10/11), et sous Linux (Ubuntu 24.04) avec MariaDB. MySQL 8 et PostgreSQL ne sont pas
+encore prouvés sous Linux ; macOS n'est pas encore attesté.
 
-**Une commande par moteur** prouve que **l'éclaireur voit juste** : sur une base Dolibarr 24.0.0 refaite depuis
-le paquet de l'éditeur, sur un serveur **jetable** qui ne touche **aucun service de votre poste**, son relevé
-**est l'étalon à l'octet** :
+**Une commande par moteur** montre que le relevé est **reproductible et égal à la référence gelée** : sur une
+base Dolibarr 24.0.0 refaite depuis le paquet de l'éditeur, sur un serveur **jetable** qui ne touche **aucun
+service de votre poste**, son relevé **est cette référence, à l'octet** :
 ```
 node banc-de-gestes/mesurer/rejouer.js --moteur mariadb    --mode tiers
 node banc-de-gestes/mesurer/rejouer.js --moteur mysql8     --mode tiers
@@ -97,7 +108,7 @@ l'éclaireur contre le gel, `cartographe/reperage/GEL-ECLAIREUR.json`) sont dans
 **Puis, sur votre propre Dolibarr** (lecture seule), passez l'éclaireur et lisez un **compte déterministe** —
 voir **`eclaireur/MON-DOLIBARR.txt`**. Le **geste 2 crée lui-même le compte de lecture** (SELECT seul ; son mot
 de passe est tiré au hasard et rangé au trousseau de Windows, jamais tapé ni affiché) — il n'y a rien à
-préparer. Chaque moteur a **sa déclaration de recette** : `base-etalon-24.0.0.json` (MariaDB et MySQL 8),
+préparer ; créer ce compte demande un compte **administrateur** de la base (CREATE USER + GRANT SELECT). Chaque moteur a **sa déclaration de recette** : `base-etalon-24.0.0.json` (MariaDB et MySQL 8),
 `base-etalon-24.0.0-pgsql.json` (PostgreSQL) ; l'éclaireur reste **gelé**, `--moteur` choisit l'adaptateur,
 **aucune copie de fichier à la main**.
 

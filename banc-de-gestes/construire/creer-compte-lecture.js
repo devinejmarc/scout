@@ -110,8 +110,8 @@ if([W]::E($env:TRAQL_RANGER_CIBLE,$env:TRAQL_RANGER_USER,$v)){ Write-Output 'OK'
     let c;
     try { c = await mysql.createConnection({ host: HOTE, port: PORT, user: 'root', password: admin, multipleStatements: false }); }
     catch (e) {
-      if (e.code === 'AUTH_SWITCH_PLUGIN_ERROR') { const plug = (String(e.message || '').match(/unknown plugin ([^\s.]+)/) || [])[1]; stop(`le compte d'administration : mot de passe probablement faux, ou méthode d'identification non prise en charge${plug ? ` (${plug})` : ''} — sur ${HOTE}:${PORT}`); }
-      stop(`le compte d'administration ne joint pas le serveur sur ${HOTE}:${PORT} : ${e.code || e.message}`);
+      if (e.code === 'AUTH_SWITCH_PLUGIN_ERROR') { const plug = (String(e.message || '').match(/unknown plugin ([^\s.]+)/) || [])[1]; stop(`le compte d'administration : mot de passe probablement faux, ou méthode d'identification non prise en charge${plug ? ` (${plug})` : ''} — sur l'hôte/le port indiqués`); }
+      stop(`le compte d'administration ne joint pas le serveur (hôte/port indiqués) : ${e.code || e.message}`);
     }
     const gj = await gardeJournaux(c); if (!gj.ok) { console.log(gj.message); await c.end(); process.exit(1); }
     const sm = await gardeSqlMode(c); if (!sm.ok) { console.log(sm.message); await c.end(); process.exit(1); }
@@ -127,7 +127,7 @@ if([W]::E($env:TRAQL_RANGER_CIBLE,$env:TRAQL_RANGER_USER,$v)){ Write-Output 'OK'
       const [glob] = await c.query('SELECT PRIVILEGE_TYPE AS p FROM information_schema.USER_PRIVILEGES WHERE GRANTEE = ?', [grantee]);
       const [sch] = await c.query('SELECT DISTINCT PRIVILEGE_TYPE AS p FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE = ?', [grantee]);
       const v = verdictDroits(glob.map(r => r.p), sch.map(r => r.p));
-      for (const m of v.msgs) console.log(`  ROUGE : ${grantee} ${m}`);
+      for (const m of v.msgs) console.log(`  ROUGE : le compte de lecture ${m}`);
       faux += v.faux;
     }
     await c.end();
@@ -137,15 +137,15 @@ if([W]::E($env:TRAQL_RANGER_CIBLE,$env:TRAQL_RANGER_USER,$v)){ Write-Output 'OK'
     let ouMdp;
     if (MDP_TIRE) {
       const r = ranger(CIBLE, COMPTE, MDP);
-      if (!r.ok) { console.log(`\n  ARRÊT — le mot de passe tiré de « ${COMPTE} » n'a pas pu être rangé au trousseau (cible « ${CIBLE} ») : ${caviarder(r.ou)}\n`); process.exit(1); }
+      if (!r.ok) { console.log(`\n  ARRÊT — le mot de passe tiré pour le compte de lecture n'a pas pu être rangé au trousseau (cible « ${CIBLE} ») : ${caviarder(r.ou)}\n`); process.exit(1); }
       const relu = lireSecret(CIBLE, null);
-      if (!relu.valeur) { console.log(`\n  ARRÊT — le mot de passe de « ${COMPTE} » a été rangé mais ne se relit pas (cible « ${CIBLE} ») : rien n'est sûr\n`); process.exit(1); }
+      if (!relu.valeur) { console.log(`\n  ARRÊT — le mot de passe du compte de lecture a été rangé mais ne se relit pas (cible « ${CIBLE} ») : rien n'est sûr\n`); process.exit(1); }
       ouMdp = `tiré au hasard (32 caractères) et rangé au trousseau (cible « ${CIBLE} »), jamais tapé ni affiché`;
     } else {
       ouMdp = `lu de la variable ${VARIABLE} (repli : intégration continue / banc)`;
     }
-    console.log(`\n  VERT — le compte de lecture « ${COMPTE} » est créé, à partir de rien, sur ${HOTE}:${PORT} :`);
-    console.log(`    · SELECT seul sur « ${BASE} », pour ${HOTES.join(', ')} ; AUCUN droit d'écriture, AUCUN droit global (relu par information_schema).`);
+    console.log(`\n  VERT — le compte de lecture est créé, à partir de rien :`);
+    console.log(`    · SELECT seul sur la base indiquée, pour les deux chemins locaux ; AUCUN droit d'écriture, AUCUN droit global (relu par information_schema).`);
     console.log(`    · mot de passe : ${ouMdp}.\n`);
     process.exit(0);
   })().catch(e => { console.log(`\n  ARRÊT — ${caviarder((e.code || '') + ' ' + String(e.message)).slice(0, 300)}\n`); process.exit(1); });

@@ -66,7 +66,7 @@ GESTE 2 — CREER le compte de lecture (SELECT seul sur la base, aucun droit d'e
    node banc-de-gestes/construire/creer-compte-lecture.js --base <dolibarr> --compte traql_lecture --port <3306>
    VOUS NE TAPEZ AUCUN MOT DE PASSE ICI : creer-compte-lecture le TIRE AU HASARD (32 caracteres) et le RANGE au
    trousseau de Windows, sans jamais l'afficher. Le geste 3 le relira tout seul.
-   Attendu : « VERT — le compte de lecture « traql_lecture » est cree … SELECT seul … AUCUN droit d'ecriture,
+   Attendu : « VERT — le compte de lecture est cree … SELECT seul sur la base indiquee … AUCUN droit d'ecriture,
    AUCUN droit global (relu par information_schema) ; mot de passe : tire au hasard … et range au trousseau ».
    (Pour relire le SQL sans rien poser : ajoutez --dire ; le mot de passe y est masque.)
 
@@ -79,7 +79,7 @@ GESTE 3 — PASSER l'eclaireur et IMPRIMER le compte deterministe :
 CE QUE BOSS VOIT A LA FIN, ET CE QU'IL COLLE
 ------------------------------------------------------------------------------------------------
 A la fin du geste 3, l'ecran imprime :
-   « CE QUE L'ECLAIREUR A COMPTE SUR « <dolibarr> » (mysql) »
+   « CE QUE L'ECLAIREUR A COMPTE SUR LA BASE INDIQUEE (mysql) »
    puis, carte par carte (100 fichiers, 200 structure, 300 reglages, 400 environnement/droits), une
    LIGNE PAR CASE : son numero, son K-code, son objet, sa valeur, et entre crochets « [carte NNN,
    case NNN] » — le temoin. En bas : le chemin des releves complets (octet a octet).

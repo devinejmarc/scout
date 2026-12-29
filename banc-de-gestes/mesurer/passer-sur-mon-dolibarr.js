@@ -58,7 +58,14 @@ const CARTES = [
   ['300-reglages-modules', 'réglages et modules'], ['400-environnement-droits', 'environnement et droits'],
 ];
 
-module.exports = { lireReleve, etiquettes, lignesDeCompte, CARTES };
+// LE LIBELLÉ À L'ÉCRAN NE PORTE JAMAIS DE VALEUR DU CLIENT — règle de Boss (29 décembre 2026) : « ce qui ne part jamais : l'hôte, le
+// port, le nom de la base, le compte ». Le décompte est ce que l'intégrateur colle et nous envoie (CONTRIBUTING §2, MON-DOLIBARR) ; son
+// en-tête et sa ligne de passage ne reçoivent QUE le moteur, et la base est dite par un libellé neutre. Fonctions pures, éprouvées sans
+// serveur (banc-passer-sur-mon-dolibarr.js, cas 6bis).
+function enTeteDuCompte(moteur) { return `\n==================== CE QUE L'ÉCLAIREUR A COMPTÉ SUR LA BASE INDIQUÉE (${moteur}) ====================`; }
+function ligneDuPassage(moteur) { return `\n  passage de l'éclaireur sur la base indiquée (${moteur}) — lecture seule...\n`; }
+
+module.exports = { lireReleve, etiquettes, lignesDeCompte, CARTES, enTeteDuCompte, ligneDuPassage };
 
 // ── LA LIGNE DE COMMANDE (ne s'exécute pas quand le banc charge ce fichier) ──────────────────────────────────
 if (require.main === module) {
@@ -72,7 +79,7 @@ if (require.main === module) {
   if (!MOTEUR || !BASE || !COMPTE || !HTDOCS) stop('usage : --moteur <mysql|mysql8|postgresql> --base <nom> --compte <compte> --htdocs <dossier> [--scripts <d>] [--hote <h>] [--port <n>] [--fuseau <tz>] [--sortie <d>] [--cible <c>] [--variable <V>]');
   const MOTEURS_CONNUS = ['mysql', 'mysql8', 'postgresql'];
   if (!MOTEURS_CONNUS.includes(MOTEUR)) stop(`moteur inconnu « ${MOTEUR} » : connus = ${MOTEURS_CONNUS.join(', ')}`);
-  if (!fs.existsSync(path.join(HTDOCS, 'conf'))) console.log(`  (avis : « ${HTDOCS} » ne contient pas de dossier « conf » — est-ce bien le htdocs de Dolibarr ? je continue)`);
+  if (!fs.existsSync(path.join(HTDOCS, 'conf'))) console.log(`  (avis : le dossier htdocs indiqué ne contient pas de dossier « conf » — est-ce bien le htdocs de Dolibarr ? je continue)`);
 
   const SCRIPTS = arg('scripts') || path.join(path.dirname(HTDOCS), 'scripts');
   const HOTE = arg('hote') || '127.0.0.1';
@@ -97,7 +104,12 @@ if (require.main === module) {
     port_web: 8080, port_base: PORT, hote: HOTE, variable_du_serveur: 'MOKA_VAR',
     lecture: { compte: COMPTE, secret: { cible: CIBLE, variable: VARIABLE } }, fuseau: FUSEAU,
   };
-  const fLieu = path.join(SORTIE, 'lieu.json'), fMontage = path.join(SORTIE, 'montage.json');
+  // LE LIEU ET LE MONTAGE SONT DE L'ÉCHAFAUDAGE, PAS UN RELEVÉ — ils portent la base, le compte, l'hôte et le port pour que la chaîne se
+  // connecte ; on les écrit DANS UN DOSSIER TEMPORAIRE, HORS de --sortie, pour que le dossier que l'intégrateur pourrait nous envoyer ne
+  // porte AUCUNE valeur du client (règle de Boss, 29 décembre 2026). montage.js tire « racine » du CHAMP du montage, pas du lieu du
+  // fichier (montage.js:87,105) : les relevés et le journal restent sous --sortie, à leur place.
+  const SCAF = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-dolibarr-echafaudage-'));
+  const fLieu = path.join(SCAF, 'lieu.json'), fMontage = path.join(SCAF, 'montage.json');
   fs.writeFileSync(fLieu, JSON.stringify(lieu, null, 1));
   fs.writeFileSync(fMontage, JSON.stringify(montage, null, 1));
 
@@ -107,7 +119,7 @@ if (require.main === module) {
   const PASSAGE = '4-mon-dolibarr';
 
   // LE PASSAGE : on relance passer-l-eclaireur.js (le GEL reste intact ; --moteur choisit l'adaptateur déclaré au gel).
-  console.log(`\n  passage de l'éclaireur sur « ${BASE} » (${MOTEUR}) sur ${HOTE}:${PORT} — lecture seule, compte « ${COMPTE} »...\n`);
+  console.log(ligneDuPassage(MOTEUR));
   const passeur = path.join(DEPOT, 'banc-de-gestes', 'mesurer', 'passer-l-eclaireur.js');
   const r = spawnSync(process.execPath, [passeur, fMontage, '--moteur', MOTEUR, PASSAGE], {
     cwd: DEPOT, env: Object.assign({}, process.env, { TRAQL_LIEU: fLieu }), encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'inherit', 'inherit'],
@@ -116,7 +128,7 @@ if (require.main === module) {
 
   // ── LE COMPTE DÉTERMINISTE, LU DANS LES RELEVÉS. Chaque ligne renvoie à sa case (carte + numéro + K-code).
   const DOSS = path.join(SORTIE, 'releves', PASSAGE);
-  console.log(`\n==================== CE QUE L'ÉCLAIREUR A COMPTÉ SUR « ${BASE} » (${MOTEUR}) ====================`);
+  console.log(enTeteDuCompte(MOTEUR));
   console.log(`  (déterministe : chaque ligne renvoie à un témoin — carte, case, K-code ; aucune valeur inventée)\n`);
   for (const [suffixe, titre] of CARTES) {
     const rel = path.join(DOSS, `carte-eclaireur-dolibarr-${suffixe}.releve.txt`);

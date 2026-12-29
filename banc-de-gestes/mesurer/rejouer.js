@@ -23,7 +23,10 @@ const arg = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 && i
 function stop(m, code = 2) { console.log(`\n  ARRET — ${m}\n`); process.exit(code); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sl = (p) => String(p).split(path.sep).join('/');
-const bs = (p) => String(p).split('/').join('\\');
+// LA PLATEFORME — chantier Linux temps 2 de Boss, 29 decembre 2026. Ce qui en depend (binaires, suffixe .exe, conversion des chemins,
+// extraction) est tranche ICI, une fois. « bs » convertit en antislash SOUS WINDOWS SEULEMENT ; sous Linux il laisse les « / » (aucune conversion).
+const PF = process.platform === 'win32' ? 'win32' : (process.platform === 'linux' ? 'linux' : process.platform);
+const bs = PF === 'win32' ? (p) => String(p).split('/').join('\\') : (p) => String(p);
 
 const MOTEUR = arg('moteur');
 const MODE = arg('mode');
@@ -33,16 +36,23 @@ if (!MOTEUR || !['etalon', 'tiers'].includes(MODE)) stop('usage : --moteur <mari
 const DECLS = JSON.parse(fs.readFileSync(path.join(DEPOT, 'banc-de-gestes', 'construire', 'moteurs-jetables.json'), 'utf8'));
 const M = DECLS.moteurs[MOTEUR];
 if (!M) stop(`moteur inconnu « ${MOTEUR} » : connus = ${Object.keys(DECLS.moteurs).join(', ')}`);
+// CE QUI DIFFERE D'UNE PLATEFORME EST UNE DONNEE DECLAREE (moteurs-jetables.json, « plateformes ») : url, sha256, archive, dossier, bin.
+// Une plateforme non declaree pour ce moteur est REFUSEE en la nommant, jamais devinee (chantier Linux temps 2, 29 decembre 2026).
+const MP = M.plateformes && M.plateformes[PF];
+if (!MP) stop(`le moteur « ${MOTEUR} » n'est pas declare pour la plateforme « ${PF} » : declaree(s) = ${Object.keys(M.plateformes || {}).join(', ') || '(aucune)'} (moteurs-jetables.json, « plateformes »)`);
 
 const CACHE = sl(path.resolve(arg('cache') || path.join(os.tmpdir(), 'moteurs-cache')));
 const BAC = sl(path.resolve(arg('bac') || fs.mkdtempSync(path.join(os.tmpdir(), `rejouer-${MOTEUR}-`))));
 let PAQUET = arg('paquet');   // le zip Dolibarr 24.0.0 verifie ; SINON telecharge+verifie depuis la declaration (outils.dolibarr)
 let PHP = arg('php');         // le dossier de php.exe ; SINON telecharge+verifie+extrait depuis la declaration (outils.php)
 const DATADIR = BAC + '/data', OU = BAC + '/instance', SOCK = BAC + '/my.sock';
-const MB = CACHE + '/' + M.dossier, BIN = CACHE + '/' + M.bin;
+const MB = CACHE + '/' + MP.dossier, BIN = CACHE + '/' + MP.bin;
 const DECL = DEPOT + '/banc-de-gestes/construire/' + M.declaration;
 const ETALON_DIR = DEPOT + '/cartographe/reperage/' + M.etalon;
-const exe = (n) => `${BIN}/${n}.exe`;
+const EXT = PF === 'win32' ? '.exe' : '';   // les binaires du moteur : « .exe » sous Windows, sans suffixe sous Linux
+// LE CHEMIN D'UN BINAIRE EST UNE DONNEE DECLAREE (moteurs-jetables.json, plateformes[PF].binaires) : certains ne sont pas dans « bin »
+// (Linux : mariadb-install-db est dans « scripts »). On lit le sous-dossier declare, « bin » sinon (chantier Linux temps 2, 29 decembre 2026).
+const exe = (n) => `${MP.binaires && MP.binaires[n] ? MB + '/' + MP.binaires[n] : BIN}/${n}${EXT}`;
 const sha256f = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const mysql = require(DEPOT + '/node_modules/mysql2/promise');
 const pg = require(DEPOT + '/node_modules/pg');
@@ -67,13 +77,18 @@ async function resoudreOutils() {
   const O = DECLS.outils || {};
   fs.mkdirSync(CACHE, { recursive: true });
   if (!PHP) {
-    const d = O.php; if (!d) stop('ni --php ni declaration « outils.php » : impossible de resoudre PHP');
-    const zip = CACHE + '/' + d.zip, dir = CACHE + '/' + d.dossier;
-    if (!fs.existsSync(zip)) { console.log(`== telechargement ${d.zip} depuis ${d.url} ==`); await run('curl', ['-fsSL', '-o', bs(zip), d.url]); }
-    const vu = sha256f(zip); if (vu !== d.sha256) stop(`empreinte PHP FAUSSE : mesure ${vu}, declaree ${d.sha256} — je n'extrais pas`);
+    const pdecl = O.php || {}; const d = pdecl.plateformes && pdecl.plateformes[PF];
+    if (!d) stop(`ni --php ni declaration « outils.php.plateformes.${PF} » : impossible de resoudre PHP`);
+    const binaire = d.binaire || (PF === 'win32' ? 'php.exe' : 'php');
+    // SOUS LINUX, aucun binaire PHP 8.3.38 verifiable n'est publie (mesure du 29 decembre 2026, voir la declaration) : d.url est absent, et
+    // rejouer EXIGE alors --php <dossier d'un php8.3 du systeme>. Il ne devine ni ne telecharge un PHP de version differente en douce.
+    if (!d.url) stop(`PHP n'est pas telechargeable pour « ${PF} » (outils.php.plateformes.${PF} n'a pas d'url) : donne --php <dossier contenant « ${binaire} »>.${d._ ? '\n    ' + d._ : ''}`);
+    const archive = CACHE + '/' + d.archive, dir = CACHE + '/' + d.dossier;
+    if (!fs.existsSync(archive)) { console.log(`== telechargement ${d.archive} depuis ${d.url} ==`); await run('curl', ['-fsSL', '-o', bs(archive), d.url]); }
+    const vu = sha256f(archive); if (vu !== d.sha256) stop(`empreinte PHP FAUSSE : mesure ${vu}, declaree ${d.sha256} — je n'extrais pas`);
     console.log(`  empreinte PHP verifiee : ${vu}`);
-    if (!fs.existsSync(dir)) { await run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${bs(zip)}' -DestinationPath '${bs(dir)}' -Force`]); }
-    if (!fs.existsSync(dir + '/php.exe')) stop(`php.exe introuvable apres extraction de PHP : ${dir}`);
+    if (!fs.existsSync(dir)) await extraire(archive, dir);
+    if (!fs.existsSync(dir + '/' + binaire)) stop(`${binaire} introuvable apres extraction de PHP : ${dir}`);
     PHP = dir;
   }
   if (!PAQUET) {
@@ -87,6 +102,14 @@ async function resoudreOutils() {
 }
 
 function run(cmd, args, opts = {}) { return new Promise((res, rej) => { const p = spawn(cmd, args, { stdio: 'inherit', ...opts }); p.on('error', rej); p.on('exit', (c) => c === 0 ? res() : rej(new Error(`${path.basename(String(cmd))} code ${c}`))); }); }
+// L'EXTRACTION D'UNE ARCHIVE, PAR TYPE ET PAR PLATEFORME (mecanique d'un binaire, pas une regle metier) : un « .tar.gz/.tgz » par « tar »
+// (Linux) ; un « .zip » par Expand-Archive (Windows) ou « unzip » (Linux : GNU tar ne lit pas les zip). Chantier Linux temps 2, 29 decembre 2026.
+async function extraire(archive, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  if (/[.](tar[.]gz|tgz)$/i.test(archive)) { await run('tar', ['-xzf', archive, '-C', dest]); return; }
+  if (PF === 'win32') { await run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${bs(archive)}' -DestinationPath '${bs(dest)}' -Force`]); return; }
+  await run('unzip', ['-q', '-o', archive, '-d', dest]);
+}
 function commitDuDepot() {
   const r = spawnSync('git', ['-C', bs(DEPOT), 'rev-parse', 'HEAD'], { encoding: 'utf8' });
   if (r.status === 0 && r.stdout.trim()) return r.stdout.trim();
@@ -96,16 +119,16 @@ function commitDuDepot() {
 
 // ---- 1. LE PAQUET DU MOTEUR : cache, sinon telechargement, puis EMPREINTE VERIFIEE, puis extraction ----
 async function paquetDuMoteur() {
-  const zip = CACHE + '/' + M.zip;
+  const archive = CACHE + '/' + MP.archive;
   fs.mkdirSync(CACHE, { recursive: true });
-  if (!fs.existsSync(zip)) {
-    console.log(`== telechargement ${M.zip} depuis ${M.url} ==`);
-    await run('curl', ['-fsSL', '-o', bs(zip), M.url]);
+  if (!fs.existsSync(archive)) {
+    console.log(`== telechargement ${MP.archive} depuis ${MP.url} ==`);
+    await run('curl', ['-fsSL', '-o', bs(archive), MP.url]);
   }
-  const vu = sha256f(zip);
-  if (vu !== M.sha256) stop(`empreinte du moteur ${MOTEUR} FAUSSE : mesure ${vu}, declaree ${M.sha256} — je n'extrais pas`);
+  const vu = sha256f(archive);
+  if (vu !== MP.sha256) stop(`empreinte du moteur ${MOTEUR} (${PF}) FAUSSE : mesure ${vu}, declaree ${MP.sha256} — je n'extrais pas`);
   console.log(`  empreinte ${MOTEUR} verifiee : ${vu}`);
-  if (!fs.existsSync(MB)) { console.log('== extraction =='); await run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${bs(zip)}' -DestinationPath '${bs(CACHE)}' -Force`]); }
+  if (!fs.existsSync(MB)) { console.log('== extraction =='); await extraire(archive, CACHE); }
   if (!fs.existsSync(BIN)) stop(`le bin du moteur est introuvable apres extraction : ${BIN}`);
 }
 
@@ -114,8 +137,15 @@ let serveur;
 async function monter() {
   if (fs.existsSync(DATADIR)) stop(`le datadir existe deja, je ne reutilise rien : ${DATADIR}`);
   if (MOTEUR === 'mariadb') {
-    await run(exe('mariadb-install-db'), ['--datadir=' + bs(DATADIR), '--default-user', '--allow-remote-root-access']);
-    serveur = spawn(exe('mariadbd'), ['--no-defaults', '--datadir=' + bs(DATADIR), '--port=' + M.port, '--bind-address=127.0.0.1', '--socket=' + bs(SOCK)], { stdio: ['ignore', 'inherit', 'inherit'] });
+    if (PF === 'win32') {
+      await run(exe('mariadb-install-db'), ['--datadir=' + bs(DATADIR), '--default-user', '--allow-remote-root-access']);
+      serveur = spawn(exe('mariadbd'), ['--no-defaults', '--datadir=' + bs(DATADIR), '--port=' + M.port, '--bind-address=127.0.0.1', '--socket=' + bs(SOCK)], { stdio: ['ignore', 'inherit', 'inherit'] });
+    } else {
+      // Linux (tarball bintar-linux-systemd) : --basedir indique ou sont les fichiers de langue/support ; root SANS mot de passe (auth « normal »),
+      // repris ensuite par poserRootMysql, exactement comme sous Windows. mariadbd tourne sous l'utilisateur courant (WSL : « utilisateur », non root).
+      await run(exe('mariadb-install-db'), ['--no-defaults', '--datadir=' + DATADIR, '--basedir=' + MB, '--auth-root-authentication-method=normal', '--skip-test-db']);
+      serveur = spawn(exe('mariadbd'), ['--no-defaults', '--datadir=' + DATADIR, '--basedir=' + MB, '--port=' + M.port, '--bind-address=127.0.0.1', '--socket=' + SOCK], { stdio: ['ignore', 'inherit', 'inherit'] });
+    }
     await poserRootMysql();
   } else if (MOTEUR === 'mysql8') {
     fs.mkdirSync(DATADIR, { recursive: true });
@@ -207,7 +237,7 @@ async function ecrireEtalon(releves) {
 
 (async () => {
   try {
-    { const ds = verifierSysteme(); if (!ds.ok) stop(`REFUS DOMAINE : ${ds.motif}`); }   // hors gel : la version 24.0.0 est garantie par la recette + verifiee par le passer relance
+    { const ds = verifierSysteme(M.moteur_passage); if (!ds.ok) stop(`REFUS DOMAINE : ${ds.motif}`); }   // (systeme, moteur) : moteur_passage (mysql|mysql8|postgresql) ; hors gel, la version 24.0.0 est garantie par la recette + verifiee par le passer relance
     verifierVcpp();
     fs.mkdirSync(BAC, { recursive: true });
     await resoudreOutils();

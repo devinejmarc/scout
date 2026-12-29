@@ -77,7 +77,7 @@ node banc-de-gestes/mesurer/rejouer.js --moteur postgresql --mode tiers
 ## WHAT EACH PROOF ESTABLISHES
 1. **The scout's fingerprint = the freeze** (P5): the code is ours, proven by the standard tool alone.
 2. **The engine, PHP and Dolibarr fingerprints = the declared ones**: `rejouer` refuses otherwise.
-3. **The database rebuilt from the publisher's signed zip**: it does not come from us.
+3. **The database rebuilt from the publisher's zip, verified by its published sha256**: it does not come from us.
 4. **The reading identical byte for byte to our reference** (`cartographe/reperage/etalons`, `…-mysql8`, `…-postgresql`): what the scout returns is exactly what we publish — without taking our word for it.
 
 ## WHAT YOU REPORT BACK (to `contact@traql.dev`)

@@ -1,66 +1,100 @@
 {
- "_": "LES MOTEURS JETABLES DE rejouer.js -- mandat de Boss du 27 decembre 2026 (« refaire la chaine de preuve de zero »). CE QUI DIFFERE D'UN MOTEUR A L'AUTRE EST UNE DONNEE DECLAREE (CLAUDE.md §0, regle 2) : l'adresse officielle du paquet, son empreinte publiee, la version eprouvee, le dossier d'etalon, la base, le port jetable, le pilote PHP et le type de recette. rejouer.js lit ceci et nulle part ailleurs ; il ne connait aucun moteur en dur. La MECANIQUE de montage (init du datadir, demarrage, root/superuser jetable, comptes neufs) est le travail de rejouer.js, car les trois moteurs s'initialisent reellement differemment -- ce n'est pas une regle metier « si odoo », c'est la mecanique d'un binaire de serveur.",
+ "_": "LES MOTEURS JETABLES DE rejouer.js -- mandat de Boss du 27 decembre 2026 (« refaire la chaine de preuve de zero »). CE QUI DIFFERE D'UN MOTEUR A L'AUTRE EST UNE DONNEE DECLAREE (CLAUDE.md §0, regle 2) : la version eprouvee, le dossier d'etalon, la base, le port jetable, le pilote PHP et le type de recette (en tete), et PAR PLATEFORME l'adresse officielle du paquet, son empreinte publiee et le dossier d'extraction (« plateformes »). rejouer.js lit ceci et nulle part ailleurs ; il ne connait aucun moteur ni aucune plateforme en dur. La MECANIQUE de montage (init du datadir, demarrage, root/superuser jetable, comptes neufs) est le travail de rejouer.js, car les trois moteurs s'initialisent reellement differemment -- ce n'est pas une regle metier « si odoo », c'est la mecanique d'un binaire de serveur.",
  "_empreinte": "L'empreinte est VERIFIEE contre la somme publiee par l'editeur dans le MEME dossier que le telechargement (sha256sums.txt pour MariaDB). rejouer.js refuse si l'empreinte mesuree differe.",
+ "_plateformes": "CE QUI DIFFERE D'UNE PLATEFORME A L'AUTRE EST UNE DONNEE DECLAREE (CLAUDE.md §0, regle 2), dans « plateformes » : une entree par process.platform (win32, linux...). rejouer.js lit plateformes[process.platform] ; une plateforme non declaree pour un moteur est REFUSEE en la nommant, jamais devinee. Le paquet Dolibarr (outils.dolibarr) est NEUTRE -- c'est la source PHP de l'editeur, le MEME zip partout -- donc il reste a plat. Ajoute le 29 decembre 2026 (chantier Linux, temps 2 de Boss) : « rendre rejouer et installer capables de tourner sous Linux ; binaires Linux telecharges et verifies par url et sha256, comme sous Windows ; commence par MariaDB 12.3.2 ».",
  "moteurs": {
   "mariadb": {
    "famille": "mysql",
    "version": "12.3.2",
-   "url": "https://archive.mariadb.org/mariadb-12.3.2/winx64-packages/mariadb-12.3.2-winx64.zip",
-   "sha256": "67347c129eb9c5923d002ea34fbfa27c60eb95d36dd73b85af2651cdeceecac5",
-   "octets": 103730527,
-   "zip": "mariadb-12.3.2-winx64.zip",
-   "dossier": "mariadb-12.3.2-winx64",
-   "bin": "mariadb-12.3.2-winx64/bin",
    "type": "mysqli",
    "declaration": "base-etalon-24.0.0.json",
    "moteur_passage": "mysql",
    "etalon": "etalons",
    "base": "test_traql_bac_t1",
-   "port": 3326
+   "port": 3326,
+   "plateformes": {
+    "win32": {
+     "url": "https://archive.mariadb.org/mariadb-12.3.2/winx64-packages/mariadb-12.3.2-winx64.zip",
+     "sha256": "67347c129eb9c5923d002ea34fbfa27c60eb95d36dd73b85af2651cdeceecac5",
+     "octets": 103730527,
+     "archive": "mariadb-12.3.2-winx64.zip",
+     "dossier": "mariadb-12.3.2-winx64",
+     "bin": "mariadb-12.3.2-winx64/bin"
+    },
+    "linux": {
+     "url": "https://archive.mariadb.org/mariadb-12.3.2/bintar-linux-systemd-x86_64/mariadb-12.3.2-linux-systemd-x86_64.tar.gz",
+     "sha256": "4a18365541d7280bbe947762e341bab94bc49f3ed31e6b5caf4e21f26246e458",
+     "octets": null,
+     "_octets": "non publie par archive.mariadb.org (taille affichee ~450M dans l'index) ; rejouer ne verifie que le sha256, l'octet n'est qu'informatif.",
+     "archive": "mariadb-12.3.2-linux-systemd-x86_64.tar.gz",
+     "dossier": "mariadb-12.3.2-linux-systemd-x86_64",
+     "bin": "mariadb-12.3.2-linux-systemd-x86_64/bin",
+     "binaires": { "mariadb-install-db": "scripts" },
+     "_binaires": "Les binaires HORS de « bin » dans ce tarball, mesures le 29 decembre 2026 (sha256 4a183655, tar -tzf) : « mariadb-install-db » est dans « scripts/ » ; le serveur « mariadbd » et le client « mariadb-admin » sont dans « bin/ ». rejouer resout un binaire par « binaires[nom] » (sous-dossier relatif au dossier du moteur) quand il y figure, « bin » sinon. ROUGE AVANT VERT : le premier passage Linux (Lenovo, Ubuntu 24.04.5) s'est arrete sur « spawn .../bin/mariadb-install-db ENOENT ».",
+     "sha_publie": "archive.mariadb.org/mariadb-12.3.2/bintar-linux-systemd-x86_64/sha256sums.txt (archive.mariadb.org redirige en 302 vers hasky.mariadb.org, meme hote et meme chemin) porte l'unique ligne « 4a18365541d7280bbe947762e341bab94bc49f3ed31e6b5caf4e21f26246e458  ./mariadb-12.3.2-linux-systemd-x86_64.tar.gz » -- lu le 29 decembre 2026. Pas de variante glibc (non-systemd) publiee pour 12.3.2."
+    }
+   }
   },
   "mysql8": {
    "famille": "mysql",
    "version": "8.4.13.1",
-   "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
-   "sha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382",
-   "octets": 281355352,
-   "zip": "mysql-8.4.13.1-winx64.zip",
-   "dossier": "mysql-8.4.13.1-winx64",
-   "bin": "mysql-8.4.13.1-winx64/bin",
    "type": "mysqli",
    "declaration": "base-etalon-24.0.0.json",
    "moteur_passage": "mysql8",
    "etalon": "etalons-mysql8",
    "base": "test_traql_bac_my8",
-   "port": 3324
+   "port": 3324,
+   "plateformes": {
+    "win32": {
+     "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+     "sha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382",
+     "octets": 281355352,
+     "archive": "mysql-8.4.13.1-winx64.zip",
+     "dossier": "mysql-8.4.13.1-winx64",
+     "bin": "mysql-8.4.13.1-winx64/bin"
+    }
+   }
   },
   "postgresql": {
    "famille": "pg",
    "version": "17.12-4",
-   "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64-binaries.zip",
-   "sha256": "a8cc32b7b87f849fe02f53a07a08f5f3fea1941bd607d347f1454e0502806a08",
-   "octets": 386261230,
-   "zip": "postgresql-17.12-4-windows-x64-binaries.zip",
-   "dossier": "pgsql",
-   "bin": "pgsql/bin",
    "type": "pgsql",
    "declaration": "base-etalon-24.0.0-pgsql.json",
    "moteur_passage": "postgresql",
    "etalon": "etalons-postgresql",
    "base": "test_traql_bac_pg17",
-   "port": 5433
+   "port": 5433,
+   "plateformes": {
+    "win32": {
+     "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64-binaries.zip",
+     "sha256": "a8cc32b7b87f849fe02f53a07a08f5f3fea1941bd607d347f1454e0502806a08",
+     "octets": 386261230,
+     "archive": "postgresql-17.12-4-windows-x64-binaries.zip",
+     "dossier": "pgsql",
+     "bin": "pgsql/bin"
+    }
+   }
   }
  },
  "outils": {
   "_": "PHP ET LE PAQUET DOLIBARR, telecharges+verifies par rejouer.js (url+sha), comme les moteurs -- decision de Boss du 27 decembre 2026 (faire fondre les prerequis). --php / --paquet restent possibles en option. Les secrets banc/traql, eux, sont generes en memoire par rejouer (pas un telechargement).",
   "php": {
    "version": "8.3.38",
-   "url": "https://windows.php.net/downloads/releases/archives/php-8.3.38-nts-Win32-vs16-x64.zip",
-   "sha256": "609140c75d5a7af995ab350be3f5a0013940b9c36bfb5d7396ce11c94a50ca03",
-   "octets": 34232877,
-   "zip": "php-8.3.38-nts-Win32-vs16-x64.zip",
-   "dossier": "php-8.3.38",
-   "sha_publie": "editeur : windows.php.net/downloads/releases/sha256sum.txt porte la MEME ligne (609140c7...) pour php-8.3.38-nts-Win32-vs16-x64.zip -- verifie le 27 decembre 2026"
+   "plateformes": {
+    "win32": {
+     "url": "https://windows.php.net/downloads/releases/archives/php-8.3.38-nts-Win32-vs16-x64.zip",
+     "sha256": "609140c75d5a7af995ab350be3f5a0013940b9c36bfb5d7396ce11c94a50ca03",
+     "octets": 34232877,
+     "archive": "php-8.3.38-nts-Win32-vs16-x64.zip",
+     "dossier": "php-8.3.38",
+     "binaire": "php.exe",
+     "sha_publie": "editeur : windows.php.net/downloads/releases/sha256sum.txt porte la MEME ligne (609140c7...) pour php-8.3.38-nts-Win32-vs16-x64.zip -- verifie le 27 decembre 2026"
+    },
+    "linux": {
+     "binaire": "php",
+     "_": "AUCUN binaire PHP 8.3.38 pour Linux x86_64 n'est publie avec un sha256 verifiable -- mesure du 29 decembre 2026 : php.net ne livre que la SOURCE (php-8.3.38.tar.gz / .tar.xz, a compiler), et les builds statiques static-php-cli (dl.static-php.dev) s'arretent a 8.3.32, 8.3.38 absent. rejouer sous Linux EXIGE donc --php <dossier d'un php8.3 du systeme> (ex. apt install php8.3-cli php8.3-mysql php8.3-mbstring php8.3-intl php8.3-gd php8.3-curl php8.3-zip). CE QUE RESTE A PROUVER, et comment : la version de PHP ne touche AUCUN octet du releve (PHP ne fait que l'installateur, qui ecrit le SCHEMA de Dolibarr ; le releve lit ce schema, pas PHP). La mesure EST la preuve elle-meme -- comparer-au-tiers compare l'installation Linux (PHP 8.3.x du systeme) a l'etalon bati sous PHP 8.3.38 : 4/4 concordant => la version de PHP n'a change aucun octet ; un ecart => on nomme les lignes et on l'attribue."
+    }
+   }
   },
   "dolibarr": {
    "version": "24.0.0",
@@ -69,6 +103,7 @@
    "octets": 95201521,
    "sha256_est_le_notre": true,
    "zip": "dolibarr-24.0.0.zip",
+   "_neutre": "le paquet Dolibarr est la source PHP de l'editeur : le MEME zip sous Windows et sous Linux, donc a plat (hors « plateformes »).",
    "sha_publie": "SourceForge publie « SHA-256: ee08409d...c93a » sur la page du fichier dolibarr-24.0.0.zip -- IDENTIQUE au notre (verifie le 27 decembre 2026) ; md5 publie au flux du projet : 1d8d105b9d47c42a8647aed2575cc43f (= md5 de notre zip). L'editeur n'expose pas de sha1 pour ce fichier."
   }
  }

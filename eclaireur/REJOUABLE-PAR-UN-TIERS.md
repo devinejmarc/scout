@@ -77,7 +77,7 @@ node banc-de-gestes/mesurer/rejouer.js --moteur postgresql --mode tiers
 ## CE QUE CHAQUE PREUVE ÉTABLIT
 1. **L'empreinte de l'éclaireur = le gel** (P5) : le code est le nôtre, prouvé à l'outil standard seul.
 2. **Les empreintes du moteur, de PHP et de Dolibarr = celles déclarées** : `rejouer` refuse sinon.
-3. **La base refaite depuis le zip signé de l'éditeur** : elle ne vient pas de nous.
+3. **La base refaite depuis le zip de l'éditeur, vérifié par sa somme sha256 publiée** : elle ne vient pas de nous.
 4. **Le relevé identique à l'octet à notre étalon** (`cartographe/reperage/etalons`, `…-mysql8`, `…-postgresql`) : ce que l'éclaireur rend est exactement ce que nous publions — sans nous croire sur parole.
 
 ## CE QU'ON NOUS RENVOIE (à `contact@traql.dev`)

@@ -62,8 +62,10 @@ Object.assign(C, exiger('DEPOT', 'SOURCES', 'PHP_DIR', 'MARIADB', 'MYSQL2', 'DUM
   const v = /^([A-Za-z]:)/.exec(String(C.TRAVAIL || ''));
   if (v && REFUSES.includes(v[1].toUpperCase())) throw new Error(`REFUS : le lieu met TRAVAIL sur ${v[1].toUpperCase()} (${C.TRAVAIL}) : un sceau, une prédiction ou une passe ne s'écrit ni sur ${REFUSES.join(' ni sur ')}. Mettre TRAVAIL sous W:.`);
 }
-if (!C.PHP_BIN && C.PHP_DIR) C.PHP_BIN = path.join(C.PHP_DIR, 'php.exe');   // PHP_DIR peut être null (lieu du tiers : l'éclaireur ne sert pas de PHP)
-if (!C.PHP_ARGS_INI && C.PHP_DIR) C.PHP_ARGS_INI = ['-n', '-d', `extension_dir=${C.PHP_DIR}/ext`, ...C.EXTENSIONS.flatMap(e => ['-d', `extension=${e}`])];
+// LE PHP, PAR PLATEFORME — chantier Linux temps 2 de Boss, 29 décembre 2026. Windows : « php.exe », PHP propre (« -n ») + extension_dir + extensions
+// chargées explicitement. Linux : « php » du système, qui charge ses extensions par son ini (« -n » les retirerait) → PHP_ARGS_INI vide.
+if (!C.PHP_BIN && C.PHP_DIR) C.PHP_BIN = path.join(C.PHP_DIR, process.platform === 'win32' ? 'php.exe' : 'php');   // PHP_DIR peut être null (lieu du tiers : l'éclaireur ne sert pas de PHP)
+if (!C.PHP_ARGS_INI && C.PHP_DIR) C.PHP_ARGS_INI = process.platform === 'win32' ? ['-n', '-d', `extension_dir=${C.PHP_DIR}/ext`, ...C.EXTENSIONS.flatMap(e => ['-d', `extension=${e}`])] : [];
 const { lireSecret } = require('../../bibliotheque/lire-secret/lire-secret.js');
 
 // L'HEURE DE LA MACHINE, avec son décalage — jamais une date déduite (CLAUDE.md §10).

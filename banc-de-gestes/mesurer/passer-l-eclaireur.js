@@ -67,7 +67,7 @@ function leCommitDuDepot(depot) {
 (async () => {
   if (fs.existsSync(OUT)) { journal(m, P, `le passage ${NOM} existe déjà : rien n'est réécrit`); process.exit(1); }
   // LE DOMAINE (hors gel) — mandat de Boss, 27 décembre 2026 : refus nommé hors du domaine attesté. Le système d'abord (aucune base requise).
-  { const ds = verifierSysteme(); if (!ds.ok) { journal(m, P, `REFUS DOMAINE : ${ds.motif}`); process.exit(2); } }
+  { const ds = verifierSysteme(MOTEUR || 'mysql'); if (!ds.ok) { journal(m, P, `REFUS DOMAINE : ${ds.motif}`); process.exit(2); } }   // (systeme, moteur) : --moteur, defaut « mysql » (l'adaptateur en place = MariaDB)
   const M = require(C.MOTEUR), E = require(C.ECLAIREUR);
   const cheminEcrire = path.join(path.dirname(C.ECLAIREUR), 'ecrire.js');   // la pièce de l'éclaireur qui écrit l'enveloppe
   const { enveloppe } = require(cheminEcrire);
@@ -95,7 +95,11 @@ function leCommitDuDepot(depot) {
   await M.fermer(o);
   const head = C.DEPOT_HEAD || leCommitDuDepot(C.DEPOT);   // DEPOT_HEAD : lieu.json ; sinon git, sinon le fichier de l'archive (mandat BM, sans git)
   fs.writeFileSync(path.join(OUT, 'comptes.json'), JSON.stringify(comptes, null, 1) + NL, { flag: 'wx' });
-  fs.writeFileSync(path.join(OUT, 'passage.json'), JSON.stringify({ passage: NOM, le: heure(), base: m.base, lecture: m.lecture.compte, racines,
+  // passage.json est un fichier PRODUIT, que l'intégrateur peut nous envoyer : il ne porte AUCUNE valeur du client (règle de Boss,
+  // 29 décembre 2026 : ni le nom de la base, ni le compte, ni les chemins des racines). Il garde ce qui PROUVE le passage — le commit du
+  // dépôt, l'empreinte de l'éclaireur et des cartes, le chrono — et, des racines, SEULS LEURS NOMS (« code », « scripts »), jamais les
+  // chemins. Personne dans le kit ne lit « base » ni « lecture » de ce fichier (comparer-la-reconstruction n'en lit que « le » et « cartes »).
+  fs.writeFileSync(path.join(OUT, 'passage.json'), JSON.stringify({ passage: NOM, le: heure(), racines: Object.keys(racines || {}),
     depot_head: head, eclaireur_sha256: empreinte(C.ECLAIREUR), chrono_ms: chrono, chrono_total_ms: Object.values(chrono).reduce((a, b) => a + b, 0),
     cartes: Object.fromEntries(cartes.map(n => [n, empreinte(path.join(C.CARTES, n))])) }, null, 1) + NL, { flag: 'wx' });
   journal(m, P, `passage ${NOM} : ${cartes.length} cartes — ${Object.keys(comptes).sort().map(k => k + ' ' + comptes[k]).join(' · ')} — dépôt ${head.slice(0, 7)}`);

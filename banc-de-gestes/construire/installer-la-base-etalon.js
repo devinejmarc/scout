@@ -30,6 +30,8 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto'), { 
 const { lireSecret } = require('../../bibliotheque/lire-secret/lire-secret.js');
 const arg = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const LF = String.fromCharCode(10);
+const WIN = process.platform === 'win32';            // chantier Linux temps 2 de Boss, 29 decembre 2026 : ce qui depend de la plateforme est tranche ici
+const PHPEXE = WIN ? 'php.exe' : 'php';               // le binaire PHP : « php.exe » sous Windows, « php » sous Linux
 const stop = (m) => { console.log(`ARRÊT — ${m}`); process.exit(1); };
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const tirer = (n) => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; let s = ''; while (s.length < n) for (const o of crypto.randomBytes(64)) { if (o < 248 && s.length < n) s += A[o % 62]; } return s; };
@@ -45,12 +47,15 @@ const jugerMdp = (v) => { if (!v || v.length < LONGUEUR_MINI) return 'trop court
 
 const D = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(arg('declaration') || ''), 'utf8')); } catch (e) { return null; } })();
 const ZIP = arg('paquet') && path.resolve(arg('paquet')), OU = arg('ou') && path.resolve(arg('ou')), BASE = arg('base'), PHP = arg('php') && path.resolve(arg('php'));
-const TAR = path.resolve(arg('tar') || path.join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe'));
+// L'EXTRACTEUR DU ZIP DOLIBARR, PAR PLATEFORME : sous Windows « tar.exe » (bsdtar lit les zip) ; sous Linux « unzip » (GNU tar ne lit PAS les zip).
+// Surchargeable : --tar <tar.exe> sous Windows, --unzip <unzip> sous Linux.
+const TAR = WIN ? path.resolve(arg('tar') || path.join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe')) : null;
+const UNZIP = WIN ? null : (arg('unzip') || 'unzip');
 // LE MOTEUR DE BASE — mandat « l'éclaireur voit tout », 25 décembre 2026 : « étends la recette à --type pgsql, sans toucher au chemin MariaDB ».
 // « mysqli » (défaut) = MariaDB/MySQL, le chemin d'origine, inchangé ; « pgsql » = PostgreSQL, un serveur jetable (base.port de la déclaration).
 const TYPE = (arg('type') || 'mysqli').toLowerCase();
 const PG = TYPE === 'pgsql';
-if (!D || !ZIP || !OU || !BASE || !PHP || !['mysqli', 'pgsql'].includes(TYPE)) stop('usage : --declaration <json> --paquet <zip> --ou <dossier neuf> --base <nom> --php <dossier de php.exe> [--type mysqli|pgsql] [--tar <tar.exe>] [--port <n>] [--hote <h>]');
+if (!D || !ZIP || !OU || !BASE || !PHP || !['mysqli', 'pgsql'].includes(TYPE)) stop('usage : --declaration <json> --paquet <zip> --ou <dossier neuf> --base <nom> --php <dossier de php(.exe)> [--type mysqli|pgsql] [--tar <tar.exe> | --unzip <unzip>] [--port <n>] [--hote <h>]');
 // LE PORT ET L'HÔTE SONT SURCHARGEABLES — mandat BM de Boss, 20 décembre 2026 (point 1) : la preuve des comptes créés se
 // joue sur une instance MariaDB NEUVE, sur un AUTRE PORT que le service du poste, jamais celui-ci. Par défaut, la déclaration (127.0.0.1:3306).
 if (arg('port')) D.base.port = Number(arg('port'));
@@ -77,7 +82,9 @@ const DEBUT = Date.now(), dit = [], noter = (m) => { dit.push(m); console.log(m)
   let proche = path.dirname(OU); while (!fs.existsSync(proche) && path.dirname(proche) !== proche) proche = path.dirname(proche);
   const cases = fs.statfsSync(proche).bsize;
   if (!(cases > 0 && cases <= 4096)) stop(`le disque de ${OU} a des cases de ${cases} octets (mesuré sur ${proche}) : au-dessus de 4 096, une copie de Dolibarr y occupe des gigaoctets`);
-  for (const [f, quoi] of [[ZIP, 'le zip'], [path.join(PHP, 'php.exe'), 'php.exe'], [TAR, "l'outil d'extraction"]]) if (!fs.existsSync(f)) stop(`${quoi} n'existe pas : ${f}`);
+  for (const [f, quoi] of [[ZIP, 'le zip'], [path.join(PHP, PHPEXE), PHPEXE]]) if (!fs.existsSync(f)) stop(`${quoi} n'existe pas : ${f}`);
+  if (WIN) { if (!fs.existsSync(TAR)) stop(`l'outil d'extraction n'existe pas : ${TAR}`); }
+  else { const u = spawnSync(UNZIP, ['-v'], { encoding: 'utf8' }); if (u.status !== 0) stop(`l'outil d'extraction « ${UNZIP} » est introuvable ou echoue (installez-le : sudo apt install unzip) : ${u.error ? u.error.code : 'code ' + u.status}`); }
   const sz = sha(ZIP);
   if (sz !== D.paquet.sha256) stop(`le zip n'a pas l'empreinte déclarée (${sz.slice(0, 16)}… au lieu de ${D.paquet.sha256.slice(0, 16)}…)`);
   noter(`1. entrées : zip ${fs.statSync(ZIP).size} o, empreinte déclarée · disque à cases de ${cases} o · base « ${BASE} »`);
@@ -98,7 +105,8 @@ const DEBUT = Date.now(), dit = [], noter = (m) => { dit.push(m); console.log(m)
   // 2. L'EXTRACTION
   const PAQ = path.join(OU, 'paquet'), INST = path.join(OU, 'instance'), HT = path.join(INST, 'htdocs'), DOCS = path.join(INST, 'documents'), J = path.join(OU, 'journaux');
   for (const d of [PAQ, J, path.join(OU, 'sessions')]) fs.mkdirSync(d, { recursive: true });
-  const x = spawnSync(TAR, ['-xf', ZIP, '-C', PAQ], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 26 });
+  const x = WIN ? spawnSync(TAR, ['-xf', ZIP, '-C', PAQ], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 26 })
+                : spawnSync(UNZIP, ['-q', '-o', ZIP, '-d', PAQ], { encoding: 'utf8', maxBuffer: 1 << 26 });
   if (x.status !== 0) stop(`l'extraction a échoué (code ${x.status}) : ${String(x.stderr || '').slice(0, 200)}`);
   const RACINE_PAQ = path.join(PAQ, D.paquet.dossier), LISTE = path.join(RACINE_PAQ, D.paquet.liste_signee);
   if (!fs.existsSync(LISTE) || sha(LISTE) !== D.paquet.liste_signee_sha256) stop('la liste signée du paquet extrait n\'a pas l\'empreinte déclarée');
@@ -150,16 +158,21 @@ const DEBUT = Date.now(), dit = [], noter = (m) => { dit.push(m); console.log(m)
   noter(`5. fichier de connexion écrit (mot de passe par getenv) ; install.forced.php posé dans install/, sans secret`);
 
   // 6. L'INSTALLATEUR OFFICIEL
-  const ARGS = ['-n', '-d', `extension_dir=${PHP.split(path.sep).join('/')}/ext`];
-  for (const x2 of D.php.extensions) ARGS.push('-d', `extension=${x2}`);
+  // SOUS WINDOWS : un PHP propre (« -n »), extension_dir sur le dossier ext/ du zip, chaque extension chargee explicitement (DONNEE DECLAREE).
+  // SOUS LINUX : le PHP du systeme charge ses extensions par son ini (apt php8.3-mysql, ...) ; « -n » les retirerait et l'installateur echouerait.
+  // On garde donc l'ini du systeme et on n'ajoute que les reglages declares (dont date.timezone) et le chemin des sessions. La GARDE-PILOTE
+  // plus haut a deja verifie que la declaration porte le bon pilote ; que l'extension soit presente dans le PHP du systeme est le travail du tiers.
+  const ARGS = WIN ? ['-n', '-d', `extension_dir=${PHP.split(path.sep).join('/')}/ext`] : [];
+  if (WIN) for (const x2 of D.php.extensions) ARGS.push('-d', `extension=${x2}`);
   for (const r of D.php.reglages) ARGS.push('-d', r);
   ARGS.push('-d', `session.save_path=${path.join(OU, 'sessions').split(path.sep).join('/')}`);
   const ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(TRAQL_MDP|MOKA_MDP|MYSQL_PWD)/i.test(k)));
   Object.assign(ENV, { TMP: J, TEMP: J, [VAR]: S.valeur, [VAR_ADMIN]: ADMIN });
+  if (!WIN) ENV.TMPDIR = J;   // Linux : PHP lit le repertoire temporaire dans TMPDIR
   const pages = [];
   for (const [i, p] of D.installation.pages.entries()) {
     const nom = `${i + 1}-${p[0].replace(/[.]php$/, '')}`, fo = fs.openSync(path.join(J, nom + '.html'), 'wx'), fe = fs.openSync(path.join(J, nom + '.err.txt'), 'wx'), t0 = Date.now();
-    const r = spawnSync(path.join(PHP, 'php.exe'), [...ARGS, ...p], { cwd: path.join(HT, 'install'), env: ENV, stdio: ['ignore', fo, fe], timeout: 3600000, windowsHide: true });
+    const r = spawnSync(path.join(PHP, PHPEXE), [...ARGS, ...p], { cwd: path.join(HT, 'install'), env: ENV, stdio: ['ignore', fo, fe], timeout: 3600000, windowsHide: true });
     fs.closeSync(fo); fs.closeSync(fe);
     const html = fs.readFileSync(path.join(J, nom + '.html'), 'utf8'), erreurs = (html.match(/class="error"/g) || []).length;
     pages.push({ page: p[0], code: r.status, secondes: Math.round((Date.now() - t0) / 1000), erreurs });
