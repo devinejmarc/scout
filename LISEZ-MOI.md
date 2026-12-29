@@ -1,129 +1,133 @@
 ﻿# L'ÉCLAIREUR DE TraQL
 
-**Les LLM inventent des chiffres quand ils lisent un ERP.** Avant de croire un chiffre, il faut savoir tout ce qui, dans l'installation, peut le changer. **scout le liste.** Il trouve les personnalisations d'une installation Dolibarr — tables, colonnes, déclencheurs, modules, réglages, fichiers ajoutés ou modifiés — en lecture seule, sans lire une seule valeur, identique à l'octet d'un passage à l'autre. Pour les intégrateurs Dolibarr qui reprennent ou auditent une installation qu'ils n'ont pas construite. Intégrateur Dolibarr ? Nous cherchons de vraies installations à relever, en lecture seule : contact@traql.dev
+**Les LLM inventent des chiffres quand ils parlent d'un ERP.** TraQL est en construction : un outil déterministe qu'un LLM appelle pour ne dire que ce qu'il voit réellement dans une installation donnée, et dire clairement ce qu'il ne voit pas. Le LLM ne calcule jamais ; chaque fait du relevé se rejoue sans lui.
 
-**Pourquoi ce kit existe.** L'éclaireur est le premier étage de TraQL : un outil déterministe qu'un LLM appelle pour répondre aux questions sur les chiffres d'un ERP sans hallucination. TraQL répond avec la preuve, ou dit qu'il ne peut pas et pourquoi. Le LLM ne calcule rien et ne choisit rien. L'éclaireur est la partie construite et prouvée aujourd'hui : il dresse la liste fermée de tout ce qui, dans une installation, peut conditionner un chiffre, sans lire une seule valeur.
+**scout** est la première pièce, construite et prouvée aujourd'hui. Il prend une photo en lecture seule d'une installation Dolibarr (tables, colonnes, déclencheurs, modules, réglages, fichiers ajoutés ou modifiés par rapport à la liste de référence 24.0.0) sans lire une seule valeur, identique à l'octet d'un passage à l'autre. Prouvé sur Dolibarr 24.0.0 : sous Windows avec MariaDB, MySQL 8 et PostgreSQL 17 ; sous Linux avec MariaDB. Passé aussi sur un Dolibarr 24.0.4 installé par l'installeur officiel DoliWamp sur une seconde machine Windows, pas par nos outils : deux passages, relevés identiques à l'octet. Le branchement au LLM est prévu, pas livré.
 
-L'éclaireur **inventorie la structure** d'une base de données d'un logiciel (ici Dolibarr). Il dit, case par case, ce qui existe et s'il a pu le lire. Il ne juge pas, et il ne **confronte**
-rien : la comparaison à une **référence gelée** est le rôle de `rejouer` (plus bas), et seulement pour montrer
-que le relevé est **reproductible et égal à cette référence**, refaite depuis le paquet de l'éditeur. Il tourne
-sur **trois moteurs** : MariaDB, MySQL 8, PostgreSQL 17.
+Nous cherchons des intégrateurs Dolibarr avec de vraies installations, et toute personne qui branche des LLM sur des ERP : contact@traql.dev
 
-Éprouvé sur Dolibarr 24.0.0 (relevé égal à l'étalon, à l'octet, sur les trois moteurs) et 24.0.4 (le même relevé deux fois, à l'octet, sur une installation que nous n'avons pas construite).
+Vous venez pour l'outil ? → [Ce qu'il fait](#ce-quil-fait) · [La preuve](#la-preuve) · [Les limites connues](#les-limites-connues)
 
-**Livré aujourd'hui :** l'éclaireur. **Prévu :** le scan (le jugement), le trieur, et le branchement au LLM.
+## Ce que nous faisons pour vous
+
+L'éclaireur photographie une installation Dolibarr : ce qui vient de l'éditeur, ce qui n'en vient pas, et où. Il compte ce qui ne vient pas de l'éditeur, mais il ne le nomme pas et ne dit pas ce que ça change. Ça, c'est notre travail. Nous le faisons à distance, pour les intégrateurs Dolibarr :
+
+- **Avant une reprise** : vous récupérez une installation faite par un autre. Nous vous disons ce qui a été ajouté, modifié ou bricolé, et ce qu'il faudra surveiller.
+- **Avant une montée de version** (la v24 est recommandée pour le module de facture électronique) : ce qui va casser chez ce client précis, modules externes compris, pour chiffrer votre devis sans travailler à l'aveugle.
+- **Sur une version autre que la 24.0.0** : la liste de référence publiée ne correspond plus, et le compte mélange les changements de l'éditeur et ceux du client. Nous construisons la liste de la version de votre client depuis l'archive officielle de l'éditeur.
+- **Après une intervention** : un constat avant / après, qui montre à votre client ce qui a changé, et ce qui n'a pas bougé.
+- **Quand un chiffre ne colle pas** : nous cherchons pourquoi, et nous vous rendons l'explication.
+
+Chaque fait de nos rapports renvoie à la photo prise par l'éclaireur.
+
+Pourquoi c'est moins cher qu'un freelance classique : ce que nous apprenons de chaque mission améliore notre outil. Une partie de votre paiement, ce sont ces enseignements ; le reste est à un tarif volontairement bas.
+
+Écrivez-nous : contact@traql.dev
+
+## Une installation confiée
+
+- **Ce qui sort de chez vous pour notre outil : le relevé de l'éclaireur, et seulement avec votre accord.** Il ne contient aucune valeur, aucun nom de fichier ajouté, aucun nom de colonne.
+- **Ce que nous lisons pendant une mission** (le détail d'un ajout, l'origine d'un chiffre) se lit avec l'accord de votre client, et reste dans un dossier propre à la mission.
+- **À la fin de la mission**, ce dossier est effacé. Nous ne gardons aucune copie de la base de votre client.
+- Nous ne modifions jamais l'installation : le kit crée seulement un compte en lecture seule, que votre administrateur peut supprimer.
 
 ## Ce qu'il fait
-- Il **inventorie** le **catalogue** du moteur (tables, colonnes, index, déclencheurs, routines, séquences,
-  schémas, réglages…) et le **disque** du code, par un compte en **lecture seule** (SELECT).
-- Il rend un **relevé** par carte : des **comptes**, des **présences**, des **empreintes** (sha256) de
-  structure, chaque case **ouverte ou fermée** — **jamais une donnée**.
-- Il ne **confronte** rien lui-même : la comparaison du relevé à la référence gelée de la famille du moteur
-  (dossiers `cartographe/reperage/etalons`, `…-mysql8`, `…-postgresql`) est le rôle de `rejouer`, et ne sert
-  qu'à montrer que le relevé est reproductible et égal à cette référence (voir plus bas).
 
-## Ce qu'il ne fait PAS
-- **Aucune valeur ne sort** : il compte, il constate une présence, il hache une structure — il ne rend
-  jamais le contenu d'une ligne, ni une valeur de réglage. Certains réglages n'apparaissent **que par une
-  empreinte de la valeur, jamais la valeur** ; un nom de réglage du moteur se nomme, jamais le fuseau ni la locale.
-- **Jamais les documents** : il lit le code et le catalogue, pas le dossier `documents` du client.
-- **Il n'écrit RIEN chez le client** : l'éclaireur est en lecture seule, garantie par les droits du compte,
-  pas par une expression régulière. Seule l'installation (une fois) crée le compte de lecture (SELECT seul), et
-  la créer demande un compte **administrateur** de la base (CREATE USER + GRANT SELECT) ; l'éclaireur lui-même n'écrit jamais.
-- **Il n'ouvre aucune connexion et ne lit aucun secret** : l'appelant lui passe une connexion déjà ouverte, et
-  les seuls fichiers qu'il ouvre pour les hacher sont les fichiers listés par l'éditeur — jamais le fichier de
-  configuration de l'installation, ni aucun fichier portant un mot de passe (la liste de référence n'en porte aucun).
-- **Aucun nom de client** ne quitte la base : ce qui appartient au logiciel se nomme (tables `llx_…`,
-  réglages du moteur) ; ce qui appartient au client se **compte**, sans se nommer.
+L'éclaireur lit deux choses : le schéma de la base et l'arborescence du code. Il les compare à une liste de référence, celle de Dolibarr 24.0.0 telle que l'éditeur la publie.
 
-## Ce que vous obtenez
-Un compte réel, déterministe, imprimé à l'écran — ici un extrait d'un Dolibarr 24.0.4 installé par DoliWamp sur
-une seconde machine Windows, avec une installation que nous n'avons pas faite (aucune valeur n'y figure —
-vérifié) :
-```
-==================== CE QUE L'ÉCLAIREUR A COMPTÉ SUR LA BASE INDIQUÉE (mysql) ====================
-  (déterministe : chaque ligne renvoie à un témoin — carte, case, K-code ; aucune valeur inventée)
+- **Le code** : chaque fichier de la liste de l'éditeur qui est présent garde son nom et sa taille. Les autres fichiers, ajoutés ou modifiés, sont repliés en une seule ligne : leur nombre et la somme de leurs tailles. Leurs noms ne sortent jamais.
+- **La base** : une ligne par table de la liste de référence.
+- **Un droit refusé n'est jamais un zéro.** Une case qui n'a pas pu lire dit « fermé », avec la raison.
 
-  CARTE 100-FICHIERS — fichiers
-    111 (K67) lister_racine [FERMÉ] : 13617 ligne(s)   [carte 100, case 111]
-    113 () compter_plus_recents : 80 ligne(s)   [carte 100, case 113]
-    121 () lister_racine [FERMÉ] : (aucune valeur)   [carte 100, case 121]
+Il n'ouvre aucune connexion lui-même : c'est le lanceur qui lit le mot de passe, ouvre la connexion du compte de lecture et la lui passe. L'éclaireur n'ouvre aucun fichier du client, sauf pour prendre l'empreinte des fichiers du paquet de l'éditeur. `conf/conf.php` n'est jamais lu.
 
-  CARTE 200-STRUCTURE — structure de la base
-    211 (K06) tables : 275   [carte 200, case 211]
-    213 (K73) colonnes : 275 ligne(s)   [carte 200, case 213]
-    221 (K59) triggers [FERMÉ] : (aucune valeur)   [carte 200, case 221]
+## Ce qu'il ne fait pas
 
-  CARTE 300-REGLAGES-MODULES — réglages et modules
-    313 (K03) compter_par_motif : 2 ligne(s)   [carte 300, case 313]
-    322 (K51) presence_par_nom : 1   [carte 300, case 322]
-    328 (K72) compter_lignes : 2 ligne(s)   [carte 300, case 328]
+- Il ne nomme pas ce que le client a ajouté.
+- Il n'écrit rien dans l'installation. L'installation du kit crée seulement un compte en lecture seule.
+- Il ne relève pas le dossier des documents.
+- Il ne suit pas les liens symboliques : un lien est relevé comme une ligne sans taille.
+- Il ne prend pas d'instantané : un fichier modifié pendant le relevé peut donner une photo incohérente. Ce comportement est défini dans le code, mais il n'a pas encore été mesuré sur une installation réelle.
 
-  CARTE 400-ENVIRONNEMENT-DROITS — environnement et droits
-    411 (K61) comparer_version_du_moteur : atteint   [carte 400, case 411]
-    412 (K69) presence_schema : present present   [carte 400, case 412]
-    421 (K62) compter_privileges : 5 ligne(s)   [carte 400, case 421]
-```
-Chaque ligne est **ouverte** ou **fermée**. *Ouvert* = l'éclaireur a pu lire et compter. *Fermé* = la chose
-existe et l'éclaireur l'a vue, mais son compte en lecture seule ne lui permet pas de la lire ni de la nommer —
-il la compte et la signale, pour qu'on puisse demander d'ouvrir cette porte. Chaque ligne cite son témoin
-`[carte, case]` ; les chiffres sont de la structure (combien de tables, de colonnes, de réglages), jamais une
-valeur d'une ligne.
+## Lire un relevé
 
-Les fichiers sont comptés par rapport à la liste de référence de la **24.0.0**, donc sur une autre version
-l'écart de version compte aussi comme *hors liste* — 939 fichiers sur cette 24.0.4 ; une liste par version est prévue.
+Exemple tiré d'une Dolibarr 24.0.4 **neuve**, comparée à la liste 24.0.0 :
 
-## Comment lire un relevé
-Un relevé est un texte simple (UTF-8 sans BOM, fins de ligne LF). Une **case** par ligne, numérotée
-(`211`, `213`, `417`…), avec son mot :
-- **ouvert** — il a pu lire ; les lignes qui suivent (indentées par une tabulation) donnent ce qu'il a
-  compté : `… <groupe> <nombre>`, ou une empreinte, ou « present / absent ». « ouvert » avec 0 veut dire
-  « cherché, rien trouvé ».
-- **fermé** *(raison)* — il n'a **pas** pu lire, et il dit pourquoi : un droit que le moteur refuse
-  (p. ex. « borné par le droit TRIGGER, que le compte n'a pas »), ou « hors liste » (il a lu quelque
-  chose hors de ce que la carte déclare ; le compte sort, jamais le nom).
+- **case 111, 13 617 lignes** : les fichiers de l'éditeur présents et nommés, plus trois lignes techniques (dossiers, hors liste, zone propre au client).
+- **« hors liste : 939 »** : ce ne sont pas des ajouts du client. C'est l'écart entre la 24.0.4 et la 24.0.0. Sur une 24.0.0, cette ligne ne compte que ce qui ne vient pas de l'éditeur.
+- **case 121, « (aucune valeur) [FERMÉ] »** : le chemin du dossier des documents n'a pas été donné.
+- **case 221, « (aucune valeur) [FERMÉ] »** : le compte de lecture n'a pas le droit de lire les déclencheurs (triggers). La case est fermée, elle ne rend pas « 0 ».
 
-Un en-tête `#` par zone donne le compte de cases ouvertes / fermées.
+Le nombre affiché dépend seulement de ce que la case a lu : aucune ligne donne « (aucune valeur) », une ligne donne la valeur, plusieurs donnent « N ligne(s) ». La mention [FERMÉ] est indépendante de ce nombre : une case fermée parce que des fichiers sont hors liste garde ses lignes.
 
-## Comment prouver l'éclaireur — commencez par rejouer
-Éprouvé sous Windows (10/11), et sous Linux (Ubuntu 24.04) avec MariaDB. MySQL 8 et PostgreSQL ne sont pas
-encore prouvés sous Linux ; macOS n'est pas encore attesté.
+## Lancer
 
-**Une commande par moteur** montre que le relevé est **reproductible et égal à la référence gelée** : sur une
-base Dolibarr 24.0.0 refaite depuis le paquet de l'éditeur, sur un serveur **jetable** qui ne touche **aucun
-service de votre poste**, son relevé **est cette référence, à l'octet** :
+Rejouer la preuve :
+
 ```
 node banc-de-gestes/mesurer/rejouer.js --moteur mariadb    --mode tiers
 node banc-de-gestes/mesurer/rejouer.js --moteur mysql8     --mode tiers
 node banc-de-gestes/mesurer/rejouer.js --moteur postgresql --mode tiers
 ```
-Attendu, à chaque fois : `RELEVÉS CONCORDANTS = 4 sur 4 · ÉCARTS = 0`. Le serveur jetable tourne sur **son**
-port (3326 / 3324 / 5433) et s'arrête à la fin ; votre 3306 éventuel n'est **jamais** touché. `rejouer`
-télécharge et vérifie le moteur, PHP et Dolibarr par url + sha, génère les secrets jetables **en mémoire**, et
-les pilotes `mysql2`/`pg` sont **embarqués dans le kit** (`node_modules`) — donc presque rien à installer :
-juste **Node**, et le **runtime VC++ s'il manque** (`rejouer` vous le dit). Pas de MariaDB à installer, pas de
-mot de passe root à taper, pas de base à refaire à la main. Les prérequis et le détail (dont la preuve de
-l'éclaireur contre le gel, `cartographe/reperage/GEL-ECLAIREUR.json`) sont dans **`eclaireur/REJOUABLE-PAR-UN-TIERS.md`**.
 
-**Puis, sur votre propre Dolibarr** (lecture seule), passez l'éclaireur et lisez un **compte déterministe** —
-voir **`eclaireur/MON-DOLIBARR.txt`**. Le **geste 2 crée lui-même le compte de lecture** (SELECT seul ; son mot
-de passe est tiré au hasard et rangé au trousseau de Windows, jamais tapé ni affiché) — il n'y a rien à
-préparer ; créer ce compte demande un compte **administrateur** de la base (CREATE USER + GRANT SELECT). Chaque moteur a **sa déclaration de recette** : `base-etalon-24.0.0.json` (MariaDB et MySQL 8),
-`base-etalon-24.0.0-pgsql.json` (PostgreSQL) ; l'éclaireur reste **gelé**, `--moteur` choisit l'adaptateur,
-**aucune copie de fichier à la main**.
+Créer le compte de lecture, puis passer l'éclaireur sur votre Dolibarr :
 
-## Prouvé à ce jour
-**Prouvé à ce jour :** une base Dolibarr 24.0.0 refaite depuis le paquet de l'éditeur, sur trois moteurs, et un
-Dolibarr 24.0.4 installé par l'installateur officiel Windows (DoliWamp) sur une seconde machine Windows, avec
-une installation que nous n'avons pas faite — le même relevé deux fois, à l'octet.
+```
+node banc-de-gestes/construire/creer-compte-lecture.js --base <nom> --compte <compte> \
+     [--hote <h>] [--port <n>] [--cible <cible-trousseau>] [--variable <VARIABLE_ENV>] [--admin-variable <VARIABLE_ENV>] [--dire]
+
+node banc-de-gestes/mesurer/passer-sur-mon-dolibarr.js \
+     --moteur <mysql|mysql8|postgresql> --base <nom> --compte <compte_de_lecture> --htdocs <dossier htdocs de Dolibarr> \
+     [--scripts <dossier scripts>] [--hote <h>] [--port <n>] [--fuseau <tz>] [--sortie <dossier neuf>] \
+     [--cible <cible-trousseau>] [--variable <VARIABLE_ENV>]
+```
+
+### Sous Linux
+
+Il n'y a pas de trousseau : le mot de passe passe par une variable d'environnement.
+
+    export TRAQL_MDP_ADMIN='<mot-de-passe-admin>'          # pour créer le compte de lecture
+    export TRAQL_MDP_MON_DOLIBARR='<mot-de-passe-lecture>' # choisi par vous ; lu par les deux outils
+
+Remplissez `TRAQL_MDP_MON_DOLIBARR` avant de créer le compte. Sinon, l'outil s'arrête, faute de pouvoir ranger le mot de passe.
+
+Pour rejouer la preuve, donnez le dossier d'un PHP 8.3 de votre système : `--php /usr/bin`. Sous Windows, le kit télécharge et vérifie PHP 8.3.38 tout seul. La version de PHP ne change aucun octet du relevé : PHP ne sert qu'à l'installateur.
+
+## La preuve
+
+Le relevé se rejoue sur une installation de référence et se compare à un étalon gelé, à l'octet près.
+
+- **Windows** : 4 relevés sur 4, un par carte, 0 écart, sur MariaDB 12.3.2, MySQL 8.4.13.1 et PostgreSQL 17.12-4.
+- **Linux** : 4 sur 4, 0 écart, sur MariaDB 12.3.2 seulement (Ubuntu 24.04.5, Node v24.24.0, PHP 8.3.6). Sous Linux, MySQL 8 et PostgreSQL sont refusés par leur nom : ils ne sont pas encore prouvés.
+
+Fichiers de vérification : `GEL-ECLAIREUR.json`, `base-etalon-24.0.0.json`, `base-etalon-24.0.0-pgsql.json`.
+
+## Les limites connues
+
+- La liste de référence publiée est celle de la 24.0.0 seulement.
+- macOS n'est pas mesuré.
+- MySQL 8 et PostgreSQL sous Linux ne sont pas prouvés.
+- Le cas où l'éclaireur tourne sous Windows et lit un code monté depuis un serveur Linux n'est pas mesuré. Sur un serveur Linux, faites-le tourner sur le serveur (prouvé pour MariaDB).
+- Les liens symboliques et les fichiers modifiés pendant un relevé : comportement défini, jamais mesuré sur une installation réelle.
+
+## La suite
+
+MySQL 8 et PostgreSQL sous Linux, puis macOS.
+
+Le moteur de l'éclaireur ne contient aucun nom propre à Dolibarr, et une garde de notre chaîne de fabrication le vérifie : tout ce qui est propre à Dolibarr est dans sa carte. D'autres logiciels suivront, chacun avec sa carte et sa preuve.
 
 ## Les requêtes
 Toutes les requêtes que l'éclaireur envoie, **par moteur**, avec leur `fichier:ligne`, sont dans
 **`REQUETES-PAR-MOTEUR.txt`** — tirées du code, jamais réécrites à la main.
 
-## Contact
-contact@traql.dev
+## Ce que le kit embarque
+
+L'éclaireur s'appuie sur 25 paquets npm, livrés dans `node_modules` : 22 sous licence MIT, 2 sous ISC (pg-int8, split2) et 1 sous Apache-2.0 (long). Toutes ces licences sont compatibles avec la GPL-3.0-or-later. Deux paquets, pg-types et pgpass, ne livrent leur licence que dans leur README : `TIERS.md` en reprend le texte.
+
+Le kit ne contient aucun fichier de code de Dolibarr, de MariaDB, de MySQL ou de PostgreSQL. Les moteurs et PHP sont téléchargés au moment du rejeu, et vérifiés par leur empreinte.
+
+Les cartes et les étalons contiennent des faits tirés de Dolibarr 24.0.0, sous licence GPL v3 : chemins de fichiers, empreintes, noms de tables et de colonnes. Les empreintes des fichiers sont des sommes de contrôle publiées par l'éditeur (la liste n'est pas signée). Sur les 14 544 empreintes, 341 ont été calculées par nous, sur l'archive officielle vérifiée.
 
 ## Licence
-**GPL-3.0-or-later** — voir `LICENSE`. Vous pouvez l'exécuter, l'étudier, le modifier et le redistribuer
-sous les mêmes termes.
+
+GPL-3.0-or-later.
