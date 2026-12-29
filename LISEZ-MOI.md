@@ -10,7 +10,7 @@ Vous venez pour l'outil ? → [Ce qu'il fait](#ce-quil-fait) · [La preuve](#la-
 
 ## Ce que nous faisons pour vous
 
-L'éclaireur photographie une installation Dolibarr : ce qui vient de l'éditeur, ce qui n'en vient pas, et où. Il compte ce qui ne vient pas de l'éditeur, mais il ne le nomme pas et ne dit pas ce que ça change. Ça, c'est notre travail. Nous le faisons à distance, pour les intégrateurs Dolibarr :
+L'éclaireur photographie une installation Dolibarr : ce qui vient de l'éditeur, ce qui n'en vient pas, et où. Il compte ce qui ne vient pas de l'éditeur, mais il ne le nomme pas et ne dit pas ce que ça change. Ça, c'est notre travail. Nous le faisons à distance, pour les intégrateurs Dolibarr, cabinets ou indépendants :
 
 - **Avant une reprise** : vous récupérez une installation faite par un autre. Nous vous disons ce qui a été ajouté, modifié ou bricolé, et ce qu'il faudra surveiller.
 - **Avant une montée de version** (la v24 est recommandée pour le module de facture électronique) : ce qui va casser chez ce client précis, modules externes compris, pour chiffrer votre devis sans travailler à l'aveugle.
@@ -20,7 +20,7 @@ L'éclaireur photographie une installation Dolibarr : ce qui vient de l'éditeur
 
 Chaque fait de nos rapports renvoie à la photo prise par l'éclaireur.
 
-Pourquoi c'est moins cher qu'un freelance classique : ce que nous apprenons de chaque mission améliore notre outil. Une partie de votre paiement, ce sont ces enseignements ; le reste est à un tarif volontairement bas.
+Vous êtes indépendant ? Confiez-nous la partie fastidieuse d'une mission et refacturez-la à votre client avec votre marge. Le rapport peut être livré à votre nom. Nos tarifs sont bas exprès : ce que nous apprenons de chaque mission améliore notre outil, et une partie de votre paiement, ce sont ces enseignements.
 
 Écrivez-nous : contact@traql.dev
 
@@ -95,7 +95,7 @@ Pour rejouer la preuve, donnez le dossier d'un PHP 8.3 de votre système : `--ph
 
 ## La preuve
 
-Le relevé se rejoue sur une installation de référence et se compare à un étalon gelé, à l'octet près.
+Le relevé se rejoue sur une installation de référence, montée sur un serveur jetable, et se compare à un relevé de référence enregistré dans le dépôt, à l'octet près, à deux exceptions près, nommées dans `cartographe/comparer-au-tiers.js`.
 
 - **Windows** : 4 relevés sur 4, un par carte, 0 écart, sur MariaDB 12.3.2, MySQL 8.4.13.1 et PostgreSQL 17.12-4.
 - **Linux** : 4 sur 4, 0 écart, sur MariaDB 12.3.2 seulement (Ubuntu 24.04.5, Node v24.24.0, PHP 8.3.6). Sous Linux, MySQL 8 et PostgreSQL sont refusés par leur nom : ils ne sont pas encore prouvés.
@@ -109,6 +109,7 @@ Fichiers de vérification : `GEL-ECLAIREUR.json`, `base-etalon-24.0.0.json`, `ba
 - MySQL 8 et PostgreSQL sous Linux ne sont pas prouvés.
 - Le cas où l'éclaireur tourne sous Windows et lit un code monté depuis un serveur Linux n'est pas mesuré. Sur un serveur Linux, faites-le tourner sur le serveur (prouvé pour MariaDB).
 - Les liens symboliques et les fichiers modifiés pendant un relevé : comportement défini, jamais mesuré sur une installation réelle.
+- Le mot « signée » subsiste dans quatre fichiers du kit, dont la clé `liste_signee` : la liste de l'éditeur n'est pas signée, c'est une liste de sommes de contrôle. Correction prévue en v0.1.4.
 
 ## La suite
 

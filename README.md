@@ -15,7 +15,7 @@ Here for the tool? → [What it does](#what-it-does) · [The proof](#the-proof) 
 
 ## What we do for you
 
-The scout takes a snapshot of a Dolibarr installation: what comes from the publisher, what does not, and where. It counts what does not come from the publisher, but it does not name it and does not say what it changes. That is our job. We do it remotely, for Dolibarr integrators:
+The scout takes a snapshot of a Dolibarr installation: what comes from the publisher, what does not, and where. It counts what does not come from the publisher, but it does not name it and does not say what it changes. That is our job. We do it remotely, for Dolibarr integrators, firms or freelancers:
 
 - **Before a takeover**: you inherit an installation someone else built. We tell you what was added, modified or patched, and what to watch.
 - **Before an upgrade** (v24 is recommended for the e-invoicing module): what will break for this specific client, external modules included, so you can price your quote without working blind.
@@ -25,7 +25,7 @@ The scout takes a snapshot of a Dolibarr installation: what comes from the publi
 
 Every fact in our reports points back to the scout's snapshot.
 
-Why it costs less than a regular freelancer: what we learn from each job improves our tool. Part of your payment is that learning; the rest is at a deliberately low rate.
+Freelancing? Hand us the tedious part of a job and bill it to your client with your margin. The report can be delivered under your name. Our rates are low on purpose: what we learn from each job improves our tool, and part of your payment is that learning.
 
 Write to us: contact@traql.dev
 
@@ -100,7 +100,7 @@ To replay the proof, give the folder of a PHP 8.3 from your system: `--php /usr/
 
 ## The proof
 
-The report is replayed on a reference installation and compared with a frozen baseline, byte for byte.
+The report is replayed on a reference installation, built on a throwaway server, and compared with a reference report committed in the repository, byte for byte, with two named exceptions listed in `cartographe/comparer-au-tiers.js`.
 
 - **Windows**: 4 reports out of 4, one per map, 0 differences, on MariaDB 12.3.2, MySQL 8.4.13.1 and PostgreSQL 17.12-4.
 - **Linux**: 4 out of 4, 0 differences, on MariaDB 12.3.2 only (Ubuntu 24.04.5, Node v24.24.0, PHP 8.3.6). On Linux, MySQL 8 and PostgreSQL are refused by name: they are not yet proven.
@@ -114,6 +114,7 @@ Verification files: `GEL-ECLAIREUR.json`, `base-etalon-24.0.0.json`, `base-etalo
 - MySQL 8 and PostgreSQL on Linux are not proven.
 - Running the scout on Windows against code mounted from a Linux server is not measured. On a Linux server, run it on the server (proven for MariaDB).
 - Symbolic links and files modified during a survey: behaviour defined, never measured on a real installation.
+- The word "signed" remains in four kit files, including the `liste_signee` key: the publisher's list is not signed, it is a checksum list. Fix planned for v0.1.4.
 
 ## What comes next
 
